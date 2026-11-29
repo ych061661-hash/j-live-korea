@@ -2753,9 +2753,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
-    "priceVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://tickets.interpark.com/goods/26011116",
       "https://world.nol.com/en/ticket/products/26011116",
@@ -2793,9 +2793,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
-    "priceVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://nol.yanolja.com/ticket/products/26010352",
       "https://tickets.interpark.com/contents/notice/detail/14619"
@@ -2841,9 +2841,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
-    "priceVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://nol.yanolja.com/ticket/products/26010352",
       "https://tickets.interpark.com/contents/notice/detail/14619"
@@ -2889,8 +2889,8 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
     "priceVerifiedAt": "2026-11-21",
     "sources": [
       "https://m.ticket.yes24.com/Notice/18262",
@@ -3364,8 +3364,8 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
     "priceVerifiedAt": "2026-11-21",
     "sources": [
       "https://ticket.melon.com/csoon/detail.htm?csoonId=12775",
@@ -3391,28 +3391,28 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
         ]
@@ -3689,9 +3689,9 @@
     "presaleStatus": "checking",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
-    "priceVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://ticket.yes24.com/Perf/59963",
       "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3714,7 +3714,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3722,7 +3722,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://www.highjinkx.com/show-list/zazen-boys"
         ]
@@ -3737,7 +3737,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3764,9 +3764,9 @@
     "presaleStatus": "none",
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
-    "priceVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://ticket.yes24.com/Perf/59886",
       "https://www.jvcmusic.co.jp/sf/penthouse/",
@@ -3795,7 +3795,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.yes24.com/Perf/59886",
           "https://www.jvcmusic.co.jp/sf/penthouse/",
@@ -3804,7 +3804,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.yes24.com/Perf/59886",
           "https://penthouse-tokyo.com/news/1662/"
@@ -3812,21 +3812,21 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://penthouse-tokyo.com/news/1662/"
         ]
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://penthouse-tokyo.com/news/1662/"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.yes24.com/Perf/59886",
           "https://penthouse-tokyo.com/news/1662/"
@@ -4261,9 +4261,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-25",
-    "scheduleVerifiedAt": "2026-11-25",
-    "priceVerifiedAt": "2026-11-25",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://ticket.yes24.com/Perf/60207",
       "https://humpback.jp/contents/1073598",
@@ -4292,35 +4292,35 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-25",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://humpback.jp/contents/1073598"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-25",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://humpback.jp/contents/1073598"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-25",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://humpback.jp/contents/1073598"
         ]
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-25",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://humpback.jp/contents/1073598"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-25",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://humpback.jp/contents/1073598"
         ]
@@ -4823,9 +4823,9 @@
     "presaleStatus": "none",
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
-    "priceVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://luck-life.com/news/2026/09/30/9023",
       "https://ticket.melon.com/csoon/detail.htm?csoonId=12884",
@@ -4859,7 +4859,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4867,14 +4867,14 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4882,7 +4882,7 @@
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4890,7 +4890,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4923,9 +4923,9 @@
     "presaleStatus": "none",
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
-    "priceVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://luck-life.com/news/2026/09/30/9023",
       "https://ticket.melon.com/csoon/detail.htm?csoonId=12884",
@@ -4959,7 +4959,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4967,14 +4967,14 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4982,7 +4982,7 @@
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -4990,7 +4990,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://luck-life.com/news/2026/09/30/9023",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12884"
@@ -5023,9 +5023,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
-    "priceVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://nol.yanolja.com/ticket/products/26015024",
       "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322",
@@ -5065,7 +5065,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024",
           "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322"
@@ -5073,14 +5073,14 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-10-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024",
           "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322"
@@ -5088,7 +5088,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024"
         ]
@@ -5118,9 +5118,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
-    "priceVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://nol.yanolja.com/ticket/products/26015024",
       "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322",
@@ -5160,7 +5160,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024",
           "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322"
@@ -5168,14 +5168,14 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-10-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024",
           "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322"
@@ -5183,7 +5183,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024"
         ]
@@ -5213,9 +5213,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-21",
-    "scheduleVerifiedAt": "2026-11-21",
-    "priceVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://nol.yanolja.com/ticket/products/26015024",
       "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322",
@@ -5255,7 +5255,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024",
           "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322"
@@ -5263,14 +5263,14 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-10-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024",
           "https://www.livenation.kr/event/kenshi-yonezu-2026-2027-world-tour-ghost-seoul-tickets-edp1705322"
@@ -5278,7 +5278,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://nol.yanolja.com/ticket/products/26015024"
         ]
@@ -5308,9 +5308,9 @@
     "presaleStatus": "none",
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
-    "priceVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://choqmay-official.com/contents/1123197",
       "https://ticket.melon.com/performance/index.htm?prodId=214199"
@@ -5343,7 +5343,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://choqmay-official.com/contents/1123197",
           "https://ticket.melon.com/performance/index.htm?prodId=214199"
@@ -5351,7 +5351,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://choqmay-official.com/contents/1123197",
           "https://ticket.melon.com/performance/index.htm?prodId=214199"
@@ -5359,7 +5359,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://choqmay-official.com/contents/1123197",
           "https://ticket.melon.com/performance/index.htm?prodId=214199"
@@ -5367,7 +5367,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://choqmay-official.com/contents/1123197",
           "https://ticket.melon.com/performance/index.htm?prodId=214199"
@@ -5375,14 +5375,14 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://choqmay-official.com/contents/1123197"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214199",
           "https://choqmay-official.com/contents/1123197"
@@ -6643,8 +6643,8 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-19",
-    "scheduleVerifiedAt": "2026-11-19",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
     "priceVerifiedAt": "2026-11-19",
     "sources": [
       "https://ticket.melon.com/performance/index.htm?prodId=214040",
@@ -6679,7 +6679,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214040",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13110",
@@ -6688,7 +6688,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-19",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214040",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13110",
@@ -7567,9 +7567,9 @@
     "presaleStatus": null,
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-18",
-    "scheduleVerifiedAt": "2026-11-18",
-    "priceVerifiedAt": "2026-11-18",
+    "verifiedAt": "2026-11-29",
+    "scheduleVerifiedAt": "2026-11-29",
+    "priceVerifiedAt": "2026-11-29",
     "sources": [
       "https://rt-official.jp/news/2026/08/18/8126/",
       "https://ticket.yes24.com/Special/59777"
@@ -7602,56 +7602,56 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "presaleDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "ticketDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-18",
+        "verifiedAt": "2026-11-29",
         "sources": [
           "https://rt-official.jp/news/2026/08/18/8126/"
         ]
