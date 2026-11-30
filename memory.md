@@ -56,6 +56,31 @@ Format: `- <event id> — verifiedAt=<date> — note`
 | toshiki-soejima-2027-01-23 | Toshiki Soejima Band 2027-01-23 마포아트센터 아트홀맥 | 2026-11-28 | 2026-11-28 | 일반예매·선예매 일시 | https://nol.yanolja.com/ticket/products/26016824 | pending 신규. NOL 상품에서 2027-01-23 토 오후 6시·VIP석 121,000/R석 99,000/S석 88,000/A석 77,000 확인. 오픈 일시는 상품 본문에 없음. 오픈 공지 https://tickets.interpark.com/contents/notice/detail/15985 는 본문 렌더링 안 됨. 집계 사이트의 11/25 11:00은 미저장. 대표곡 3곡 이번 검증 | NOL 오픈 공지 원문 또는 아티스트 공식 공지 |
 | eir-aoi-2027-02-21 (미등록) | 藍井エイル UNBOUND 서울 2027-02-21 YES24 WANDERLOCH HALL | 2026-11-28 | 2026-11-28 | 시작 시각, 예매처, 가격, 예매 일시 | https://aoieir.jp/live/eir20261126/ | 미등록(발표 대기). 2026-11-27 게시 공식 공지는 날짜·장소만, 공연 상세·티켓은 추후 발표 | 공식 상세 발표 후 등록 |
 | rubens-2027-05-15 (미등록) | rubens Live Tour 2027 "osmo" 서울 2027-05-15 | 2026-11-28 | 2026-11-28 | 공연장, 시작 시각, 예매처, 가격, 예매 일시 | https://rubens.jp/news/rubens.jp-news-livetour-osmo | 미등록(발표 대기). 서울 공연장 後日発表, 서울 티켓 後日販売開始 | 공식 상세 발표 후 등록 |
+| oyamada-sohei-2027-01-10 | 小山田壮平 Acoustic Live in Seoul 2027-01-10 | 2026-11-30 | 2026-11-30 | 없음(티켓링크 본문 미렌더링) | https://www.highjinkx.com/show-list/oyamada-sohei https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/ | confirmed. 17:00 KT&G 상상마당 홍대 라이브홀, 전석 스탠딩 66,000, 일반예매 12/3 12:00 티켓링크 67336, 선예매 문구 없음 | 12/3 오픈 후 티켓링크 본문 재확인 |
+| co-shu-nie-2027-01-16 | Cö shu Nie 2027-01-16 무신사 개러지 | 2026-11-30 | 2026-11-30 | 없음 | https://ticket.29cm.co.kr/catalog/4387663 https://coshunie.jp/pages/shows | confirmed. 18:00, 스탠딩석 99,000, 일반예매 11/26 19:00(29CM), 1인 2매, 선예매 문구 없음 | 공연 전 재확인 |
+| retroriron-2026-12-05 | レトロリロン 2026-12-05 NOL 씨어터 합정 | 2026-11-30 | 2026-11-30 | 공식 한글 별칭 | https://retroriron.com/live_information/detail/43734 https://nol.yanolja.com/ticket/products/26012552 | pending. 18:00, 스탠딩/좌석 각 99,000, 판매 9/4 18:00(공식). NOL 상품명은 영문뿐 | 공식 한글 표기. 공연 후 종료 |
+| blue-note-tokyo-all-star-jazz-orchestra-2026-12-02 / 12-03 | Blue Note Tokyo All-Star Jazz Orchestra with Lisa Ono 롯데콘서트홀 12/2·12/3 | 2026-11-30 | 2026-11-30 | 가격, 예매 일시, 대표곡 3곡 | https://www.onolisa.com/en/live/blue-note-tokyo-all-star-jazz-orchestra-directed-by-eric-miyashiro-tsua-20261202 https://www.lotteconcerthall.com/product/performance/261233 | pending. 리사 오노 공식은 양일 7:30 PM Lotte Concert Hall. 롯데콘서트홀 본문은 JS 템플릿이라 가격·오픈 일시 미렌더링 | 공연 임박. 다른 공식 공지 있으면 보완 |
+| halley-2026-12-13 (미등록) | HALLEY 2026-12-13 SPACE SODA 2002 | 2026-11-30 | 2026-11-30 | 공식 출처 전부 | (집계 사이트만, 공식 미열람) | 미등록. 집계 사이트상 구글 폼 예약·한국 밴드 합동 공연. 상세 조사 상한으로 미조사 | 다음 신규 조사 |
+| koji-matsuo 12/27 19:30 (미등록) | 마츠오 코지 팬미팅 12/27 19:30 | 2026-11-30 | 2026-11-30 | — | (검색 결과만) | 팬미팅이라 범위 외. 콘서트 레코드(16:00)와 별도 | 없음 |
+
+## Run: 2026-11-30 (KST, 짝수일, 신규 발견 우선)
+
+- 실행 2026-11-30 08:55 KST 시작. origin/main(374f6dd, 주간 갱신)으로 fast-forward 후 작업. 판매 임박 항목을 먼저 재확인하고 신규 후보 5건(Oyamada Sohei, Cö shu Nie, RETRORIRON, Blue Note 롯데콘서트홀, HALLEY)을 조사함.
+- 멜론은 박스 직접 접속 HTTP 423(ticket.melon.com 상품·csoon 모두). WebFetch 도구로는 본문이 열려 그 결과를 사용(우회 아님, 공개 페이지 일반 열람). YES24 Perf 페이지는 오늘 박스에서 직접 열림. YES24 공지 목록 NoticeMain.aspx 는 HTTP 500.
+- `yoasobi-2027-04-17` 사실 유지, verifiedAt 2026-11-30. 멜론 상품(WebFetch): 4/17 토 오후 7시 30분 고양종합운동장 주경기장, SR 187,000/R 154,000/S 143,000, 위버스 인증 11/16 20:00–11/30 18:59, 선예매 11/30 18:00–18:59, 일반예매 11/30 20:00, 판매중지 19:00–19:59, 1인 3매. 판매 결과·매진은 확인하지 않음(실행 시각은 오픈 전). 공식 한글·일본어 별칭 미확인으로 pending 유지.
+- `indigo-la-end-2027-02-13` 사실 유지, verifiedAt 2026-11-30. 공식 공지와 YES24 Perf/60869(TICKET OPEN 2026.12.02(수) 20:00, 스탠딩석/지정석 각 99,000, 2/13 토 오후 6시) 일치.
+- `the-oral-cigarettes-2027-04-03` 일정 유지, verifiedAt 2026-11-30. 공식 12/11(FRI)18:00 TICKET ON SALE. YES24 상품 번호와 YES24 공지 원문은 여전히 미확인(공지 목록 HTTP 500, 상품 ID 추측 금지).
+- `toshiki-soejima-2027-01-23` 사실 유지, verifiedAt 2026-11-30. NOL 본문(가격 4등급 동일)에 예매 일시 없음. 인터파크 공지 15985 본문 미렌더링.
+- `mulasaki-ima-2026-12-12`·`zazen-boys-2026-12-06` YES24 직접 재확인, verifiedAt 2026-11-30. ZAZEN BOYS 예매 일시는 YES24 구조화 데이터 validFrom 2026-09-09T12:00 뿐이라 미저장(pending 유지). 紫 今 공식 한글 표기 여전히 미확인.
+- `sui-sui-duck-2026-12-20`·`koji-matsuo-2026-12-27`·`nee-2026-12-18`·`cutie-street-2027-01-23` 멜론(WebFetch) 재확인, 값 변경 없음, verifiedAt 2026-11-30. 세 pending 건 모두 상품 본문에 예매 오픈 일시 없음.
+- 藍井エイル(https://aoieir.jp/live/eir20261126/ 티켓 정보 후일 발표)·rubens(https://rubens.jp/news/rubens.jp-news-livetour-osmo 서울 장소 후일 발표) 상태 변화 없음, 미등록 유지.
+- 신규 confirmed `oyamada-sohei-2027-01-10`: 주최 하이징크스 https://www.highjinkx.com/show-list/oyamada-sohei + 공식 사이트 공지. 대표곡(공식 채널 @oyamadasohei): 恋はマーブルの海へ https://www.youtube.com/watch?v=Tmn_Oc0iBQo , OH MY GOD https://www.youtube.com/watch?v=dgSLFBDNTok , Kapachino https://www.youtube.com/watch?v=QC9fgEUPBHY .
+- 신규 confirmed `co-shu-nie-2027-01-16`: 29CM https://ticket.29cm.co.kr/catalog/4387663 (WebFetch로 본문 열람) + 공식 https://coshunie.jp/pages/shows . 대표곡(공식 'Cö shu Nie Official Channel' 업로드): 夢をみせて https://www.youtube.com/watch?v=8kiL6vN_bsM , SAKURA BURST https://www.youtube.com/watch?v=3-zox7j8YRM , Artificial Vampire https://www.youtube.com/watch?v=2ErjOIxCqD8 .
+- 신규 pending `retroriron-2026-12-05`: NOL 26012552 + 공식 live_information/detail/43734. 대표곡(@retroriron): UNITY https://www.youtube.com/watch?v=QlGEzNluBYw , エゴ https://www.youtube.com/watch?v=OF5KU3bOyw8 , AMANO-JAKU? https://www.youtube.com/watch?v=q3yWbdb6slg . 한글 별칭 미확인으로 pending.
+- 신규 pending `blue-note-tokyo-all-star-jazz-orchestra-2026-12-02`/`-12-03`: 리사 오노 공식 LIVE 페이지(양일 7:30 PM Lotte Concert Hall). 가격·오픈 일시·대표곡 미확인.
+- 프로필 이미지: oyamadasohei.jpg, coshunie_official.jpg, retroriron.jpg (각 공식 채널 아바타 900px, 육안 확인).
+- KIMCHIKURA × ANISAMA, NIGHT HIKE TOURS는 사용자 결정 대기로 손대지 않음.
+- 이번 미처리(다음): 오랄 시가레츠 YES24 상품 번호·한국어 등급명(12/11 오픈 전), Toshiki Soejima 예매 일시, sui sui duck·KOJI MATSUO·NEE·雪国·Nothing's Carved In Stone·Mass Of The Fermenting Dregs 예매 일시, ZAZEN BOYS 예매 일시·대표곡, Blue Note 롯데 가격, HALLEY 공식 출처, 美波·結束バンド·MYTH & ROID·高橋洋子 발표 대기. 7일 넘은 재검증: Kazumi 광주·성남·영등포·강동·대구, Kawasaki Takaya, Lovely Summer Chan, Necry Talkie, Fujii Kaze, Koresawa, kurayamisaka, NANAOAKARI, RUNIDRE 등(다음 홀수일).
 
 ## Run: 2026-11-28 (KST, 짝수일, 신규 발견 우선)
 
