@@ -63,6 +63,22 @@ Format: `- <event id> — verifiedAt=<date> — note`
 | halley-2026-12-13 (미등록) | HALLEY 2026-12-13 SPACE SODA 2002 | 2026-11-30 | 2026-11-30 | 공식 출처 전부 | (집계 사이트만, 공식 미열람) | 미등록. 집계 사이트상 구글 폼 예약·한국 밴드 합동 공연. 상세 조사 상한으로 미조사 | 다음 신규 조사 |
 | koji-matsuo 12/27 19:30 (미등록) | 마츠오 코지 팬미팅 12/27 19:30 | 2026-11-30 | 2026-11-30 | — | (검색 결과만) | 팬미팅이라 범위 외. 콘서트 레코드(16:00)와 별도 | 없음 |
 
+## Run: 2026-12-01 (KST, 홀수일, 재검증 우선)
+
+- 실행 2026-12-01 08:58 KST 시작(`date` 화요일, 1일=홀수 → 재검증 우선). 원격 `https://github.com/ych061661-hash/j-live-korea.git` 일치. 로컬 main이 origin/main보다 1커밋 뒤(db2dfed, 11/30 YOASOBI 오픈 후 확인)라 fast-forward만 함. 작업 트리 깨끗, 다른 실행 프로세스·git 락 없음. 신규 상세 조사 0건(발견 검색 2회, 신규 후보 없음).
+- 접근: 멜론 ticket.melon.com 상품은 박스 직접·WebFetch 모두 HTTP 423. YES24 Perf(60411·60147·60869)는 박스 기본 요청 시 stclab 봇매니저 deny 페이지로 302, WebFetch는 "비정상적인 접근으로 일시적으로 서비스 접속이 제한" → 우회하지 않고 YES24 본문을 근거로 쓰지 않음. 티켓링크 67336 빈 응답(JS). 롯데콘서트홀 261233 JS 템플릿만.
+- `nothings-carved-in-stone-2026-12-20` 재검증 verifiedAt 2026-12-01: https://www.ncis.jp/news/one-man-live-korea/ + https://nol.yanolja.com/ticket/products/26015587 — 12/20(일) 17:30/18:00 ROLLING HALL, 전석 스탠딩 88,000. 예매 오픈 일시 문구 여전히 없음 → pending 유지.
+- `koresawa-2027-02-27` 재검증 verifiedAt 2026-12-01: https://www.koresawa.jp/live.html — 2/27 17:30/18:00 YES24 WANDERLOCH HALL, 受付開始 10/22 20時, VIP 110,000 / 一般 99,000. 값 변경 없음.
+- `kurayamisaka-2027-01-09` 재검증 verifiedAt 2026-12-01: https://www.highjinkx.com/aosaka (1/9 18:30, 상상마당 라이브홀, 전석 스탠딩 88,000, 예매 오픈 9/17 12:00) + https://kurayamisaka.com/live/ (Seoul sold out 표시 유지, ticketStatusVerifiedAt 2026-12-01T09:00+09:00). YES24 상품 미열람으로 pending 유지.
+- `fujii-kaze-2027-01-09` 일정·예매일 재검증 verifiedAt 2026-12-01: https://hehn.fujiikaze.com/pwt/ (Opens 16:30 / Starts 18:00, Local sale June 17 7:00 PM KST, Melon Ticket, AEG Presents Asia), https://fujiikaze.com/news-article/news260610/. 좌석 가격은 이 페이지에 없고 멜론 423이라 priceVerifiedAt 2026-11-23 유지.
+- `nanaoakari-2027-01-30` 일정·예매일 재검증 verifiedAt 2026-12-01: https://www.sonymusic.co.jp/artist/nanaoakari/info/587463 , /587259 (OPEN 17:00/START 18:00 YES24 LIVE HALL, 10/7 20:00 판매). 가격·선예매는 YES24 미열람이라 기존 값·검증일 유지. 공식 한글 표기 미확인으로 pending 유지.
+- `yukiguni-2026-12-17` 부분 확인: 공식 https://ykq2.jp/live/376/ (12/17 Alive Hall, 雪国 / Ghost Bookstore)를 출처에 추가하고 hosting·concertDate·venue만 2026-12-01. 시작 시각·가격·예매 일시는 공식 페이지에 없고 멜론 423 → 최상위 verifiedAt(2026-11-23) 미갱신, pending 유지.
+- 판매 임박 재확인: `indigo-la-end-2027-02-13` 공식 https://indigolaend.com/news/1435/ (12/2 20:00 선착순, 각 99,000; to.livet.one/indigolaEnd2027 → ticket.yes24.com/Perf/60869 리다이렉트만 확인), `oyamada-sohei-2027-01-10` https://www.highjinkx.com/show-list/oyamada-sohei (12/3 12:00 오픈, 전석 스탠딩 66,000, 17:00), `the-oral-cigarettes-2027-04-03` https://theoralcigarettes.com/news/detail/3317 (12/11 18:00, YES24 상품 번호 여전히 미확인). 모두 값 변경 없음, verifiedAt 2026-12-01.
+- `mass-of-the-fermenting-dregs-2026-12-04` https://www.motfd.com/iwaouthetour 에서 Seoul SOLDOUT! 재확인(availability·ticketStatusVerifiedAt만 갱신).
+- `blue-note-...-2026-12-02/03` 가격 여전히 미확인. 문체부(mcst.go.kr)·KOPIS 계열 집계에 R160,000/S130,000/A100,000/B70,000/C40,000/시야방해R112,000/S91,000/A70,000이 있으나 공식 예매처·주최 원문이 아니라 저장하지 않음. 공연이 내일·모레라 다음 실행에는 종료 처리 대상.
+- 발표 대기 재오픈, 미등록 유지(변화 없음): 藍井エイル https://aoieir.jp/live/eir20261126/ , MYTH & ROID https://mythandroid.com/contents/1109283 , 美波 https://www.373official.com/posts/59243766/ , 高橋洋子 https://www.eva-info.jp/27375 , 結束バンド https://news.aniplex.co.jp/detail.html?id=71601 .
+- 이번 미처리(다음): 오랄 시가레츠 YES24 상품 번호(12/11 18:00 오픈 전), indigo la End 오픈(12/2 20:00) 후 확인, 小山田壮平 오픈(12/3 12:00), Toshiki Soejima·sui sui duck·KOJI MATSUO·NEE·雪国(시각·가격)·NCIS·MOTFD 예매 일시, ZAZEN BOYS 예매 일시·대표곡, HALLEY 공식 출처, 7일 넘게 미검증인 미래 레코드는 취소된 khaki 외 없음. 멜론 423·YES24 봇 제한 지속 시 공식 아티스트·주최 페이지로 대체. KIMCHIKURA × ANISAMA, NIGHT HIKE TOURS, Cö shu Nie 채널 건은 사용자 결정 대기로 손대지 않음.
+
 ## Run: 2026-11-30 (KST, 짝수일, 신규 발견 우선)
 
 - 실행 2026-11-30 08:55 KST 시작. origin/main(374f6dd, 주간 갱신)으로 fast-forward 후 작업. 판매 임박 항목을 먼저 재확인하고 신규 후보 5건(Oyamada Sohei, Cö shu Nie, RETRORIRON, Blue Note 롯데콘서트홀, HALLEY)을 조사함.

@@ -1675,14 +1675,14 @@
       "https://fujiikaze.com/news-article/news260610/",
       "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
     ],
-    "verifiedAt": "2026-11-23",
-    "scheduleVerifiedAt": "2026-11-23",
+    "verifiedAt": "2026-12-01",
+    "scheduleVerifiedAt": "2026-12-01",
     "verification": {
-      "hosting": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
-      "concertDate": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
-      "concertTime": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
-      "venue": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
-      "ticketDate": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
+      "hosting": { "status": "confirmed", "verifiedAt": "2026-12-01", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
+      "concertDate": { "status": "confirmed", "verifiedAt": "2026-12-01", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
+      "concertTime": { "status": "confirmed", "verifiedAt": "2026-12-01", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
+      "venue": { "status": "confirmed", "verifiedAt": "2026-12-01", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
+      "ticketDate": { "status": "confirmed", "verifiedAt": "2026-12-01", "sources": ["https://hehn.fujiikaze.com/pwt/", "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
       "price": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] },
       "ticketConditions": { "status": "confirmed", "verifiedAt": "2026-11-23", "sources": ["https://ticket.melon.com/csoon/detail.htm?csoonId=12366"] }
     },
@@ -6018,7 +6018,7 @@
     "hostingStatus": "confirmed",
     "ticketingStatus": "unverified",
     "ticketAvailability": "sold_out",
-    "ticketStatusVerifiedAt": "2026-11-27T09:06:00+09:00",
+    "ticketStatusVerifiedAt": "2026-12-01T09:00:00+09:00",
     "ticketStatusSource": "https://www.motfd.com/iwaouthetour",
     "seatPrices": [
       { "name": "전석", "price": 77000, "priceCurrency": "KRW" }
@@ -6032,7 +6032,7 @@
       "concertTime": { "status": "confirmed", "verifiedAt": "2026-11-27", "sources": ["https://ticket.melon.com/performance/index.htm?prodId=213843"] },
       "ticketing": { "status": "unverified", "checkedAt": "2026-11-27", "sources": ["https://ticket.melon.com/performance/index.htm?prodId=213843", "https://www.motfd.com/iwaouthetour"] },
       "price": { "status": "confirmed", "verifiedAt": "2026-11-27", "sources": ["https://ticket.melon.com/performance/index.htm?prodId=213843"] },
-      "availability": { "status": "confirmed", "verifiedAt": "2026-11-27", "sources": ["https://www.motfd.com/iwaouthetour"] },
+      "availability": { "status": "confirmed", "verifiedAt": "2026-12-01", "sources": ["https://www.motfd.com/iwaouthetour"] },
       "representativeSongs": { "status": "confirmed", "verifiedAt": "2026-11-15", "sources": ["https://www.motfd.com/", "https://www.youtube.com/channel/UC8HQ1Us0QsSb1i3UW6dJ26g", "https://www.youtube.com/watch?v=amDRAO9Ey30", "https://www.youtube.com/watch?v=G9Vjk1tIygo", "https://www.youtube.com/watch?v=5bdFRpvIudw"] }
     },
     "priceVerifiedAt": "2026-11-27",
@@ -6274,21 +6274,25 @@
       }
     ],
     "sources": [
-      "https://ticket.melon.com/performance/index.htm?prodId=214216"
+      "https://ticket.melon.com/performance/index.htm?prodId=214216",
+      "https://ykq2.jp/live/376/"
     ],
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
-          "https://ticket.melon.com/performance/index.htm?prodId=214216"
-        ]
+          "https://ticket.melon.com/performance/index.htm?prodId=214216",
+          "https://ykq2.jp/live/376/"
+        ],
+        "note": "2026-12-01 공식 사이트 ykq2.jp/live/376/: 2026.12.17(Thu) 雪国 Asia Tour 2026 “claras” in Seoul, 会場 ソウル・Alive Hall, 出演 雪国 / Ghost Bookstore. 시작 시각·가격·예매 일시는 공식 페이지에 없음. 멜론 상품은 HTTP 423으로 이번 미열람."
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
-          "https://ticket.melon.com/performance/index.htm?prodId=214216"
+          "https://ticket.melon.com/performance/index.htm?prodId=214216",
+          "https://ykq2.jp/live/376/"
         ]
       },
       "concertTime": {
@@ -6300,9 +6304,10 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
-          "https://ticket.melon.com/performance/index.htm?prodId=214216"
+          "https://ticket.melon.com/performance/index.htm?prodId=214216",
+          "https://ykq2.jp/live/376/"
         ]
       },
       "ticketing": {
@@ -6390,7 +6395,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.ncis.jp/news/one-man-live-korea/",
           "https://nol.yanolja.com/ticket/products/26015587"
@@ -6398,7 +6403,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.ncis.jp/news/one-man-live-korea/",
           "https://nol.yanolja.com/ticket/products/26015587"
@@ -6406,7 +6411,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.ncis.jp/news/one-man-live-korea/",
           "https://nol.yanolja.com/ticket/products/26015587"
@@ -6414,7 +6419,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.ncis.jp/news/one-man-live-korea/",
           "https://nol.yanolja.com/ticket/products/26015587"
@@ -6422,15 +6427,16 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-11-23",
+        "checkedAt": "2026-12-01",
         "sources": [
           "https://www.ncis.jp/news/one-man-live-korea/",
           "https://nol.yanolja.com/ticket/products/26015587"
-        ]
+        ],
+        "note": "2026-12-01 공식 ncis.jp 공지와 NOL 상품 본문 재확인: 12/20(일) 입장 17:30/시작 18:00, ROLLING HALL, 전석 스탠딩 88,000. 두 페이지 모두 일반예매·선예매 일시 문구 없음. NOL 예매대기 배지는 오픈 일시로 쓰지 않음."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.ncis.jp/news/one-man-live-korea/",
           "https://world.nol.com/en/ticket/products/26015587"
@@ -6447,9 +6453,9 @@
         ]
       }
     },
-    "priceVerifiedAt": "2026-11-23",
-    "scheduleVerifiedAt": "2026-11-23",
-    "verifiedAt": "2026-11-23",
+    "priceVerifiedAt": "2026-12-01",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-14T09:30:00+09:00",
     "organizer": "LOVE CHIPS INTERNATIONAL Inc."
   },
@@ -6493,7 +6499,7 @@
     "hostingStatus": "confirmed",
     "ticketingStatus": "confirmed",
     "ticketAvailability": "sold_out",
-    "ticketStatusVerifiedAt": "2026-11-23T09:00:00+09:00",
+    "ticketStatusVerifiedAt": "2026-12-01T09:00:00+09:00",
     "ticketStatusSource": "https://kurayamisaka.com/live/",
     "seatPrices": [
       {
@@ -6509,7 +6515,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/aosaka",
           "https://kurayamisaka.com/live/"
@@ -6517,7 +6523,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/aosaka",
           "https://kurayamisaka.com/live/"
@@ -6525,14 +6531,14 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/aosaka"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/aosaka",
           "https://kurayamisaka.com/live/"
@@ -6540,14 +6546,14 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/aosaka"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/aosaka"
         ]
@@ -6563,9 +6569,9 @@
         ]
       }
     },
-    "priceVerifiedAt": "2026-11-23",
-    "scheduleVerifiedAt": "2026-11-23",
-    "verifiedAt": "2026-11-23",
+    "priceVerifiedAt": "2026-12-01",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-14T09:30:00+09:00",
     "organizer": "Highjinkx"
   },
@@ -6628,7 +6634,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-22",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.sonymusic.co.jp/artist/nanaoakari/info/587463",
           "https://ticket.yes24.com/Perf/60411"
@@ -6636,7 +6642,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-22",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.sonymusic.co.jp/artist/nanaoakari/info/587463",
           "https://ticket.yes24.com/Perf/60411"
@@ -6644,7 +6650,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-22",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.sonymusic.co.jp/artist/nanaoakari/info/587463",
           "https://ticket.yes24.com/Perf/60411"
@@ -6652,7 +6658,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-22",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.sonymusic.co.jp/artist/nanaoakari/info/587463",
           "https://ticket.yes24.com/Perf/60411"
@@ -6660,11 +6666,12 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-22",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.sonymusic.co.jp/artist/nanaoakari/info/587259",
           "https://ticket.yes24.com/Perf/60411"
-        ]
+        ],
+        "note": "2026-12-01 소니 공식 587463·587259 재확인: 2027.01.30(Sat) OPEN 17:00/START 18:00 YES24 LIVE HALL, 10/7(水)20:00～販売, 주최 LIVET·주관 WANDERLOCH. 가격·선예매는 이 공지에 없고 YES24 상품은 봇 접근 제한으로 이번 미열람이라 기존 2026-11-22 값 유지."
       },
       "presale": {
         "status": "confirmed",
@@ -6704,8 +6711,8 @@
       }
     },
     "priceVerifiedAt": "2026-11-22",
-    "scheduleVerifiedAt": "2026-11-22",
-    "verifiedAt": "2026-11-22",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-22T10:40:00+09:00",
     "organizer": "마운드미디어 주식회사"
   },
@@ -6767,7 +6774,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://indigolaend.com/news/1435/",
           "https://ticket.yes24.com/Perf/60869"
@@ -6776,7 +6783,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://indigolaend.com/news/1435/",
           "https://ticket.yes24.com/Perf/60869"
@@ -6785,7 +6792,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://indigolaend.com/news/1435/",
           "https://ticket.yes24.com/Perf/60869"
@@ -6794,7 +6801,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://indigolaend.com/news/1435/",
           "https://ticket.yes24.com/Perf/60869"
@@ -6803,16 +6810,16 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://indigolaend.com/news/1435/",
           "https://ticket.yes24.com/Perf/60869"
         ],
-        "note": "2026-11-30 공식 공지(12월 2일 20:00 선착순)와 YES24 상품 본문 TICKET OPEN 2026.12.02(수) 20:00 일치. 선예매 문구 없음."
+        "note": "2026-12-01 공식 공지 재확인: 12월 2일 20:00~ 선착순, 1층 스탠딩/2층 지정 좌석 각 KRW 99,000, 17:30/18:00. 공식 링크 to.livet.one/indigolaEnd2027 → ticket.yes24.com/Perf/60869 리다이렉트 확인. YES24 상품 본문은 이번 봇 접근 제한으로 미열람(2026-11-30 열람값 유지). 선예매 문구 없음."
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-28",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://indigolaend.com/news/1435/"
         ],
@@ -6849,8 +6856,8 @@
       }
     },
     "priceVerifiedAt": "2026-11-30",
-    "scheduleVerifiedAt": "2026-11-30",
-    "verifiedAt": "2026-11-30",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-22T10:40:00+09:00",
     "organizer": "마운드미디어 주식회사"
   },
@@ -6918,7 +6925,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.koresawa.jp/live.html",
           "https://ticket.melon.com/performance/index.htm?prodId=214074"
@@ -6926,7 +6933,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.koresawa.jp/live.html",
           "https://ticket.melon.com/performance/index.htm?prodId=214074"
@@ -6934,7 +6941,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.koresawa.jp/live.html",
           "https://ticket.melon.com/performance/index.htm?prodId=214074"
@@ -6942,7 +6949,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.koresawa.jp/live.html",
           "https://ticket.melon.com/performance/index.htm?prodId=214074"
@@ -6950,18 +6957,19 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.koresawa.jp/live.html"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.koresawa.jp/live.html",
           "https://ticket.melon.com/performance/index.htm?prodId=214074"
-        ]
+        ],
+        "note": "2026-12-01 공식 live.html 재확인: VIP(1층 스탠딩) 110,000 / 一般(1층 스탠딩·2층 지정석) 99,000, チケット受付開始 2026年10月22日 20時, 17:30開場/18:00開演. 멜론(HTTP 423)·YES24(봇 접근 제한)는 이번 열람 불가."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -6974,9 +6982,9 @@
         ]
       }
     },
-    "priceVerifiedAt": "2026-11-23",
-    "scheduleVerifiedAt": "2026-11-23",
-    "verifiedAt": "2026-11-23",
+    "priceVerifiedAt": "2026-12-01",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-14T09:30:00+09:00",
     "organizer": "위트(weete)"
   },
@@ -7497,39 +7505,39 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ],
-        "note": "2026-11-30 공식 공지 재확인: 12/11(FRI)18:00 TICKET ON SALE, http://ticket.yes24.com. YES24 상품 번호·오픈 공지 원문은 이번에도 찾지 못함(YES24 공지 목록 페이지는 HTTP 500, 검색은 미사용)."
+        "note": "2026-12-01 공식 공지 재확인: OPEN 17:30 START 18:00, 12/11(FRI)18:00 TICKET ON SALE, http://ticket.yes24.com. YES24 상품 번호는 여전히 미확인(YES24 봇 접근 제한, 상품 ID 추측 금지)."
       },
       "presale": {
         "status": "confirmed",
@@ -7567,8 +7575,8 @@
       }
     },
     "priceVerifiedAt": "2026-11-25",
-    "scheduleVerifiedAt": "2026-11-30",
-    "verifiedAt": "2026-11-30",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-22T10:40:00+09:00"
   },
   {
@@ -8489,7 +8497,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/show-list/oyamada-sohei",
           "https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/"
@@ -8497,7 +8505,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/show-list/oyamada-sohei",
           "https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/"
@@ -8505,7 +8513,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/show-list/oyamada-sohei",
           "https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/"
@@ -8514,7 +8522,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/show-list/oyamada-sohei",
           "https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/"
@@ -8522,16 +8530,16 @@
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/show-list/oyamada-sohei",
           "https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/"
         ],
-        "note": "하이징크스 *예매 오픈: 2026년 12월 3일 목요일 오후 12시, 공식 사이트 12月3日 12:00〜チケット発売開始. 일반 예매 티켓링크(67336)·TICKETLINK GLOBAL. 선예매 문구 없음. 티켓링크 상품 본문은 JS 렌더링이라 제목(Oyamada Sohei Acoustic Live in Seoul)만 확인."
+        "note": "2026-12-01 하이징크스 공연 페이지 재확인: 2027. 01. 10. SUN. 17:00, KT&G 상상마당 홍대 라이브홀, 전석 스탠딩 66,000 원, *예매 오픈: 2026년 12월 3일 목요일 오후 12시. 선예매 문구 없음. 티켓링크 상품 본문은 JS 렌더링으로 빈 응답."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-30",
+        "verifiedAt": "2026-12-01",
         "sources": [
           "https://www.highjinkx.com/show-list/oyamada-sohei"
         ],
@@ -8558,9 +8566,9 @@
         "note": "오야마다 소헤이는 주최 하이징크스 페이지 표기, 小山田壮平는 공식 사이트 표기."
       }
     },
-    "priceVerifiedAt": "2026-11-30",
-    "scheduleVerifiedAt": "2026-11-30",
-    "verifiedAt": "2026-11-30",
+    "priceVerifiedAt": "2026-12-01",
+    "scheduleVerifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
     "createdAt": "2026-11-30T09:30:00+09:00",
     "organizer": "하이징크스(Highjinkx)"
   },
@@ -8884,15 +8892,15 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-11-30",
+        "checkedAt": "2026-12-01",
         "sources": [
           "https://www.lotteconcerthall.com/product/performance/261233"
         ],
-        "note": "롯데콘서트홀 상품 페이지는 제목(블루노트도쿄올스타재즈오케스트라 with LISA ONO 내한공연)만 보이고 본문·회차·가격은 JS 템플릿이라 미렌더링(박스 직접·WebFetch 모두). 예매 오픈 일시·가격 미확인. 집계 사이트의 R 160,000~C 40,000은 저장하지 않음."
+        "note": "롯데콘서트홀 상품 페이지는 제목(블루노트도쿄올스타재즈오케스트라 with LISA ONO 내한공연)만 보이고 본문·회차·가격은 JS 템플릿이라 미렌더링(박스 직접·WebFetch 모두). 예매 오픈 일시·가격 미확인. 집계 사이트의 R 160,000~C 40,000은 저장하지 않음. 2026-12-01 롯데콘서트홀 상품 페이지 재시도: 여전히 JS 템플릿만 반환. 문체부·KOPIS 계열 집계 페이지의 R 160,000~C 40,000 및 시야방해석 가격은 공식 예매처·주최 원문이 아니라 저장하지 않음."
       },
       "price": {
         "status": "unverified",
-        "checkedAt": "2026-11-30",
+        "checkedAt": "2026-12-01",
         "sources": [
           "https://www.lotteconcerthall.com/product/performance/261233"
         ]
@@ -8967,15 +8975,15 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-11-30",
+        "checkedAt": "2026-12-01",
         "sources": [
           "https://www.lotteconcerthall.com/product/performance/261233"
         ],
-        "note": "롯데콘서트홀 상품 페이지는 제목(블루노트도쿄올스타재즈오케스트라 with LISA ONO 내한공연)만 보이고 본문·회차·가격은 JS 템플릿이라 미렌더링(박스 직접·WebFetch 모두). 예매 오픈 일시·가격 미확인. 집계 사이트의 R 160,000~C 40,000은 저장하지 않음."
+        "note": "롯데콘서트홀 상품 페이지는 제목(블루노트도쿄올스타재즈오케스트라 with LISA ONO 내한공연)만 보이고 본문·회차·가격은 JS 템플릿이라 미렌더링(박스 직접·WebFetch 모두). 예매 오픈 일시·가격 미확인. 집계 사이트의 R 160,000~C 40,000은 저장하지 않음. 2026-12-01 롯데콘서트홀 상품 페이지 재시도: 여전히 JS 템플릿만 반환. 문체부·KOPIS 계열 집계 페이지의 R 160,000~C 40,000 및 시야방해석 가격은 공식 예매처·주최 원문이 아니라 저장하지 않음."
       },
       "price": {
         "status": "unverified",
-        "checkedAt": "2026-11-30",
+        "checkedAt": "2026-12-01",
         "sources": [
           "https://www.lotteconcerthall.com/product/performance/261233"
         ]
