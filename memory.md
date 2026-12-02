@@ -495,3 +495,9 @@ Discovered but NOT investigated this run (discovery-only, over the 5-candidate c
 - 21:03에 공식 Melon Ticket 상품 페이지를 예매 시작 시각(20:00) 이후 다시 열어 확인: https://ticket.melon.com/performance/index.htm?prodId=214279
 - 공연일시(2027-04-17 19:30), 고양종합운동장 주경기장, SR 187,000원/R 154,000원/S 143,000원, 위버스 인증 기간 및 선예매(11/30 18:00–18:59), 일반예매(11/30 20:00), 1인 3매 조건은 페이지에 그대로 표시됨. 이번 재확인에서 공식 정보 변경 없음.
 - 실시간 잔여석·매진·판매 현황은 조회하지 않음. events.json의 공연 사실 변경이 없어 데이터 생성·테스트·배포는 실행하지 않음.
+
+## Post-open verification: indigo la End — 2026-12-02 (KST)
+
+- 20:57에 indigo la End 공식 공지 판매 시작 시각(20:00) 이후 재확인: https://indigolaend.com/news/1435/ . 2027-02-13, YES24 WANDERLOCH HALL, 입장 17:30/시작 18:00, 1층 스탠딩·2층 지정 좌석 각 KRW 99,000, 12/2 20:00 선착순 판매, 선예매 공지 없음으로 기존 값과 일치.
+- 공식 YES24 상품 URL https://ticket.yes24.com/Perf/60869 는 웹 열기 도구에서 접근 불가. 우회하지 않음. 잔여석·매진·판매 현황은 확인하지 않음.
+- 공연 데이터 변경 없음. 데이터 생성·테스트·배포는 실행하지 않음.
