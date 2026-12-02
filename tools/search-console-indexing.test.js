@@ -87,7 +87,7 @@ test("publishes hosting-confirmed pending events as noindex pages without ads", 
   const event = {
     id: "pending-hosting",
     artist: "Pending Artist",
-    concertDate: "2026-12-01",
+    concertDate: "2027-12-01",
     time: "오후 7:00",
     venue: "Pending Hall",
     status: "pending",
