@@ -511,3 +511,9 @@ Discovered but NOT investigated this run (discovery-only, over the 5-candidate c
 - 20:57에 indigo la End 공식 공지 판매 시작 시각(20:00) 이후 재확인: https://indigolaend.com/news/1435/ . 2027-02-13, YES24 WANDERLOCH HALL, 입장 17:30/시작 18:00, 1층 스탠딩·2층 지정 좌석 각 KRW 99,000, 12/2 20:00 선착순 판매, 선예매 공지 없음으로 기존 값과 일치.
 - 공식 YES24 상품 URL https://ticket.yes24.com/Perf/60869 는 웹 열기 도구에서 접근 불가. 우회하지 않음. 잔여석·매진·판매 현황은 확인하지 않음.
 - 공연 데이터 변경 없음. 데이터 생성·테스트·배포는 실행하지 않음.
+
+## Post-open verification: Oyamada Sohei — 2026-12-03 (KST)
+
+- 21:03에 예매 오픈(12:00) 이후 공식 아티스트 공지와 주최사 페이지를 다시 열어 확인: https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/ ; https://www.highjinkx.com/show-list/oyamada-sohei . 2027-01-10 17:00, KT&G 상상마당 홍대 라이브홀, 전석 스탠딩 66,000원, 티켓 판매 시작 12/3 12:00 내용은 기존과 일치.
+- 티켓링크 상품 https://www.ticketlink.co.kr/product/67336 에서 읽을 수 있는 본문이 제공되지 않음. 접근 우회·구매 흐름 진입 없이 종료. 실시간 잔여석·매진·판매 현황은 확인하지 않음.
+- events.json 사실 변경 없음. 데이터 생성·테스트·배포는 실행하지 않음.
