@@ -3689,9 +3689,9 @@
     "presaleStatus": "checking",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-03",
-    "scheduleVerifiedAt": "2026-12-03",
-    "priceVerifiedAt": "2026-12-03",
+    "verifiedAt": "2026-12-04",
+    "scheduleVerifiedAt": "2026-12-04",
+    "priceVerifiedAt": "2026-12-04",
     "sources": [
       "https://ticket.yes24.com/Perf/59963",
       "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3714,7 +3714,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3722,7 +3722,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://www.highjinkx.com/show-list/zazen-boys",
           "https://ticket.yes24.com/Perf/59963"
@@ -3730,16 +3730,16 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
         ],
-        "note": "2026-12-03 하이징크스 재확인: 12/6 17:00, 무신사 개러지, 전석 스탠딩 99,000. 예매 오픈 일시 문구 없음. YES24 상품 페이지는 같은 날 Perf/60869·61287이 접속 제한이라 59963은 재시도하지 않음. 기존 등급명·가격 유지."
+        "note": "2026-12-04 하이징크스 재확인: 2026.12.6 17:00, 무신사 개러지, 전석 스탠딩 99,000. 예매 오픈 일시 문구 없음. 선예매 문구 없음. YES24 Perf/59963은 이번 미재오픈(이전 접속 제한). 기존 등급명 스탠딩석 유지."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3748,9 +3748,9 @@
       },
       "representativeSongs": {
         "status": "unverified",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "sources": [],
-        "note": "2026-12-03 공식 사이트 mukaishutoku.com/zazenboys.html HTTP 504. 동영상 탭은 제목이 렌더링되지 않음. 채널 공식 연결을 공식 사이트에서 확인하지 못해 대표곡은 저장하지 않음."
+        "note": "2026-12-04 공식 사이트 https://mukaishutoku.com/zazenboys.html HTTP 504. 공식 사이트가 채널을 연결하지 못해 대표곡은 저장하지 않음. 펜더 뉴스·위키의 유튜브 링크는 공식 근거로 쓰지 않음."
       }
     }
   },
@@ -4735,9 +4735,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-03",
-    "scheduleVerifiedAt": "2026-12-03",
-    "priceVerifiedAt": "2026-12-03",
+    "verifiedAt": "2026-12-04",
+    "scheduleVerifiedAt": "2026-12-04",
+    "priceVerifiedAt": "2026-12-04",
     "sources": [
       "https://neeofficial.jp/contents/1109451",
       "https://ticket.melon.com/performance/index.htm?prodId=213863",
@@ -4769,20 +4769,20 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-02",
+        "verifiedAt": "2026-12-04",
         "sources": [
-          "https://neeofficial.jp/contents/1109451",
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
-        ]
+        ],
+        "note": "멜론 상품 공연시간 2026년 12월 18일(금) 오후 8시. 공식 공지에는 시작 시각이 없음."
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "sources": [
           "https://neeofficial.jp/contents/1109451",
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
         ],
-        "note": "2026-12-03 공식 공지 재확인: 판매일 2026.09.29(Tue)만 있고 시각 없음. 가격 88,000원. 선예매 문구 없음. 멜론 213863은 HTTP 423이라 시작 시각(저장된 오후 8:00)은 이번 미재확인."
+        "note": "2026-12-04 공식 공지와 멜론 213863 재확인. 판매일은 2026.09.29(Tue)만 있고 시각은 두 본문에 없음. 전석 스탠딩 88,000원. 선예매 문구 없음. 시작 시각은 멜론이 오후 8시."
       },
       "presale": {
         "status": "confirmed",
@@ -4794,11 +4794,12 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://neeofficial.jp/contents/1109451",
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
-        ]
+        ],
+        "note": "공식 공지 88,000원, 멜론 전석 스탠딩 88,000원."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -6767,9 +6768,9 @@
     "presaleStatus": "checking",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-02",
-    "scheduleVerifiedAt": "2026-12-02",
-    "priceVerifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-04",
+    "scheduleVerifiedAt": "2026-12-04",
+    "priceVerifiedAt": "2026-12-04",
     "sources": [
       "https://ticket.melon.com/performance/index.htm?prodId=214216",
       "https://ykq2.jp/live/376/"
@@ -6792,16 +6793,16 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
         ],
-        "note": "2026-12-03 공식 사이트 ykq2.jp/live/376/ 재확인: 2026.12.17 Alive Hall, 雪国 / Ghost Bookstore. 시작 시각·가격·예매 일시는 여전히 없음. 티켓 단축주소 kko.to/SBnFOhmZjc 는 열람 시간 초과. 멜론 214216은 HTTP 423. 저장된 시각·가격·예매일은 유지하고 최상위 verifiedAt은 2026-12-02."
+        "note": "2026-12-04 멜론 214216 재확인: 2026-12-17 오후 8시, 얼라이브홀, 스탠딩 66,000원. 예매 오픈 일시는 상품 본문에 없음. 공식 라이브 페이지 ykq2.jp/live/376/ 는 날짜·Alive Hall·출연만 있고 시각·가격·예매일 없음. 선예매 문구 없음."
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
@@ -6809,14 +6810,15 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-02",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216"
-        ]
+        ],
+        "note": "멜론 상품 공연시간 2026년 12월 17일(목) 오후 8시."
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
@@ -6824,17 +6826,20 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-02",
+        "checkedAt": "2026-12-04",
         "sources": [
-          "https://ticket.melon.com/performance/index.htm?prodId=214216"
-        ]
+          "https://ticket.melon.com/performance/index.htm?prodId=214216",
+          "https://ykq2.jp/live/376/"
+        ],
+        "note": "멜론 상품과 공식 라이브 페이지 모두 일반예매·선예매 일시를 적지 않음."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-02",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216"
-        ]
+        ],
+        "note": "멜론 기본가 스탠딩 66,000원. 다른 등급 없음."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -7829,9 +7834,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-03",
-    "scheduleVerifiedAt": "2026-12-03",
-    "priceVerifiedAt": "2026-12-03",
+    "verifiedAt": "2026-12-04",
+    "scheduleVerifiedAt": "2026-12-04",
+    "priceVerifiedAt": "2026-12-04",
     "sources": [
       "https://theoralcigarettes.com/news/detail/3317",
       "https://theoralcigarettes.com/news/list/4",
@@ -7861,39 +7866,39 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ],
-        "note": "2026-12-03 공식 상세·라이브 목록 재확인: OPEN 17:30/START 18:00, 2026/12/11(FRI)18:00, KRW 110,000(1階スタンディング／2階指定席), 선예매 문구 없음. YES24 Perf/61287과 English/Perf/61287은 비정상 접근 제한. 영문 목록에는 공연명이 있으나 이번 본문 변환에서 상품 번호 링크는 다시 읽지 못함. 저장된 vendorUrl 61287과 일본어 등급명 유지."
+        "note": "2026-12-04 공식 라이브 목록 재확인: 2027/4/3 YES24 LIVE HALL, 개장 17:30/개연 18:00, KRW 110,000(1階スタンディング／2階指定席), 일반예매 2026/12/11(FRI)18:00, 선예매 문구 없음. YES24 Perf/61287은 비정상 접근 제한. 영문 목록에 공연명은 있으나 한국어 등급명은 읽지 못함. 일본어 등급명 유지."
       },
       "presale": {
         "status": "confirmed",
@@ -7904,7 +7909,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://theoralcigarettes.com/news/list/4",
           "https://theoralcigarettes.com/news/list/4?page=2"
@@ -9230,9 +9235,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-03",
-    "scheduleVerifiedAt": "2026-12-03",
-    "priceVerifiedAt": "2026-12-03",
+    "verifiedAt": "2026-12-04",
+    "scheduleVerifiedAt": "2026-12-04",
+    "priceVerifiedAt": "2026-12-04",
     "sources": [
       "https://www.halley-official.com/",
       "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
@@ -9261,7 +9266,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
@@ -9271,7 +9276,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
@@ -9279,7 +9284,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://www.halley-official.com/",
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
@@ -9288,7 +9293,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
@@ -9296,17 +9301,17 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-03",
+        "checkedAt": "2026-12-04",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
         ],
-        "note": "2026-12-03 공식 사이트·TOY'S FACTORY 재확인: 예매 43,000 / 현매 48,000, OPEN 18:30/START 19:00. 일반예매 오픈 일시는 두 본문에 없음. 선예매 문구 없음. 예약 폼은 이번 미재오픈. 1음료는 티켓가 별도."
+        "note": "2026-12-04 공식 사이트 재확인: 예매 43,000 / 현매 48,000, OPEN 18:30/START 19:00. 일반예매 오픈 일시는 본문에 없음. 선예매 문구 없음. 1음료는 티켓가 별도. 예약 폼은 이번 미재오픈."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-04",
         "sources": [
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform",
           "https://www.halley-official.com/",
@@ -9335,6 +9340,128 @@
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
         ],
         "note": "한국어·일본어 본문 모두 HALLEY. 별도 한글·일본어 표기는 연 페이지에 없음."
+      }
+    }
+  },
+  "shinsei-kamattechan-2027-02-21": {
+    "artist": "Shinsei Kamattechan",
+    "concertDate": "2027-02-21",
+    "time": "오후 7:00",
+    "venue": "YES24 LIVE HALL",
+    "vendor": "멜론티켓",
+    "vendorUrl": "https://ticket.melon.com/performance/index.htm?prodId=214468",
+    "ticketDate": "2026-12-11",
+    "ticketTime": "오후 6:00",
+    "presaleDate": "",
+    "presaleTime": "",
+    "presaleStatus": "none",
+    "status": "confirmed",
+    "ticketLabel": null,
+    "verifiedAt": "2026-12-04",
+    "scheduleVerifiedAt": "2026-12-04",
+    "priceVerifiedAt": "2026-12-04",
+    "sources": [
+      "https://shinseikamattechan.jp/contents/1134127",
+      "https://ticket.melon.com/performance/index.htm?prodId=214468",
+      "https://ticket.melon.com/csoon/detail.htm?csoonId=13441"
+    ],
+    "price": 110000,
+    "priceCurrency": "KRW",
+    "seatPrices": [
+      {
+        "name": "전석",
+        "price": 110000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "ticketAvailability": null,
+    "ticketStatusVerifiedAt": null,
+    "ticketStatusSource": null,
+    "seriesId": null,
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/performance/index.htm?prodId=214468"
+        ]
+      },
+      "concertDate": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/performance/index.htm?prodId=214468"
+        ]
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/performance/index.htm?prodId=214468"
+        ],
+        "note": "공식 한국어 블록 7PM, 멜론 상품 오후 7시."
+      },
+      "venue": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/performance/index.htm?prodId=214468"
+        ],
+        "note": "YES24 LIVE HALL / 예스24 라이브홀."
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13441"
+        ],
+        "note": "일반예매 2026-12-11(금) 18:00 KST. 공식 본문은 YES24와 멜론. YES24 판매 페이지는 추후 추가라 상품 URL은 멜론 214468. 선예매 문구 없음."
+      },
+      "presale": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13441"
+        ],
+        "note": "일반발매만 안내. 선예매 문구 없음."
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/performance/index.htm?prodId=214468"
+        ],
+        "note": "전석 110,000원. 등급은 하나."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/773607",
+          "https://www.youtube.com/watch?v=goXKlOozyx8",
+          "https://www.youtube.com/watch?v=46n6dTrDJh4",
+          "https://www.youtube.com/watch?v=Nho1IUPwaY8",
+          "https://www.youtube.com/@kamattechannel"
+        ],
+        "note": "공식 사이트가 링크한 Official YouTube /c/kamattechannel. canonical 채널 ID UCp6p4QMnrhszX8rhzgy_q2Q. oEmbed 업로더 かまってチャンネル【公式】. Music Video 3곡. 僕の戦争 페이지 channelId가 같은 채널. 라이브·쇼츠 제외. 조회수는 검색으로 열린 영상 메타의 상위 3곡(僕の戦争, フロントメモリー, 僕は頑張るよっ)이며 이번 oEmbed에는 조회수가 없음."
+      },
+      "aliases": {
+        "status": "confirmed",
+        "checkedAt": "2026-12-04",
+        "sources": [
+          "https://shinseikamattechan.jp/contents/1134127",
+          "https://ticket.melon.com/performance/index.htm?prodId=214468"
+        ],
+        "note": "신세이 카맛테쨩은 멜론 상품명 괄호, 神聖かまってちゃん은 공식 사이트."
       }
     }
   }

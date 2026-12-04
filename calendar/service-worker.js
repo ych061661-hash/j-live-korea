@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "j-live-pwa-v110-20261128-shows";
+const CACHE_VERSION = "j-live-pwa-v111-20261204-shows";
 const APP_SHELL = [
   "/calendar/",
   "/calendar/index.html",

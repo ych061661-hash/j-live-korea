@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-12-04-ticket-open-shinsei-kamattechan-2027-02-21",
+    "date": "2026-12-04",
+    "kind": "ticket-open",
+    "label": "티켓 오픈",
+    "artist": "Shinsei Kamattechan",
+    "eventId": "shinsei-kamattechan-2027-02-21",
+    "concertDate": "2027-02-21",
+    "summary": "예매 일정이 공개됐습니다. 일반예매 2026년 12월 11일(금) 오후 6:00.",
+    "url": "https://shinseikamattechan.jp/contents/1134127",
+    "verifiedAt": "2026-12-04",
+    "recordedAt": "2026-12-04",
+    "dateMeaning": "recorded"
+  },
+  {
+    "id": "2026-12-04-announcement-shinsei-kamattechan-2027-02-21",
+    "date": "2026-12-04",
+    "kind": "announcement",
+    "label": "신규 공연",
+    "artist": "Shinsei Kamattechan",
+    "eventId": "shinsei-kamattechan-2027-02-21",
+    "concertDate": "2027-02-21",
+    "summary": "2027년 2월 21일(일) 오후 7:00 YES24 LIVE HALL 공연이 발표됐습니다.",
+    "url": "https://shinseikamattechan.jp/contents/1134127",
+    "verifiedAt": "2026-12-04",
+    "recordedAt": "2026-12-04",
+    "dateMeaning": "recorded"
+  },
+  {
     "id": "2026-11-30-ticket-open-oyamada-sohei-2027-01-10",
     "date": "2026-11-30",
     "kind": "ticket-open",
