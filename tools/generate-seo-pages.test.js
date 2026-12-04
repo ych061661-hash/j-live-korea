@@ -7,6 +7,14 @@ const path = require("node:path");
 const { weeklyRedirectRules } = require("./generate-seo-pages");
 const { articleStructuredData, buildSeries, dataReportHtml, eventPageDecision, hasEditorialGuide, hasIndexableEventContent, homepageMeta, homepageScheduleMarkup, humanDate, isFreshlyVerified, relatedEvents, renderEventPage, richEventGuideMarkup, seoulDateKey, seriesDatesMarkup, songsMarkup, sourceLabel, structuredData, ticketGuideMarkup, ticketGroups, ticketGroupsMarkup, venueGuideForEvent, venueIndexHtml, venuePageHtml, venueRelatedEventsMarkup } = require("./generate-seo-pages");
 
+test("event detail uses the explicit booking label rather than assuming general sale", () => {
+  const event = { id: "band", artist: "Band", concertDate: "2026-12-06", venue: "Hall", status: "pending", ticketLabel: "예매", ticketDate: "2026-09-09", ticketTime: "오후 12:00", sources: [], songs: [] };
+  const template = fs.readFileSync(path.join(__dirname, "event-page-template.html"), "utf8");
+  const html = renderEventPage({ event, events: [event], group: [event], primary: event, editorial: {}, siteUrl: "https://j-live.kr", template, today: "2026-12-04" });
+  assert.match(html, /<dt>예매<\/dt><dd id="factTicket">/);
+  assert.doesNotMatch(html, /<dt>일반예매<\/dt><dd id="factTicket">/);
+});
+
 test("groups consecutive dates and selects the first future performance", () => {
   const base = { artist: "Artist", venue: "Venue", vendorUrl: "https://tickets.example/event" };
   const events = [

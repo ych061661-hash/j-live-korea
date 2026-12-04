@@ -563,7 +563,7 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
     .replace('<dd id="factVenue"></dd>', `<dd id="factVenue">${escapeHtml(event.venue)}</dd>`)
     .replace('<dd id="factPrice"></dd>', `<dd id="factPrice">${escapeHtml(Array.isArray(event.seatPrices) && event.seatPrices.length ? event.seatPrices.map(item => `${item.name} ${Number(item.price).toLocaleString("ko-KR")}원`).join(" · ") : editorial.ticketGuides?.[event.artist]?.price || visitor.priceStatus(event).label)}</dd>`)
     .replace('<dd id="factPresale"></dd>', `<dd id="factPresale">${escapeHtml(presaleDisplay(event))}</dd>`)
-    .replace('<dd id="factTicket"></dd>', `<dd id="factTicket">${escapeHtml(ticketDateDisplay(event))}</dd>`)
+    .replace('<dt>일반예매</dt><dd id="factTicket"></dd>', `<dt>${escapeHtml(event.ticketLabel || "일반예매")}</dt><dd id="factTicket">${escapeHtml(ticketDateDisplay(event))}</dd>`)
     .replace('<dd id="factVendor"></dd>', `<dd id="factVendor">${escapeHtml(event.vendor || "미정")}</dd>`)
     .replace('<dd id="factAvailability"></dd>', `<dd id="factAvailability">${escapeHtml(ticketAvailabilityDisplay(event))}</dd>`)
     .replace('<dd id="factScheduleVerified"></dd>', `<dd id="factScheduleVerified">${escapeHtml(visitor.verificationDates(event).schedule || "미기록")}</dd>`)

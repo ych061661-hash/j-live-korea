@@ -215,10 +215,10 @@ function renderHomeConcertCard(series) {
   const occurrences = Array.isArray(series) ? series : [series];
   const schedule = occurrences[0];
   const status = schedule.status === "cancelled" ? "공식 취소" : schedule.status === "postponed" ? "공식 연기 · 새 일정은 상세의 공식 출처에서 확인하세요" : "";
-  const dates = occurrences.map(item => `<li><a href="./events/${encodeURIComponent(item.id)}"><time>${escapeHtml(formatAttendanceDate(item.concertDate))}${item.time ? ` · ${escapeHtml(item.time)}` : " · 시간 미확인"}</time><span>회차 상세</span></a>${occurrences.length > 1 ? `<small>${escapeHtml(window.JLIVE_VISITOR?.ticketStatus(item).label || "예매 일정 미확인")} · 판매 상태 ${escapeHtml(ticketAvailabilityDisplay(item))} · 일반예매 ${escapeHtml(ticketDateDisplay(item))}${item.presaleDate || item.presaleStatus ? ` · 선예매 ${escapeHtml(presaleDisplay(item))}` : ""} · 가격 ${homePriceMarkup(item)}</small>` : ""}</li>`).join("");
+  const dates = occurrences.map(item => `<li><a href="./events/${encodeURIComponent(item.id)}"><time>${escapeHtml(formatAttendanceDate(item.concertDate))}${item.time ? ` · ${escapeHtml(item.time)}` : " · 시간 미확인"}</time><span>회차 상세</span></a>${occurrences.length > 1 ? `<small>${escapeHtml(window.JLIVE_VISITOR?.ticketStatus(item).label || "예매 일정 미확인")} · 판매 상태 ${escapeHtml(ticketAvailabilityDisplay(item))} · ${escapeHtml(item.ticketLabel || "일반예매")} ${escapeHtml(ticketDateDisplay(item))}${item.presaleDate || item.presaleStatus ? ` · 선예매 ${escapeHtml(presaleDisplay(item))}` : ""} · 가격 ${homePriceMarkup(item)}</small>` : ""}</li>`).join("");
   const prices = new Set(occurrences.map(item => JSON.stringify(item.seatPrices || [])));
   const ticketState = window.JLIVE_VISITOR?.ticketStatus(schedule) || { label: "정보 미확인" };
-  return `<article class="home-schedule-card" data-home-event-id="${escapeHtml(schedule.id)}"><div><span class="section-kicker">${escapeHtml(schedule.genre || "J-POP")}</span><h3><a href="./events/${encodeURIComponent(schedule.id)}">${escapeHtml(homeArtistName(schedule))}</a>${occurrences.length > 1 ? ` <small>${occurrences.length}회</small>` : ""}</h3>${status ? `<p class="home-schedule-status">${status}</p>` : ""}</div><dl><div><dt>회차</dt><dd><ul class="home-series-dates">${dates}</ul></dd></div><div><dt>공연장</dt><dd>${escapeHtml(schedule.venue || "미확인")}</dd></div><div><dt>예매 일정</dt><dd>${escapeHtml(ticketState.label)}${ticketState.note ? ` · ${escapeHtml(ticketState.note)}` : ""}</dd></div><div><dt>판매 상태</dt><dd>${escapeHtml(ticketAvailabilityDisplay(schedule))}</dd></div>${occurrences.length === 1 ? `<div><dt>일반예매</dt><dd>${escapeHtml(ticketDateDisplay(schedule))}</dd></div>${schedule.presaleDate || schedule.presaleStatus ? `<div><dt>선예매</dt><dd>${escapeHtml(presaleDisplay(schedule))}</dd></div>` : ""}<div><dt>가격</dt><dd>${homePriceMarkup(schedule)}</dd></div>` : prices.size === 1 ? `<div><dt>가격</dt><dd>${homePriceMarkup(schedule)}</dd></div>` : ""}</dl><p class="home-schedule-verified">${escapeHtml(scheduleVerificationDisplay(schedule))}</p><div class="home-schedule-links">${schedule.vendorUrl ? `<a href="${escapeHtml(schedule.vendorUrl)}" target="_blank" rel="noopener noreferrer">공식 예매처 <span aria-hidden="true">↗</span></a>` : ""}</div></article>`;
+  return `<article class="home-schedule-card" data-home-event-id="${escapeHtml(schedule.id)}"><div><span class="section-kicker">${escapeHtml(schedule.genre || "J-POP")}</span><h3><a href="./events/${encodeURIComponent(schedule.id)}">${escapeHtml(homeArtistName(schedule))}</a>${occurrences.length > 1 ? ` <small>${occurrences.length}회</small>` : ""}</h3>${status ? `<p class="home-schedule-status">${status}</p>` : ""}</div><dl><div><dt>회차</dt><dd><ul class="home-series-dates">${dates}</ul></dd></div><div><dt>공연장</dt><dd>${escapeHtml(schedule.venue || "미확인")}</dd></div><div><dt>예매 일정</dt><dd>${escapeHtml(ticketState.label)}${ticketState.note ? ` · ${escapeHtml(ticketState.note)}` : ""}</dd></div><div><dt>판매 상태</dt><dd>${escapeHtml(ticketAvailabilityDisplay(schedule))}</dd></div>${occurrences.length === 1 ? `<div><dt>${escapeHtml(schedule.ticketLabel || "일반예매")}</dt><dd>${escapeHtml(ticketDateDisplay(schedule))}</dd></div>${schedule.presaleDate || schedule.presaleStatus ? `<div><dt>선예매</dt><dd>${escapeHtml(presaleDisplay(schedule))}</dd></div>` : ""}<div><dt>가격</dt><dd>${homePriceMarkup(schedule)}</dd></div>` : prices.size === 1 ? `<div><dt>가격</dt><dd>${homePriceMarkup(schedule)}</dd></div>` : ""}</dl><p class="home-schedule-verified">${escapeHtml(scheduleVerificationDisplay(schedule))}</p><div class="home-schedule-links">${schedule.vendorUrl ? `<a href="${escapeHtml(schedule.vendorUrl)}" target="_blank" rel="noopener noreferrer">공식 예매처 <span aria-hidden="true">↗</span></a>` : ""}</div></article>`;
 }
 
 function renderHomeSchedule() {
@@ -722,49 +722,34 @@ function formatWeekendTitle(saturday, sunday) {
 }
 
 function renderWeekendSpotlight() {
-  const today = dateKey(new Date());
-  const nextWeekendEvent = schedules.find(schedule => {
-    if (schedule.concertDate < today) return false;
-    const day = parseDate(schedule.concertDate).getDay();
-    return day === 0 || day === 6;
-  });
-
-  if (!nextWeekendEvent) {
-    weekendSpotlight.hidden = true;
-    return;
-  }
-
-  const { saturday, sunday } = weekendRangeFor(nextWeekendEvent.concertDate);
-  const saturdayKey = dateKey(saturday);
-  const sundayKey = dateKey(sunday);
-  const events = schedules
-    .filter(schedule => schedule.concertDate === saturdayKey || schedule.concertDate === sundayKey)
-    .sort((a, b) => a.concertDate.localeCompare(b.concertDate)
-      || (a.time || "").localeCompare(b.time || "")
-      || a.artist.localeCompare(b.artist));
-
-  weekendKicker.textContent = formatWeekendKicker(saturday, sunday);
-  weekendTitle.textContent = formatWeekendTitle(saturday, sunday);
-  weekendCopy.textContent = `다가오는 주말 한국에서 열리는 J-POP 공연 ${events.length}개를 바로 확인하세요.`;
+  const { shows: events, tickets } = window.JLIVE_SPOTLIGHT.selectSpotlight(schedules);
   weekendSpotlight.hidden = false;
+  const todayKst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const countdown = date => {
+    const days = Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${todayKst}T00:00:00Z`)) / 86400000);
+    return days === 0 ? "D-day" : `D-${days}`;
+  };
+  const photo = schedule => {
+    const url = window.JLIVE_ARTIST_IMAGES.localUrl(schedule);
+    return `<span class="spotlight-avatar" aria-hidden="true">${url ? `<img src="${escapeHtml(url)}" alt="" loading="lazy">` : ""}</span>`;
+  };
+  const content = (schedule, date, detail) => `<span class="spotlight-row-content"><span class="spotlight-row-title"><strong title="${escapeHtml(schedule.artist)}">${escapeHtml(schedule.artist)}</strong><span class="spotlight-countdown">${escapeHtml(countdown(date))}</span></span><small title="${escapeHtml(detail)}">${escapeHtml(detail)}</small></span><span class="spotlight-row-arrow" aria-hidden="true">↗</span>`;
+  const ticketList = document.querySelector("#spotlightTickets");
+  ticketList.innerHTML = tickets.map(({ schedule, kind, date, time }) => {
+    const detail = `${kind === "presale" ? "선예매" : schedule.ticketLabel || "일반예매"} · ${formatScheduleDate(date, time || "시간 미확인")}`;
+    return `<a class="spotlight-ticket spotlight-row" href="./events/${encodeURIComponent(schedule.id)}">${photo(schedule)}${content(schedule, date, detail)}</a>`;
+  }).join("") || '<p class="spotlight-empty">확인된 예매 예정 일정이 없습니다.</p>';
 
   weekendEvents.innerHTML = events.map(schedule => {
-    const photoUrl = window.JLIVE_ARTIST_IMAGES.localUrl(schedule);
+    const detail = `${formatScheduleDate(schedule.concertDate, schedule.time || "시간 미확인")} · ${schedule.venue || "공연장 미확인"}`;
     return `
-      <a class="weekend-card" href="./events/${encodeURIComponent(schedule.id)}"
-        aria-label="${escapeHtml(schedule.artist)} ${escapeHtml(formatDate(schedule.concertDate))} 공연 상세 보기">
-        ${photoUrl ? `<img src="${escapeHtml(photoUrl)}" alt="" loading="eager">` : ""}
-        <span class="weekend-card-shade"></span>
-        <span class="weekend-card-content">
-          <small>${escapeHtml(formatDate(schedule.concertDate))} · ${escapeHtml(schedule.time || "시간 미정")}</small>
-          <strong>${escapeHtml(schedule.artist)}</strong>
-          <em>${escapeHtml(schedule.venue)}</em>
-        </span>
-        <span class="weekend-card-arrow" aria-hidden="true">↗</span>
+      <a class="weekend-card spotlight-row" href="./events/${encodeURIComponent(schedule.id)}"
+        aria-label="${escapeHtml(schedule.artist)} ${escapeHtml(formatDate(schedule.concertDate))} ${escapeHtml(schedule.time || "시간 미정")} 공연 상세 보기">
+        ${photo(schedule)}${content(schedule, schedule.concertDate, detail)}
       </a>`;
-  }).join("");
+  }).join("") || '<p class="spotlight-empty">예정된 공연이 없습니다.</p>';
 
-  weekendEvents.querySelectorAll("img").forEach(image => {
+  weekendSpotlight.querySelectorAll(".spotlight-avatar img").forEach(image => {
     image.addEventListener("error", () => {
       image.onerror = null;
       image.remove();
@@ -875,7 +860,7 @@ function renderMyShows() {
           <em>${escapeHtml(schedule.venue)} · ${escapeHtml(schedule.time || "시간 미정")}</em>
           <span class="my-show-sales">
             <span><i class="presale"></i>선예매 <b>${escapeHtml(presaleDisplay(schedule))}</b></span>
-            <span><i class="ticket"></i>일반예매 <b>${escapeHtml(formatScheduleDate(schedule.ticketDate, schedule.ticketTime))}</b></span>
+            <span><i class="ticket"></i>${escapeHtml(schedule.ticketLabel || "일반예매")} <b>${escapeHtml(formatScheduleDate(schedule.ticketDate, schedule.ticketTime))}</b></span>
           </span>
         </button>
         ${savedEvent ? `<button class="my-show-remove" type="button" data-remove-event="${escapeHtml(schedule.id)}"

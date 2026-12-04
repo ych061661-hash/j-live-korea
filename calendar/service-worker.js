@@ -1,11 +1,11 @@
 "use strict";
 
-const CACHE_VERSION = "j-live-pwa-v111-20261204-shows";
+const CACHE_VERSION = "j-live-pwa-v112-20261204-spotlight-rows";
 const APP_SHELL = [
   "/calendar/",
   "/calendar/index.html",
   "/calendar/offline.html",
-  "/calendar/styles.css?v=20260924herocenter1",
+  "/calendar/styles.css?v=20261204spotlight2",
   "/calendar/site-config.js?v=20260808ea",
   "/calendar/site.js?v=20260925noavatarfallback1",
   "/calendar/analytics.js",
@@ -16,7 +16,8 @@ const APP_SHELL = [
   "/calendar/alerts/",
   "/calendar/alerts/index.html",
   "/calendar/search-utils.js?v=20260825conversion1",
-  "/calendar/app.js?v=20260925noavatarfallback1",
+  "/calendar/upcoming-spotlight.js?v=20261204",
+  "/calendar/app.js?v=20261204spotlight2",
   "/calendar/content.js",
   "/calendar/event.js?v=20260925noavatarfallback2",
   "/calendar/data/events.json",

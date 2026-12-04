@@ -605,16 +605,13 @@ test("omits a redundant single-date module while preserving multi-date series na
   assert.match(multiDate, /예매·입장 준비 체크리스트 보기/);
 });
 
-test("puts an accessible venue/date search and the two list actions in the homepage hero", () => {
+test("keeps the hero search accessible without the removed explanatory copy", () => {
   const homepage = read("calendar/index.html");
   const hero = homepage.slice(homepage.indexOf('<section class="hero"'), homepage.indexOf("</section>", homepage.indexOf('<section class="hero"')));
-  assert.match(hero, /아티스트·공연장·날짜로 검색/);
-  assert.match(hero, /aria-describedby="artistSearchHelp"/);
+  assert.match(hero, /<label for="artistSearch">아티스트·공연장·날짜로 검색<\/label>/);
+  assert.match(hero, /<input id="artistSearch" type="search" aria-label="아티스트, 공연장 또는 공연 날짜 검색"/);
+  assert.doesNotMatch(hero, /artistSearchHelp|한글·영문·일문 아티스트 별칭/);
   assert.match(hero, /2026-10-03/);
-  assert.match(hero, /data-home-view-link="concert"/);
-  assert.match(hero, /다가오는 공연/);
-  assert.match(hero, /data-home-view-link="ticket"/);
-  assert.match(hero, /예매 오픈 예정/);
   assert.doesNotMatch(homepage.slice(homepage.indexOf('<section class="calendar-area"'), homepage.indexOf("</section>", homepage.indexOf('<section class="calendar-area"'))), /id="artistSearch"/);
 });
 

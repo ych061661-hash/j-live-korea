@@ -9464,5 +9464,175 @@
         "note": "신세이 카맛테쨩은 멜론 상품명 괄호, 神聖かまってちゃん은 공식 사이트."
       }
     }
+  },
+  "kessoku-band-2027-05-08": {
+    "artist": "Kessoku Band (결속밴드)",
+    "concertDate": "2027-05-08",
+    "time": "오후 7:00",
+    "venue": "KINTEX Hall 1, 2",
+    "vendor": "멜론티켓",
+    "vendorUrl": "https://ticket.melon.com/csoon/detail.htm?csoonId=13451",
+    "ticketDate": "2026-12-10",
+    "ticketTime": "오후 8:00",
+    "presaleDate": "",
+    "presaleTime": "",
+    "presaleStatus": "checking",
+    "status": "pending",
+    "ticketLabel": "예매",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
+    "sources": [
+      "https://ticket.melon.com/csoon/detail.htm?csoonId=13451",
+      "https://news.aniplex.co.jp/detail.html?id=71601"
+    ],
+    "price": 138000,
+    "priceCurrency": "KRW",
+    "seatPrices": [
+      {
+        "name": "S석",
+        "price": 165000,
+        "priceCurrency": "KRW"
+      },
+      {
+        "name": "A석",
+        "price": 138000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "ticketAvailability": null,
+    "ticketStatusVerifiedAt": null,
+    "ticketStatusSource": null,
+    "seriesId": null,
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
+        ]
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
+        ]
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
+        ]
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
+        ]
+      },
+      "representativeSongs": {
+        "status": "unverified",
+        "sources": []
+      },
+      "presaleDate": {
+        "status": "unverified",
+        "checkedAt": "2026-12-05",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
+        ],
+        "note": "열람한 공지에서 선예매 정보 미확인."
+      }
+    }
+  },
+  "myth-and-roid-2026-12-25": {
+    "artist": "MYTH & ROID",
+    "concertDate": "2026-12-25",
+    "time": "오후 5:30",
+    "venue": "KT&G 상상마당 라이브홀",
+    "vendor": "티켓링크",
+    "vendorUrl": "https://www.ticketlink.co.kr/product/67252",
+    "ticketDate": "2026-11-25",
+    "ticketTime": "오후 7:00",
+    "presaleDate": "",
+    "presaleTime": "",
+    "presaleStatus": "checking",
+    "status": "pending",
+    "ticketLabel": "예매",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
+    "sources": [
+      "https://mythandroid.com/contents/1132659",
+      "https://www.ticketlink.co.kr/product/67252"
+    ],
+    "price": 77000,
+    "priceCurrency": "KRW",
+    "seatPrices": [
+      {
+        "name": "VIP석",
+        "price": 108000,
+        "priceCurrency": "KRW"
+      },
+      {
+        "name": "일반(Regular)석",
+        "price": 77000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "ticketAvailability": null,
+    "ticketStatusVerifiedAt": null,
+    "ticketStatusSource": null,
+    "seriesId": null,
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://mythandroid.com/contents/1132659",
+          "https://www.ticketlink.co.kr/product/67252"
+        ]
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://mythandroid.com/contents/1132659",
+          "https://www.ticketlink.co.kr/product/67252"
+        ]
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.ticketlink.co.kr/product/67252"
+        ]
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.ticketlink.co.kr/product/67252"
+        ]
+      },
+      "representativeSongs": {
+        "status": "unverified",
+        "sources": []
+      },
+      "presaleDate": {
+        "status": "unverified",
+        "checkedAt": "2026-12-05",
+        "sources": [
+          "https://www.ticketlink.co.kr/product/67252"
+        ],
+        "note": "열람한 공지에서 선예매 정보 미확인."
+      }
+    }
   }
 }

@@ -19,9 +19,9 @@ test("keeps attendance and spending behind an explicit accessible disclosure", (
   assert.match(styles, /\.attendance-ledger-disclosure > summary:focus-visible/);
   assert.match(page, /<section class="my-shows" id="myShows" aria-labelledby="myShowsTitle" hidden>/);
   assert.match(page, /id="attendanceBoard" aria-labelledby="attendanceTitle" hidden/);
-  assert.match(serviceWorker, /j-live-pwa-v111-20261204-shows/);
+  assert.match(serviceWorker, /j-live-pwa-v112-20261204-spotlight-rows/);
   assert.doesNotMatch(serviceWorker, /original-calendar-frame/);
-  assert.match(serviceWorker, /styles\.css\?v=20260924herocenter1/);
+  assert.match(serviceWorker, /styles\.css\?v=20261204spotlight2/);
 });
 
 test("uses fresh event data when online and cached event data only as an offline fallback", () => {
