@@ -300,6 +300,9 @@ test("renders all public upcoming concert facts and ticket schedules on the home
     venue: "Venue", ticketDate: "2026-09-02", ticketTime: "오후 8:00", presaleDate: "", ticketingStatus: "confirmed", verifiedAt: "2026-08-15", seatPrices: [{ name: "일반", price: 99000, priceCurrency: "KRW" }]
   }, { id: "hold", artist: "Hold", concertDate: "2026-09-03", status: "pending", hostingStatus: "confirmed", ticketingStatus: "conflict" }], { Artist: ["아티스트"] }, "2026-09-01");
   assert.match(html, /전체 예정 공연/);
+  assert.doesNotMatch(html, /공식 개최 정보가 확인된 공연을 공연일 순으로 제공합니다/);
+  assert.doesNotMatch(html, /다가오는 공연을 공연일과 시작 시각 순으로 보여줍니다/);
+  assert.match(html, /class="sr-only" id="homeScheduleStatus" aria-live="polite"/);
   assert.match(html, /2026년 9월 1일/);
   assert.match(html, /일반예매/);
   assert.match(html, /예매 오픈 예정도 보기/);
