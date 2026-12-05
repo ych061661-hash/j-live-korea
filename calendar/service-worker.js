@@ -1,11 +1,11 @@
 "use strict";
 
-const CACHE_VERSION = "j-live-pwa-v115-20261206-spotlight-layout";
+const CACHE_VERSION = "j-live-pwa-v116-20261206-vertical";
 const APP_SHELL = [
   "/calendar/",
   "/calendar/index.html",
   "/calendar/offline.html",
-  "/calendar/styles.css?v=20261206spotlight-layout1",
+  "/calendar/styles.css?v=20261206vertical2",
   "/calendar/site-config.js?v=20260808ea",
   "/calendar/site.js?v=20260925noavatarfallback1",
   "/calendar/analytics.js",
