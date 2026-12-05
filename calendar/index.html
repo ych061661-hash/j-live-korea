@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/brand/j-live-app-logo.png">
   <link rel="apple-touch-icon" href="./assets/brand/j-live-app-logo.png">
-  <link rel="stylesheet" href="./styles.css?v=20261205grid1">
+  <link rel="stylesheet" href="./styles.css?v=20261206spotlight-layout1">
   <script src="./visitor-utils.js?v=20260925verify1"></script>
   <script src="./site-config.js?v=20260808ea"></script>
   <script src="./site.js?v=20260925noavatarfallback1" defer></script>
@@ -71,6 +71,7 @@
     </section>
 
     <section class="weekend-spotlight" aria-labelledby="weekendTitle">
+      <div class="spotlight-group">
       <div class="weekend-heading">
         <div>
           <span class="section-kicker" id="weekendKicker">UPCOMING SHOWS</span>
@@ -79,8 +80,11 @@
         <p id="weekendCopy">가장 가까운 공연과 확인된 예매 오픈 일정을 확인하세요.</p>
       </div>
       <div class="weekend-events" id="weekendEvents" aria-live="polite"></div>
+      </div>
+      <div class="spotlight-group">
       <div class="spotlight-ticket-heading"><div><span class="section-kicker">UPCOMING TICKETS</span><h2>예매 예정</h2></div><a href="#homeSchedule" data-home-view-link="ticket">전체 예매 일정 보기 →</a></div>
       <div class="spotlight-tickets" id="spotlightTickets" aria-live="polite"></div>
+      </div>
     </section>
 
     <main class="app" hidden aria-busy="true">

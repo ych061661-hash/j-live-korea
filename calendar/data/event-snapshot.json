@@ -3306,9 +3306,9 @@
     "presaleStatus": "none",
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-27",
-    "scheduleVerifiedAt": "2026-11-27",
-    "priceVerifiedAt": "2026-11-27",
+    "verifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "priceVerifiedAt": "2026-12-06",
     "sources": [
       "https://kawasaki-takaya.com/live/live-in-seoul-2026/",
       "https://ticket.yes24.com/Perf/59669"
@@ -3336,49 +3336,49 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
       },
       "ticketDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
       },
       "ticketConditions": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-27",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://kawasaki-takaya.com/live/live-in-seoul-2026/"
         ]
