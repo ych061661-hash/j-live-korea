@@ -2841,9 +2841,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-29",
-    "scheduleVerifiedAt": "2026-11-29",
-    "priceVerifiedAt": "2026-11-29",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://nol.yanolja.com/ticket/products/26010352",
       "https://tickets.interpark.com/contents/notice/detail/14619"
@@ -2873,7 +2873,42 @@
     "seriesId": null,
     "hostingStatus": null,
     "ticketingStatus": null,
-    "verification": null
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://nol.yanolja.com/ticket/products/26010352"
+        ],
+        "note": "12/6 5PM, 인스파이어 아레나. 취소·변경 문구 없음."
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://nol.yanolja.com/ticket/products/26010352"
+        ],
+        "note": "12월 06일(일) 5PM."
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://nol.yanolja.com/ticket/products/26010352"
+        ],
+        "note": "R석 165,000 / S석 154,000 / A석 143,000."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-11-29",
+        "sources": [
+          "https://www.youtube.com/watch?v=kzZ6KXDM1RI",
+          "https://www.youtube.com/watch?v=cbqvxDTLMps",
+          "https://www.youtube.com/watch?v=7W-6qJnza5w"
+        ],
+        "note": "이번 미재오픈. 기존 공식 영상 재사용."
+      }
+    }
   },
   "kana-boon-2026-12-05": {
     "artist": "KANA-BOON",
@@ -3364,14 +3399,16 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-11-29",
-    "scheduleVerifiedAt": "2026-11-29",
-    "priceVerifiedAt": "2026-11-21",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://ticket.melon.com/csoon/detail.htm?csoonId=12775",
       "https://ticket.melon.com/performance/index.htm?prodId=213806",
       "https://ponycanyon.us/musician/homecomings/",
-      "https://www.youtube.com/@homecomingsch"
+      "https://www.youtube.com/@homecomingsch",
+      "https://homecomings.jp/live/",
+      "https://homecomings.jp/news/2522/"
     ],
     "price": 88000,
     "priceCurrency": "KRW",
@@ -3391,30 +3428,40 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-29",
+        "verifiedAt": "2026-12-05",
         "sources": [
-          "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
-        ]
+          "https://homecomings.jp/live/",
+          "https://homecomings.jp/news/2522/",
+          "https://ticket.melon.com/performance/index.htm?prodId=213806"
+        ],
+        "note": "2026-12-05 공식 라이브 목록·뉴스 2522·멜론 213806 일치. 2026.12.13 Sun, 무신사 개러지. 취소·연기 문구 없음."
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-29",
+        "verifiedAt": "2026-12-05",
         "sources": [
-          "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
+          "https://homecomings.jp/live/",
+          "https://homecomings.jp/news/2522/",
+          "https://ticket.melon.com/performance/index.htm?prodId=213806"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-29",
+        "verifiedAt": "2026-12-05",
         "sources": [
-          "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
-        ]
+          "https://homecomings.jp/live/",
+          "https://homecomings.jp/news/2522/",
+          "https://ticket.melon.com/performance/index.htm?prodId=213806"
+        ],
+        "note": "공식 뉴스 OPEN 16:30 / START 17:00. 멜론 공연시간 2026년 12월 13일(일) 오후 5시. 라이브 목록의 12.19는 도쿄 공연."
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-29",
+        "verifiedAt": "2026-12-05",
         "sources": [
-          "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
+          "https://homecomings.jp/live/",
+          "https://homecomings.jp/news/2522/",
+          "https://ticket.melon.com/performance/index.htm?prodId=213806"
         ]
       },
       "ticketDate": {
@@ -3426,10 +3473,13 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-21",
+        "verifiedAt": "2026-12-05",
         "sources": [
-          "https://ticket.melon.com/csoon/detail.htm?csoonId=12775"
-        ]
+          "https://homecomings.jp/live/",
+          "https://homecomings.jp/news/2522/",
+          "https://ticket.melon.com/performance/index.htm?prodId=213806"
+        ],
+        "note": "멜론 전석 스탠딩 88,000원. 공식 뉴스에는 가격 숫자가 없음."
       },
       "ticketConditions": {
         "status": "confirmed",
@@ -3689,9 +3739,9 @@
     "presaleStatus": "checking",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-04",
-    "scheduleVerifiedAt": "2026-12-04",
-    "priceVerifiedAt": "2026-12-04",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://ticket.yes24.com/Perf/59963",
       "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3714,7 +3764,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
@@ -3722,7 +3772,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://www.highjinkx.com/show-list/zazen-boys",
           "https://ticket.yes24.com/Perf/59963"
@@ -3730,27 +3780,27 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-05",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
         ],
-        "note": "2026-12-04 하이징크스 재확인: 2026.12.6 17:00, 무신사 개러지, 전석 스탠딩 99,000. 예매 오픈 일시 문구 없음. 선예매 문구 없음. YES24 Perf/59963은 이번 미재오픈(이전 접속 제한). 기존 등급명 스탠딩석 유지."
+        "note": "2026-12-05 하이징크스 재확인: 2026.12.6 SUN 17:00, 무신사 개러지, 전석 스탠딩 99,000 KRW. 예매 오픈 일시 문구 없음. 선예매 문구 없음. YES24 Perf/59963은 비정상 접근 제한. 공식 사이트 https://mukaishutoku.com/zazenboys.html 은 TLS 핸드셰이크 시간 초과. 우회하지 않음. 기존 등급명 스탠딩석 유지."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.yes24.com/Perf/59963",
           "https://www.highjinkx.com/show-list/zazen-boys"
         ],
-        "note": "2026-11-30 YES24 가격 스탠딩석 99,000, 공연시간 안내 2026년 12월 6일(일) 오후 5시. 하이징크스 2026. 12. 6. SUN. 17:00, 전석 스탠딩 99,000 KRW."
+        "note": "2026-12-05 하이징크스 본문 전석 스탠딩 99,000 KRW. YES24 상품 페이지는 접속 제한이라 이번 가격 숫자는 하이징크스. 기존 99,000 유지."
       },
       "representativeSongs": {
         "status": "unverified",
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-05",
         "sources": [],
-        "note": "2026-12-04 공식 사이트 https://mukaishutoku.com/zazenboys.html HTTP 504. 공식 사이트가 채널을 연결하지 못해 대표곡은 저장하지 않음. 펜더 뉴스·위키의 유튜브 링크는 공식 근거로 쓰지 않음."
+        "note": "2026-12-05 공식 사이트 https://mukaishutoku.com/zazenboys.html TLS 핸드셰이크 시간 초과. 공식 사이트가 채널을 연결하지 못해 대표곡은 저장하지 않음. 검색으로 보인 @matsuristudio·펜더 뉴스 링크는 공식 사이트 확인 전이라 쓰지 않음."
       }
     }
   },
@@ -4735,9 +4785,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-04",
-    "scheduleVerifiedAt": "2026-12-04",
-    "priceVerifiedAt": "2026-12-04",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://neeofficial.jp/contents/1109451",
       "https://ticket.melon.com/performance/index.htm?prodId=213863",
@@ -4761,7 +4811,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-03",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://neeofficial.jp/contents/1109451",
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
@@ -4769,7 +4819,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
         ],
@@ -4777,12 +4827,12 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-05",
         "sources": [
           "https://neeofficial.jp/contents/1109451",
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
         ],
-        "note": "2026-12-04 공식 공지와 멜론 213863 재확인. 판매일은 2026.09.29(Tue)만 있고 시각은 두 본문에 없음. 전석 스탠딩 88,000원. 선예매 문구 없음. 시작 시각은 멜론이 오후 8시."
+        "note": "2026-12-05 공식 공지와 멜론 213863 재확인. 판매일은 2026.09.29(Tue)만 있고 시각은 두 본문에 없음. 전석 스탠딩 88,000원. 선예매 문구 없음. 시작 시각은 멜론이 오후 8시."
       },
       "presale": {
         "status": "confirmed",
@@ -4794,7 +4844,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://neeofficial.jp/contents/1109451",
           "https://ticket.melon.com/performance/index.htm?prodId=213863"
@@ -6768,9 +6818,9 @@
     "presaleStatus": "checking",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-04",
-    "scheduleVerifiedAt": "2026-12-04",
-    "priceVerifiedAt": "2026-12-04",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://ticket.melon.com/performance/index.htm?prodId=214216",
       "https://ykq2.jp/live/376/"
@@ -6793,16 +6843,16 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
         ],
-        "note": "2026-12-04 멜론 214216 재확인: 2026-12-17 오후 8시, 얼라이브홀, 스탠딩 66,000원. 예매 오픈 일시는 상품 본문에 없음. 공식 라이브 페이지 ykq2.jp/live/376/ 는 날짜·Alive Hall·출연만 있고 시각·가격·예매일 없음. 선예매 문구 없음."
+        "note": "2026-12-05 멜론 214216과 공식 라이브 페이지, 공식 단축 주소 kko.to/SBnFOhmZjc(멜론 214216으로 열림) 재확인. 12/17 오후 8시, 스탠딩 66,000. 일반예매·선예매 일시는 세 본문에 없음."
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
@@ -6810,7 +6860,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216"
         ],
@@ -6818,7 +6868,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
@@ -6826,16 +6876,16 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216",
           "https://ykq2.jp/live/376/"
         ],
-        "note": "멜론 상품과 공식 라이브 페이지 모두 일반예매·선예매 일시를 적지 않음."
+        "note": "2026-12-05 멜론 214216과 공식 라이브 페이지, 공식 단축 주소 kko.to/SBnFOhmZjc(멜론 214216으로 열림) 재확인. 12/17 오후 8시, 스탠딩 66,000. 일반예매·선예매 일시는 세 본문에 없음."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/performance/index.htm?prodId=214216"
         ],
@@ -7834,9 +7884,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-04",
-    "scheduleVerifiedAt": "2026-12-04",
-    "priceVerifiedAt": "2026-12-04",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://theoralcigarettes.com/news/detail/3317",
       "https://theoralcigarettes.com/news/list/4",
@@ -7866,39 +7916,39 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ],
-        "note": "2026-12-04 공식 라이브 목록 재확인: 2027/4/3 YES24 LIVE HALL, 개장 17:30/개연 18:00, KRW 110,000(1階スタンディング／2階指定席), 일반예매 2026/12/11(FRI)18:00, 선예매 문구 없음. YES24 Perf/61287은 비정상 접근 제한. 영문 목록에 공연명은 있으나 한국어 등급명은 읽지 못함. 일본어 등급명 유지."
+        "note": "2026-12-05 공식 라이브 목록 재확인: 2027/4/3 YES24 LIVE HALL, 개장 17:30/개연 18:00, KRW 110,000(1階スタンディング／2階指定席), 일반예매 2026/12/11(FRI)18:00, 선예매 문구 없음. YES24 Perf/61287은 비정상 접근 제한. 영문 목록에 공연명은 있으나 한국어 등급명은 없음. 일본어 등급명 유지."
       },
       "presale": {
         "status": "confirmed",
@@ -7909,7 +7959,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://theoralcigarettes.com/news/list/4",
           "https://theoralcigarettes.com/news/list/4?page=2"
@@ -9235,9 +9285,9 @@
     "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-04",
-    "scheduleVerifiedAt": "2026-12-04",
-    "priceVerifiedAt": "2026-12-04",
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
     "sources": [
       "https://www.halley-official.com/",
       "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
@@ -9266,7 +9316,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
@@ -9276,7 +9326,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
@@ -9284,7 +9334,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://www.halley-official.com/",
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
@@ -9293,7 +9343,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
@@ -9301,23 +9351,23 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-04",
+        "checkedAt": "2026-12-05",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
         ],
-        "note": "2026-12-04 공식 사이트 재확인: 예매 43,000 / 현매 48,000, OPEN 18:30/START 19:00. 일반예매 오픈 일시는 본문에 없음. 선예매 문구 없음. 1음료는 티켓가 별도. 예약 폼은 이번 미재오픈."
+        "note": "2026-12-05 공식 사이트·TOY'S FACTORY 재확인. OPEN 18:30/START 19:00, 예매 43,000/현매 48,000, 1음료 별도. 일반예매 오픈 일시는 두 본문에 없음. 선예매 문구 없음. 공식 사이트의 forms.gle 단축 주소는 기존 Google Form과 같은 문서."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-04",
+        "verifiedAt": "2026-12-05",
         "sources": [
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform",
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
         ],
-        "note": "예약 폼 한국어 예매 43,000 / 현매 48,000. 음료는 티켓가에 포함되지 않음. 레이블은 前売り 43,000 / 当日 48,000."
+        "note": "2026-12-05 공식 사이트 Advance ₩43,000 / Door ₩48,000. 레이블 前売り 43,000KRW / 当日 48,000KRW. 음료는 티켓가에 포함되지 않음."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -9476,7 +9526,7 @@
     "ticketTime": "오후 8:00",
     "presaleDate": "",
     "presaleTime": "",
-    "presaleStatus": "checking",
+    "presaleStatus": "none",
     "status": "pending",
     "ticketLabel": "예매",
     "verifiedAt": "2026-12-05",
@@ -9490,7 +9540,7 @@
     "priceCurrency": "KRW",
     "seatPrices": [
       {
-        "name": "S석",
+        "name": "S석(특전 포함)",
         "price": 165000,
         "priceCurrency": "KRW"
       },
@@ -9526,26 +9576,30 @@
         "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
-        ]
+        ],
+        "note": "2026-12-05 재확인. 2027-05-08 토 오후 7시, KINTEX Hall 1, 2, 티켓오픈 2026-12-10 20:00."
       },
       "price": {
         "status": "confirmed",
         "verifiedAt": "2026-12-05",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
-        ]
+        ],
+        "note": "2026-12-05 멜론 오픈 안내 재확인. S석 165,000원(특전 포함) / A석 138,000원. 최저 일반 액면가는 A석 138,000원."
       },
       "representativeSongs": {
         "status": "unverified",
-        "sources": []
+        "sources": [],
+        "checkedAt": "2026-12-05",
+        "note": "이번 공식 예매 공지에 유튜브 채널 링크가 없어 대표곡은 비움. 기존 공란 유지."
       },
       "presaleDate": {
-        "status": "unverified",
-        "checkedAt": "2026-12-05",
+        "status": "confirmed",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
         ],
-        "note": "열람한 공지에서 선예매 정보 미확인."
+        "note": "2026-12-05 멜론 오픈 안내는 티켓오픈 2026-12-10 20:00 한 줄만 있다. 선예매 문구 없음.",
+        "verifiedAt": "2026-12-05"
       }
     }
   },
@@ -9612,7 +9666,8 @@
         "verifiedAt": "2026-12-05",
         "sources": [
           "https://www.ticketlink.co.kr/product/67252"
-        ]
+        ],
+        "note": "2026-12-05 일일 재확인. 공식 공지는 2026/12/25 KT&G Sangsangmadang Hongdae, 판매 시작 11/25 19:00, 티켓링크 67252. 티켓링크 본문은 제목만 렌더링되어 가격·시작 시각은 이번 본문에서 읽지 못함. 기존 가격·시각은 지우지 않음."
       },
       "price": {
         "status": "confirmed",
@@ -9623,7 +9678,9 @@
       },
       "representativeSongs": {
         "status": "unverified",
-        "sources": []
+        "sources": [],
+        "checkedAt": "2026-12-05",
+        "note": "이번 연 공식 공지에 유튜브 채널 링크가 없어 대표곡은 비움."
       },
       "presaleDate": {
         "status": "unverified",
@@ -9632,6 +9689,208 @@
           "https://www.ticketlink.co.kr/product/67252"
         ],
         "note": "열람한 공지에서 선예매 정보 미확인."
+      }
+    }
+  },
+  "minami-2027-03-27": {
+    "artist": "美波",
+    "concertDate": "2027-03-27",
+    "time": "오후 6:00",
+    "venue": "YES24 LIVE HALL",
+    "vendor": "YES24 티켓",
+    "vendorUrl": "https://ticket.yes24.com",
+    "ticketDate": "2026-12-16",
+    "ticketTime": "오후 6:00",
+    "presaleDate": "",
+    "presaleTime": "",
+    "presaleStatus": "none",
+    "status": "pending",
+    "ticketLabel": null,
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
+    "sources": [
+      "https://www.373official.com/posts/59243766/",
+      "https://ticket.yes24.com"
+    ],
+    "price": 110000,
+    "priceCurrency": "KRW",
+    "seatPrices": [
+      {
+        "name": "チケット代",
+        "price": 110000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "ticketAvailability": null,
+    "ticketStatusVerifiedAt": null,
+    "ticketStatusSource": null,
+    "seriesId": null,
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/",
+          "https://ticket.yes24.com"
+        ],
+        "note": "공식 일본어 상세(12.4 UPDATE) 서울 3/27·3/28 YES24 LIVE HALL. 같은 페이지 영문 요약은 해외 일정 전체를 추후 발표라고 적지만, 일본어 상세는 싱가포르·방콕·마닐라·타이베이·서울 장소와 판매를 이미 적는다. 일본어 상세를 따른다."
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "START 6:00PM 현지시간. 개장 시각은 없음."
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "서울 판매 2026-12-16(수) 오후 6시, YES24 TICKET, 링크는 http://ticket.yes24.com. 상품 번호는 이 페이지와 YES24 영문 목록에서 확인하지 못함. 선예매 문구는 서울 블록에 없음. 12/12 12:00은 일본 국내 일반발매."
+      },
+      "presale": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "서울 블록에 선행 문구 없음."
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "チケット代 KRW 110,000 한 금액. 좌석 등급의 한국어 명칭은 없음. 전석 등으로 바꾸지 않음."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.youtube.com/watch?v=0YF8vecQWYs",
+          "https://www.youtube.com/watch?v=766qmHTc2ro",
+          "https://www.youtube.com/watch?v=GQ3V50XoLOM",
+          "https://www.youtube.com/@373OFF",
+          "https://www.373official.com/pages/937734/discography/DLM45Oec",
+          "https://www.373official.com/pages/937734/discography/4uD0_D3R"
+        ],
+        "note": "이번 검증. 공식 사이트가 링크한 @373OFF. oEmbed 업로더 美波. 디스코그래피 삽입 MV. 라이브·가사·쇼츠·Ep 분할 제외. 공개 조회수 상위 3곡: カワキヲアメク 271,028,523, アメヲマツ、 90,039,999, ライラック 82,596,960."
+      },
+      "aliases": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "일본어 본문 美波, 영문 요약 Minami. 공식 한글 표기는 연 페이지에 없음."
+      }
+    }
+  },
+  "minami-2027-03-28": {
+    "artist": "美波",
+    "concertDate": "2027-03-28",
+    "time": "오후 6:00",
+    "venue": "YES24 LIVE HALL",
+    "vendor": "YES24 티켓",
+    "vendorUrl": "https://ticket.yes24.com",
+    "ticketDate": "2026-12-16",
+    "ticketTime": "오후 6:00",
+    "presaleDate": "",
+    "presaleTime": "",
+    "presaleStatus": "none",
+    "status": "pending",
+    "ticketLabel": null,
+    "verifiedAt": "2026-12-05",
+    "scheduleVerifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-05",
+    "sources": [
+      "https://www.373official.com/posts/59243766/",
+      "https://ticket.yes24.com"
+    ],
+    "price": 110000,
+    "priceCurrency": "KRW",
+    "seatPrices": [
+      {
+        "name": "チケット代",
+        "price": 110000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "ticketAvailability": null,
+    "ticketStatusVerifiedAt": null,
+    "ticketStatusSource": null,
+    "seriesId": null,
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/",
+          "https://ticket.yes24.com"
+        ],
+        "note": "공식 일본어 상세(12.4 UPDATE) 서울 3/27·3/28 YES24 LIVE HALL. 같은 페이지 영문 요약은 해외 일정 전체를 추후 발표라고 적지만, 일본어 상세는 싱가포르·방콕·마닐라·타이베이·서울 장소와 판매를 이미 적는다. 일본어 상세를 따른다."
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "START 6:00PM 현지시간. 개장 시각은 없음."
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "서울 판매 2026-12-16(수) 오후 6시, YES24 TICKET, 링크는 http://ticket.yes24.com. 상품 번호는 이 페이지와 YES24 영문 목록에서 확인하지 못함. 선예매 문구는 서울 블록에 없음. 12/12 12:00은 일본 국내 일반발매."
+      },
+      "presale": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "서울 블록에 선행 문구 없음."
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "チケット代 KRW 110,000 한 금액. 좌석 등급의 한국어 명칭은 없음. 전석 등으로 바꾸지 않음."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.youtube.com/watch?v=0YF8vecQWYs",
+          "https://www.youtube.com/watch?v=766qmHTc2ro",
+          "https://www.youtube.com/watch?v=GQ3V50XoLOM",
+          "https://www.youtube.com/@373OFF",
+          "https://www.373official.com/pages/937734/discography/DLM45Oec",
+          "https://www.373official.com/pages/937734/discography/4uD0_D3R"
+        ],
+        "note": "이번 검증. 공식 사이트가 링크한 @373OFF. oEmbed 업로더 美波. 디스코그래피 삽입 MV. 라이브·가사·쇼츠·Ep 분할 제외. 공개 조회수 상위 3곡: カワキヲアメク 271,028,523, アメヲマツ、 90,039,999, ライラック 82,596,960."
+      },
+      "aliases": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-05",
+        "sources": [
+          "https://www.373official.com/posts/59243766/"
+        ],
+        "note": "일본어 본문 美波, 영문 요약 Minami. 공식 한글 표기는 연 페이지에 없음."
       }
     }
   }
