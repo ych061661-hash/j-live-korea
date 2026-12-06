@@ -7580,7 +7580,7 @@
     "createdAt": "2026-11-18T10:00:00+09:00",
     "organizer": "락킨코리아주식회사"
   },
-    {
+      {
     "id": "the-oral-cigarettes-2027-04-03",
     "artist": "THE ORAL CIGARETTES",
     "title": "THE ORAL CIGARETTES「WHAT'S GOOD, ASIA? In Seoul」",
@@ -7640,50 +7640,50 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ],
-        "note": "2026-12-05 공식 라이브 목록 재확인: 2027/4/3 YES24 LIVE HALL, 개장 17:30/개연 18:00, KRW 110,000(1階スタンディング／2階指定席), 일반예매 2026/12/11(FRI)18:00, 선예매 문구 없음. YES24 Perf/61287은 비정상 접근 제한. 영문 목록에 공연명은 있으나 한국어 등급명은 없음. 일본어 등급명 유지."
+        "note": "2026-12-06 공식 상세와 라이브 목록 재확인. 2027/4/3 YES24 LIVE HALL, 개장 17:30/개연 18:00, KRW 110,000(1階スタンディング／2階指定席), 일반예매 2026/12/11(FRI)18:00, 선예매 문구 없음. YES24 Perf/61287은 비정상 접근 제한. 영문 목록에 공연명은 있으나 한국어 등급명은 없음. 일본어 등급명 유지."
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-28",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317"
         ]
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/list/4",
           "https://theoralcigarettes.com/news/list/4?page=2"
@@ -7703,17 +7703,17 @@
       },
       "aliases": {
         "status": "unverified",
-        "checkedAt": "2026-12-02",
+        "checkedAt": "2026-12-06",
         "sources": [
           "https://theoralcigarettes.com/news/detail/3317",
           "https://ticket.yes24.com/English?Gcode=009_122_011"
         ],
-        "note": "연 공식 페이지와 YES24 영문 목록 표기는 THE ORAL CIGARETTES. 2026-12-02 상품 번호 61287을 확인했으나 상세 페이지는 접속 제한이라 한국어 등급명·한글 표기는 여전히 미확인."
+        "note": "2026-12-06 공식 상세·라이브 목록과 YES24 영문 목록 표기는 THE ORAL CIGARETTES. 상세 페이지는 접속 제한이라 한국어 등급명·한글 표기는 여전히 미확인."
       }
     },
-    "priceVerifiedAt": "2026-12-05",
-    "scheduleVerifiedAt": "2026-12-05",
-    "verifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
     "createdAt": "2026-11-22T10:40:00+09:00"
   },
   {
@@ -9138,7 +9138,7 @@
     "organizer": "Blue Note Tokyo / BRASSONIT(리사 오노 공식 표기)"
   }
 ,
-    {
+      {
     "id": "halley-2026-12-13",
     "artist": "HALLEY",
     "title": "HALLEY Live in Seoul",
@@ -9197,7 +9197,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
@@ -9207,7 +9207,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
@@ -9215,7 +9215,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.halley-official.com/",
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
@@ -9224,7 +9224,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
@@ -9232,23 +9232,23 @@
       },
       "ticketing": {
         "status": "unverified",
-        "checkedAt": "2026-12-05",
+        "checkedAt": "2026-12-06",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform"
         ],
-        "note": "2026-12-05 공식 사이트·TOY'S FACTORY 재확인. OPEN 18:30/START 19:00, 예매 43,000/현매 48,000, 1음료 별도. 일반예매 오픈 일시는 두 본문에 없음. 선예매 문구 없음. 공식 사이트의 forms.gle 단축 주소는 기존 Google Form과 같은 문서."
+        "note": "2026-12-06 공식 사이트 재확인. OPEN 18:30/START 19:00, Advance ₩43,000 / Door ₩48,000, 1음료 별도. 일반예매 오픈 일시는 본문에 없음. 선예매 문구 없음."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://docs.google.com/forms/d/e/1FAIpQLScA2bl2VGRbtKWX_REce2k8TGT-eFuB5XqqUtnBd-3_G4R3iw/viewform",
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490"
         ],
-        "note": "2026-12-05 공식 사이트 Advance ₩43,000 / Door ₩48,000. 레이블 前売り 43,000KRW / 当日 48,000KRW. 음료는 티켓가에 포함되지 않음."
+        "note": "2026-12-06 공식 사이트 Advance ₩43,000 (+1 drink) / Door ₩48,000 (+1 drink). 음료는 티켓가에 포함되지 않음."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -9264,7 +9264,7 @@
       },
       "aliases": {
         "status": "unverified",
-        "checkedAt": "2026-12-02",
+        "checkedAt": "2026-12-06",
         "sources": [
           "https://www.halley-official.com/",
           "https://www.toysfactory.co.jp/sp/artist/halley/news/detail/7490",
@@ -9273,9 +9273,9 @@
         "note": "한국어·일본어 본문 모두 HALLEY. 별도 한글·일본어 표기는 연 페이지에 없음."
       }
     },
-    "priceVerifiedAt": "2026-12-05",
-    "scheduleVerifiedAt": "2026-12-05",
-    "verifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
     "createdAt": "2026-12-02T10:30:00+09:00",
     "organizer": "Balsin"
   },
@@ -9331,7 +9331,7 @@
     "createdAt": "2026-12-04T09:40:00+09:00",
     "organizer": "이릴레반트 뮤직"
   },
-    {
+      {
     "id": "kessoku-band-2027-05-08",
     "artist": "Kessoku Band (결속밴드)",
     "title": "KESSOKUBAND ASIA TOUR 2027 “To Asia.”",
@@ -9349,9 +9349,25 @@
     "priceCurrency": "KRW",
     "vendor": "멜론티켓",
     "vendorUrl": "https://ticket.melon.com/csoon/detail.htm?csoonId=13451",
-    "youtubeChannel": "",
-    "songs": [],
-    "status": "pending",
+    "youtubeChannel": "@btr_anime_official",
+    "songs": [
+      [
+        "青春コンプレックス",
+        "",
+        "https://www.youtube.com/watch?v=Yd8kUoB72xU"
+      ],
+      [
+        "Distortion!!",
+        "",
+        "https://www.youtube.com/watch?v=Xy6lZxoJ4ts"
+      ],
+      [
+        "なにが悪い",
+        "",
+        "https://www.youtube.com/watch?v=3ijkvUYwJhU"
+      ]
+    ],
+    "status": "confirmed",
     "hostingStatus": "confirmed",
     "ticketingStatus": "confirmed",
     "seatPrices": [
@@ -9373,53 +9389,62 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
         ]
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
         ]
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
         ],
-        "note": "2026-12-05 재확인. 2027-05-08 토 오후 7시, KINTEX Hall 1, 2, 티켓오픈 2026-12-10 20:00."
+        "note": "2026-12-06 멜론 오픈 안내 재확인. 2027-05-08 토 오후 7시, KINTEX Hall 1, 2, 티켓오픈 2026-12-10 20:00. 값 변경 없음."
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
         ],
-        "note": "2026-12-05 멜론 오픈 안내 재확인. S석 165,000원(특전 포함) / A석 138,000원. 최저 일반 액면가는 A석 138,000원."
+        "note": "2026-12-06 멜론 오픈 안내 재확인. S석 165,000원(특전 포함) / A석 138,000원. 최저 일반 액면가는 A석 138,000원. 값 변경 없음."
       },
       "representativeSongs": {
-        "status": "unverified",
-        "sources": [],
-        "checkedAt": "2026-12-05",
-        "note": "이번 공식 예매 공지에 유튜브 채널 링크가 없어 대표곡은 비움. 기존 공란 유지."
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://www.youtube.com/watch?v=Yd8kUoB72xU",
+          "https://www.youtube.com/watch?v=Xy6lZxoJ4ts",
+          "https://www.youtube.com/watch?v=3ijkvUYwJhU",
+          "https://www.youtube.com/@btr_anime_official",
+          "https://bocchi.rocks/kessokuband/info/?article_id=62040",
+          "https://news.aniplex.co.jp/detail.html?id=61685",
+          "https://sp.kanaboon.jp/news/detail/2094"
+        ],
+        "note": "이번 검증. oEmbed 업로더 アニメ「ぼっち・ざ・ろっく！」公式チャンネル, author_url @btr_anime_official. 공식 사이트 기사 62040이 なにが悪い watch URL을 직접 링크. 애니플렉스 뉴스 61685가 青春コンプレックス·Distortion!! 공개를 알리고, KANA-BOON 공식 뉴스가 Distortion!! youtu.be/Xy6lZxoJ4ts를 링크. 셋 다 같은 채널의 오프닝·엔딩 영상. 공식 사이트 홈에 걸린 ドッペルゲンガー는 Lyric Video, フラッシュバッカー는 LIVE映像라 제외. Topic 채널 제외. oEmbed에는 조회수가 없음."
       },
       "presaleDate": {
         "status": "confirmed",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=13451"
         ],
-        "note": "2026-12-05 멜론 오픈 안내는 티켓오픈 2026-12-10 20:00 한 줄만 있다. 선예매 문구 없음.",
-        "verifiedAt": "2026-12-05"
+        "note": "2026-12-06 멜론 오픈 안내는 티켓오픈 2026-12-10 20:00 한 줄만 있다. 선예매 문구 없음.",
+        "verifiedAt": "2026-12-06"
       }
     },
-    "priceVerifiedAt": "2026-12-05",
-    "scheduleVerifiedAt": "2026-12-05",
-    "verifiedAt": "2026-12-05",
-    "createdAt": "2026-12-05T04:00:00+09:00"
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
+    "createdAt": "2026-12-05T04:00:00+09:00",
+    "youtubeProfileImage": "assets/artists/btr_anime_official.jpg"
   },
     {
     "id": "myth-and-roid-2026-12-25",
@@ -9512,7 +9537,7 @@
     "verifiedAt": "2026-12-05",
     "createdAt": "2026-12-05T04:00:00+09:00"
   },
-  {
+    {
     "id": "minami-2027-03-27",
     "artist": "美波",
     "title": "美波「Timesick Traveler 2027」Seoul",
@@ -9565,32 +9590,32 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/",
           "https://ticket.yes24.com"
         ],
-        "note": "공식 일본어 상세(12.4 UPDATE) 서울 3/27·3/28 YES24 LIVE HALL. 같은 페이지 영문 요약은 해외 일정 전체를 추후 발표라고 적지만, 일본어 상세는 싱가포르·방콕·마닐라·타이베이·서울 장소와 판매를 이미 적는다. 일본어 상세를 따른다."
+        "note": "2026-12-06 재확인. 일본어 상세와 영문 해외 일정 모두 서울 3/27·3/28 YES24 LIVE HALL, 판매 12/16 18:00, KRW 110,000. 상품 번호는 없음."
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
-        "note": "START 6:00PM 현지시간. 개장 시각은 없음."
+        "note": "일본어 상세 START 6:00PM. 개장 시각은 없음. 영문 서울 블록은 판매 시각과 KRW 110,000을 적지만 시작 시각은 반복하지 않는다."
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
-        "note": "서울 판매 2026-12-16(수) 오후 6시, YES24 TICKET, 링크는 http://ticket.yes24.com. 상품 번호는 이 페이지와 YES24 영문 목록에서 확인하지 못함. 선예매 문구는 서울 블록에 없음. 12/12 12:00은 일본 국내 일반발매."
+        "note": "2026-12-06 공식 페이지 재확인. 서울 판매 2026-12-16(수) 오후 6시, YES24 TICKET, 링크는 http://ticket.yes24.com. 상품 번호는 이 페이지와 YES24 영문 목록에 없음. 서울 블록에 선예매 문구 없음. 12/12 12:00은 일본 국내 일반발매."
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
@@ -9598,11 +9623,11 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
-        "note": "チケット代 KRW 110,000 한 금액. 좌석 등급의 한국어 명칭은 없음. 전석 등으로 바꾸지 않음."
+        "note": "2026-12-06 재확인. チケット代 KRW 110,000 한 금액. 한국어 좌석 등급명은 없음."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -9619,20 +9644,20 @@
       },
       "aliases": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
         "note": "일본어 본문 美波, 영문 요약 Minami. 공식 한글 표기는 연 페이지에 없음."
       }
     },
-    "priceVerifiedAt": "2026-12-05",
-    "scheduleVerifiedAt": "2026-12-05",
-    "verifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
     "createdAt": "2026-12-05T09:40:00+09:00",
     "organizer": "MPMG / THE VAULT"
   },
-  {
+    {
     "id": "minami-2027-03-28",
     "artist": "美波",
     "title": "美波「Timesick Traveler 2027」Seoul",
@@ -9685,32 +9710,32 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/",
           "https://ticket.yes24.com"
         ],
-        "note": "공식 일본어 상세(12.4 UPDATE) 서울 3/27·3/28 YES24 LIVE HALL. 같은 페이지 영문 요약은 해외 일정 전체를 추후 발표라고 적지만, 일본어 상세는 싱가포르·방콕·마닐라·타이베이·서울 장소와 판매를 이미 적는다. 일본어 상세를 따른다."
+        "note": "2026-12-06 재확인. 일본어 상세와 영문 해외 일정 모두 서울 3/27·3/28 YES24 LIVE HALL, 판매 12/16 18:00, KRW 110,000. 상품 번호는 없음."
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
-        "note": "START 6:00PM 현지시간. 개장 시각은 없음."
+        "note": "일본어 상세 START 6:00PM. 개장 시각은 없음. 영문 서울 블록은 판매 시각과 KRW 110,000을 적지만 시작 시각은 반복하지 않는다."
       },
       "ticketing": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
-        "note": "서울 판매 2026-12-16(수) 오후 6시, YES24 TICKET, 링크는 http://ticket.yes24.com. 상품 번호는 이 페이지와 YES24 영문 목록에서 확인하지 못함. 선예매 문구는 서울 블록에 없음. 12/12 12:00은 일본 국내 일반발매."
+        "note": "2026-12-06 공식 페이지 재확인. 서울 판매 2026-12-16(수) 오후 6시, YES24 TICKET, 링크는 http://ticket.yes24.com. 상품 번호는 이 페이지와 YES24 영문 목록에 없음. 서울 블록에 선예매 문구 없음. 12/12 12:00은 일본 국내 일반발매."
       },
       "presale": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
@@ -9718,11 +9743,11 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
-        "note": "チケット代 KRW 110,000 한 금액. 좌석 등급의 한국어 명칭은 없음. 전석 등으로 바꾸지 않음."
+        "note": "2026-12-06 재확인. チケット代 KRW 110,000 한 금액. 한국어 좌석 등급명은 없음."
       },
       "representativeSongs": {
         "status": "confirmed",
@@ -9739,17 +9764,444 @@
       },
       "aliases": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-05",
+        "verifiedAt": "2026-12-06",
         "sources": [
           "https://www.373official.com/posts/59243766/"
         ],
         "note": "일본어 본문 美波, 영문 요약 Minami. 공식 한글 표기는 연 페이지에 없음."
       }
     },
-    "priceVerifiedAt": "2026-12-05",
-    "scheduleVerifiedAt": "2026-12-05",
-    "verifiedAt": "2026-12-05",
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
     "createdAt": "2026-12-05T09:40:00+09:00",
     "organizer": "MPMG / THE VAULT"
+  },
+  {
+    "id": "idolish7-2027-02-13-1400",
+    "artist": "IDOLiSH7",
+    "title": "IDOLiSH7 VISIBLIVE TOUR “4WARD JOURNEY” in SEOUL",
+    "genre": "J-POP",
+    "concertDate": "2027-02-13",
+    "time": "오후 2:00",
+    "venue": "고려대학교 화정체육관",
+    "presaleStatus": "none",
+    "presaleDate": "",
+    "presaleTime": "",
+    "ticketDate": "2026-12-09",
+    "ticketTime": "오후 6:00",
+    "price": 143000,
+    "priceCurrency": "KRW",
+    "vendor": "멜론티켓",
+    "vendorUrl": "https://ticket.melon.com/performance/index.htm?prodId=214447",
+    "youtubeChannel": "@OGAMI-BANRI",
+    "youtubeProfileImage": "assets/artists/ogami-banri.jpg",
+    "songs": [
+      [
+        "WiSH VOYAGE",
+        "",
+        "https://www.youtube.com/watch?v=aoCPwWt_wr4"
+      ],
+      [
+        "MONSTER GENERATiON",
+        "",
+        "https://www.youtube.com/watch?v=V444LTeh3Tk"
+      ],
+      [
+        "MEMORiES MELODiES",
+        "",
+        "https://www.youtube.com/watch?v=yacHD29uSVc"
+      ]
+    ],
+    "status": "confirmed",
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "seatPrices": [
+      {
+        "name": "지정석 R",
+        "price": 154000,
+        "priceCurrency": "KRW"
+      },
+      {
+        "name": "지정석 S",
+        "price": 143000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "sources": [
+      "https://idolish7.com/4j/news/f3nvdxxlfls/",
+      "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+      "https://ticket.melon.com/performance/index.htm?prodId=214447"
+    ],
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ],
+        "note": "공식 투어 뉴스와 멜론 오픈 안내·상품이 2027-02-13 고려대학교 화정체육관 2회 공연으로 일치."
+      },
+      "concertDate": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ]
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ],
+        "note": "이 회차 시작 14:00(오후 2:00), 개장 13:00. 멜론은 오후 2시. 같은 날 오후 7시 회차는 별도 레코드."
+      },
+      "venue": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ],
+        "note": "한국어 본문 고려대학교 화정체육관. 일본어 본문 Korea University Hwajeong Gymnasium."
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415"
+        ],
+        "note": "일반예매 2026-12-09(수) 18:00. 공식 본문은 一般販売만 적는다. 선예매 문구 없음. 같은 멜론 상품 214447에 오후 2시·오후 7시 두 회차."
+      },
+      "presale": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415"
+        ],
+        "note": "일반판매만 안내. 선예매 문구 없음."
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://ticket.melon.com/performance/index.htm?prodId=214447",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415"
+        ],
+        "note": "멜론 상품 가격표 지정석 R 154,000원 / 지정석 S 143,000원. 오픈 안내 csoon 13415는 R을 플로어, S를 2층으로 적는다. 최저 일반 액면가는 지정석 S 143,000원. 장애인·국가유공자 할인은 등급에 넣지 않음."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://www.youtube.com/watch?v=aoCPwWt_wr4",
+          "https://www.youtube.com/watch?v=V444LTeh3Tk",
+          "https://www.youtube.com/watch?v=yacHD29uSVc",
+          "https://www.youtube.com/@OGAMI-BANRI",
+          "https://idolish7.com/",
+          "https://idolish7.com/news/2015/13583"
+        ],
+        "note": "이번 검증. 공식 사이트 https://idolish7.com/ 가 링크한 @OGAMI-BANRI. oEmbed 업로더 【公式】アイドリッシュセブン 大神万理. 세 곡 모두 같은 채널의 MV FULL. 공식 뉴스 https://idolish7.com/news/2015/13583 이 MONSTER GENERATiON watch URL을 링크. 라이브·가사·쇼츠·Topic 제외. oEmbed에는 조회수가 없고 채널 전체 조회수 순위는 확인하지 못함."
+      },
+      "aliases": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://idolish7.com/4j/news/f3nvdxxlfls/"
+        ],
+        "note": "멜론 소개 아이돌리쉬 세븐. 공식 일본어 아이ドリッシュセブン. 공연 표기는 IDOLiSH7."
+      }
+    },
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
+    "createdAt": "2026-12-06T11:20:00+09:00",
+    "organizer": "AEG Presents Asia / (주)엑세스엑스"
+  },
+  {
+    "id": "idolish7-2027-02-13-1900",
+    "artist": "IDOLiSH7",
+    "title": "IDOLiSH7 VISIBLIVE TOUR “4WARD JOURNEY” in SEOUL",
+    "genre": "J-POP",
+    "concertDate": "2027-02-13",
+    "time": "오후 7:00",
+    "venue": "고려대학교 화정체육관",
+    "presaleStatus": "none",
+    "presaleDate": "",
+    "presaleTime": "",
+    "ticketDate": "2026-12-09",
+    "ticketTime": "오후 6:00",
+    "price": 143000,
+    "priceCurrency": "KRW",
+    "vendor": "멜론티켓",
+    "vendorUrl": "https://ticket.melon.com/performance/index.htm?prodId=214447",
+    "youtubeChannel": "@OGAMI-BANRI",
+    "youtubeProfileImage": "assets/artists/ogami-banri.jpg",
+    "songs": [
+      [
+        "WiSH VOYAGE",
+        "",
+        "https://www.youtube.com/watch?v=aoCPwWt_wr4"
+      ],
+      [
+        "MONSTER GENERATiON",
+        "",
+        "https://www.youtube.com/watch?v=V444LTeh3Tk"
+      ],
+      [
+        "MEMORiES MELODiES",
+        "",
+        "https://www.youtube.com/watch?v=yacHD29uSVc"
+      ]
+    ],
+    "status": "confirmed",
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "confirmed",
+    "seatPrices": [
+      {
+        "name": "지정석 R",
+        "price": 154000,
+        "priceCurrency": "KRW"
+      },
+      {
+        "name": "지정석 S",
+        "price": 143000,
+        "priceCurrency": "KRW"
+      }
+    ],
+    "sources": [
+      "https://idolish7.com/4j/news/f3nvdxxlfls/",
+      "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+      "https://ticket.melon.com/performance/index.htm?prodId=214447"
+    ],
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ],
+        "note": "공식 투어 뉴스와 멜론 오픈 안내·상품이 2027-02-13 고려대학교 화정체육관 2회 공연으로 일치."
+      },
+      "concertDate": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ]
+      },
+      "concertTime": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ],
+        "note": "이 회차 시작 19:00(오후 7:00), 개장 18:00. 멜론은 오후 7시. 같은 날 오후 2시 회차는 별도 레코드."
+      },
+      "venue": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://ticket.melon.com/performance/index.htm?prodId=214447"
+        ],
+        "note": "한국어 본문 고려대학교 화정체육관. 일본어 본문 Korea University Hwajeong Gymnasium."
+      },
+      "ticketing": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415"
+        ],
+        "note": "일반예매 2026-12-09(수) 18:00. 공식 본문은 一般販売만 적는다. 선예매 문구 없음. 같은 멜론 상품 214447에 오후 2시·오후 7시 두 회차."
+      },
+      "presale": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://idolish7.com/4j/news/f3nvdxxlfls/",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415"
+        ],
+        "note": "일반판매만 안내. 선예매 문구 없음."
+      },
+      "price": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://ticket.melon.com/performance/index.htm?prodId=214447",
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415"
+        ],
+        "note": "멜론 상품 가격표 지정석 R 154,000원 / 지정석 S 143,000원. 오픈 안내 csoon 13415는 R을 플로어, S를 2층으로 적는다. 최저 일반 액면가는 지정석 S 143,000원. 장애인·국가유공자 할인은 등급에 넣지 않음."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://www.youtube.com/watch?v=aoCPwWt_wr4",
+          "https://www.youtube.com/watch?v=V444LTeh3Tk",
+          "https://www.youtube.com/watch?v=yacHD29uSVc",
+          "https://www.youtube.com/@OGAMI-BANRI",
+          "https://idolish7.com/",
+          "https://idolish7.com/news/2015/13583"
+        ],
+        "note": "이번 검증. 공식 사이트 https://idolish7.com/ 가 링크한 @OGAMI-BANRI. oEmbed 업로더 【公式】アイドリッシュセブン 大神万理. 세 곡 모두 같은 채널의 MV FULL. 공식 뉴스 https://idolish7.com/news/2015/13583 이 MONSTER GENERATiON watch URL을 링크. 라이브·가사·쇼츠·Topic 제외. oEmbed에는 조회수가 없고 채널 전체 조회수 순위는 확인하지 못함."
+      },
+      "aliases": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://ticket.melon.com/csoon/detail.htm?csoonId=13415",
+          "https://idolish7.com/4j/news/f3nvdxxlfls/"
+        ],
+        "note": "멜론 소개 아이돌리쉬 세븐. 공식 일본어 아이ドリッシュセブン. 공연 표기는 IDOLiSH7."
+      }
+    },
+    "priceVerifiedAt": "2026-12-06",
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
+    "createdAt": "2026-12-06T11:20:00+09:00",
+    "organizer": "AEG Presents Asia / (주)엑세스엑스"
+  },
+  {
+    "id": "rubens-2027-05-15",
+    "artist": "rubens",
+    "title": "rubens Live Tour 2027 “osmo” in Seoul",
+    "genre": "J-POP",
+    "concertDate": "2027-05-15",
+    "time": "",
+    "venue": "vel.R",
+    "presaleStatus": "none",
+    "presaleDate": "",
+    "presaleTime": "",
+    "ticketDate": "",
+    "ticketTime": "",
+    "vendor": "공식 사이트",
+    "vendorUrl": "https://rubens.jp/news/rubens.jp-news-livetour-osmo",
+    "youtubeChannel": "@rubens_jp",
+    "youtubeProfileImage": "assets/artists/rubens_jp.jpg",
+    "songs": [
+      [
+        "風を止めないで",
+        "",
+        "https://www.youtube.com/watch?v=NYQHatc_OTQ"
+      ],
+      [
+        "ほがらかな呪い",
+        "",
+        "https://www.youtube.com/watch?v=s0sRSpPNmnA"
+      ],
+      [
+        "ハートの尾ひれ",
+        "",
+        "https://www.youtube.com/watch?v=Qu5lGSHOSys"
+      ]
+    ],
+    "status": "pending",
+    "hostingStatus": "confirmed",
+    "ticketingStatus": "pending_announcement",
+    "seatPrices": [],
+    "sources": [
+      "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+    ],
+    "verification": {
+      "hosting": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ],
+        "note": "2026-12-06 공식 뉴스 재확인. 서울 2027/5/15 장소가 vel.R로 적혀 있다. 이전 확인 때는 공연장 後日発表였다."
+      },
+      "concertDate": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ]
+      },
+      "concertTime": {
+        "status": "pending_announcement",
+        "checkedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ],
+        "note": "서울 블록에는 날짜와 장소만 있다. 나고야·오사카·도쿄 블록에만 Open/Start가 있다."
+      },
+      "venue": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ],
+        "note": "공식 표기 vel.R."
+      },
+      "ticketing": {
+        "status": "pending_announcement",
+        "checkedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ],
+        "note": "타이베이·서울은 後日販売開始. 같은 페이지의 오피셜 선행 2026/11/3–11/15와 통일 프리오더 2026/11/19–11/29, 일반발매 後日解禁은 서울 판매가 아니라고 본문이 구분한다. 예매처 URL은 없음."
+      },
+      "presale": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ],
+        "note": "서울 선예매는 발표되지 않음. 페이지의 오피셜 선행은 서울 판매가 아님."
+      },
+      "price": {
+        "status": "pending_announcement",
+        "checkedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo"
+        ],
+        "note": "서울 티켓 가격은 이 본문에 없음."
+      },
+      "representativeSongs": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://www.youtube.com/watch?v=NYQHatc_OTQ",
+          "https://www.youtube.com/watch?v=s0sRSpPNmnA",
+          "https://www.youtube.com/watch?v=Qu5lGSHOSys",
+          "https://www.youtube.com/@rubens_jp",
+          "https://rubens.jp/"
+        ],
+        "note": "이번 검증. 공식 사이트가 링크한 @rubens_jp. oEmbed 업로더 リュベンス / rubens. Official Music Video 3곡. 검색 스니펫 조회수 風を止めないで 383,100, ほがらかな呪い 114,100. ハートの尾ひれ 조회수는 이 열람에서 확인하지 못함. 라이브·쇼츠·가사 제외."
+      },
+      "aliases": {
+        "status": "confirmed",
+        "verifiedAt": "2026-12-06",
+        "sources": [
+          "https://rubens.jp/news/rubens.jp-news-livetour-osmo",
+          "https://www.youtube.com/@rubens_jp"
+        ],
+        "note": "공식 뉴스와 채널명 rubens / リュベンス. 공식 한글 표기는 연 페이지에 없음."
+      }
+    },
+    "scheduleVerifiedAt": "2026-12-06",
+    "verifiedAt": "2026-12-06",
+    "createdAt": "2026-12-06T11:20:00+09:00"
   }
 ]
