@@ -594,3 +594,11 @@ Discovered but NOT investigated this run (discovery-only, over the 5-candidate c
 - 21:03에 예매 오픈(12:00) 이후 공식 아티스트 공지와 주최사 페이지를 다시 열어 확인: https://oyamadasohei.sparkling-records.com/news/oyamada-sohei-acoustic-live-in-seoul-2027-%e9%96%8b%e5%82%ac%e6%b1%ba%e5%ae%9a%ef%bc%81/ ; https://www.highjinkx.com/show-list/oyamada-sohei . 2027-01-10 17:00, KT&G 상상마당 홍대 라이브홀, 전석 스탠딩 66,000원, 티켓 판매 시작 12/3 12:00 내용은 기존과 일치.
 - 티켓링크 상품 https://www.ticketlink.co.kr/product/67336 에서 읽을 수 있는 본문이 제공되지 않음. 접근 우회·구매 흐름 진입 없이 종료. 실시간 잔여석·매진·판매 현황은 확인하지 않음.
 - events.json 사실 변경 없음. 데이터 생성·테스트·배포는 실행하지 않음.
+
+
+## Run: 2026-12-12 (KST, 홀수일 재검증 우선)
+
+- 임박 예매와 7일 경과 공연 3건을 공식 원문에서 재확인: indigo la End 2027-02-14 추가 회차(2/14 18:00, YES24 WANDERLOCH HALL, 1층 스탠딩/2층 지정 좌석 각 99,000원, 일반예매 12/14 20:00 선착순, 선예매 공지 없음), 美波 2027-03-27·28(양일 18:00, YES24 LIVE HALL, 티켓 110,000원, 일반예매 12/16 18:00, 서울 선예매 공지 없음), Homecomings 2026-12-13(17:00, 무신사 개러지, 전석 스탠딩 88,000원; 아티스트 공지에서 일반판매 중 표기).
+- 공식 원문: https://indigolaend.com/news/1456/ ; https://www.373official.com/posts/59243766/ ; https://homecomings.jp/live/ ; https://homecomings.jp/news/2522/ ; https://ticket.melon.com/performance/index.htm?prodId=213806 . YES24 상품 본문 https://ticket.yes24.com/Perf/60869 및 https://ticket.yes24.com/Perf/60203 은 열기 도구에서 접근 불가. 우회하지 않음.
+- 기존 이벤트 값과 대조해 신규/변경 사실 없음. 대표곡·가용성은 재확인하지 않음. 접근 불가한 YES24 본문은 누락 근거가 아니므로 기존 상태·이력 보존. 다음 우선: indigo la End 12/14 예매 오픈 후 공식 공개 공지 재확인, 美波 12/16 예매 오픈 전후 확인.
+- 이벤트 데이터 변경 없음. 생성·테스트·배포 불필요; 이 실행 로그만 체크포인트에 추가.
