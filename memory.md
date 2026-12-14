@@ -608,3 +608,9 @@ Discovered but NOT investigated this run (discovery-only, over the 5-candidate c
 
 - 13:30 KST에 공식 아티스트 공지 https://indigolaend.com/news/1456/ 를 재개방. 2027-02-14 18:00, YES24 WANDERLOCH HALL, 1층 스탠딩/2층 지정 좌석 각 KRW 99,000, 12/14 20:00 선착순 일반예매, 선예매 안내 없음으로 기존 기록과 일치.
 - YES24 한국 상품 https://ticket.yes24.com/Perf/60869 는 열기 도구에서 접근 불가. 우회하지 않음. 공연 데이터 변경 없음. 예매 오픈 이후 공식 공개 페이지 재확인 필요.
+
+
+## Post-sale recheck: indigo la End — 2026-12-14 (KST)
+
+- 20:56 KST에 공식 공지 https://indigolaend.com/news/1456/ 재확인. 2027-02-14 18:00, YES24 WANDERLOCH HALL, 1층 스탠딩/2층 지정 좌석 각 KRW 99,000, 12/14 20:00 선착순 일반예매 일정은 기존과 일치하며 변경 공지 없음.
+- YES24 Perf/60869 https://ticket.yes24.com/Perf/60869 는 열기 도구에서 접근 불가. 접근 제한 우회 및 예매·재고 확인을 하지 않음. 예매 진행 여부는 미확인. 이벤트 데이터 변경 없음.
