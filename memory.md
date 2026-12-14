@@ -602,3 +602,9 @@ Discovered but NOT investigated this run (discovery-only, over the 5-candidate c
 - 공식 원문: https://indigolaend.com/news/1456/ ; https://www.373official.com/posts/59243766/ ; https://homecomings.jp/live/ ; https://homecomings.jp/news/2522/ ; https://ticket.melon.com/performance/index.htm?prodId=213806 . YES24 상품 본문 https://ticket.yes24.com/Perf/60869 및 https://ticket.yes24.com/Perf/60203 은 열기 도구에서 접근 불가. 우회하지 않음.
 - 기존 이벤트 값과 대조해 신규/변경 사실 없음. 대표곡·가용성은 재확인하지 않음. 접근 불가한 YES24 본문은 누락 근거가 아니므로 기존 상태·이력 보존. 다음 우선: indigo la End 12/14 예매 오픈 후 공식 공개 공지 재확인, 美波 12/16 예매 오픈 전후 확인.
 - 이벤트 데이터 변경 없음. 생성·테스트·배포 불필요; 이 실행 로그만 체크포인트에 추가.
+
+
+## Pre-sale recheck: indigo la End — 2026-12-14 (KST)
+
+- 13:30 KST에 공식 아티스트 공지 https://indigolaend.com/news/1456/ 를 재개방. 2027-02-14 18:00, YES24 WANDERLOCH HALL, 1층 스탠딩/2층 지정 좌석 각 KRW 99,000, 12/14 20:00 선착순 일반예매, 선예매 안내 없음으로 기존 기록과 일치.
+- YES24 한국 상품 https://ticket.yes24.com/Perf/60869 는 열기 도구에서 접근 불가. 우회하지 않음. 공연 데이터 변경 없음. 예매 오픈 이후 공식 공개 페이지 재확인 필요.
