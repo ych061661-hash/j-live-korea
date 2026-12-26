@@ -1,0 +1,146 @@
+{
+  "verifiedAt": "2026-12-26",
+  "method": "Public channelMetadataRenderer.avatar.thumbnails only; checked channel identity and exact 900×900 JPEG; visually inspected; optimized JPEG quality 86 or kept smaller source JPEG; no videos/audio/thumbnails. Event status, song/channel data, review and factual verification dates unchanged.",
+  "added": [
+    {
+      "artist": "KOJI MATSUO",
+      "handle": "@KOJIMATSUO",
+      "channelId": "UCdCOwozD7Ot1qww9ADW2L_A",
+      "title": "코지 마츠오",
+      "channel": "https://www.youtube.com/channel/UCdCOwozD7Ot1qww9ADW2L_A",
+      "avatar": "https://yt3.googleusercontent.com/G6m7x7o5ILmsm7Eo1hJRAuljSXNZSO8o_XtWTiPreOOFUUbWj_caExTghzsV6l5kv1meE8u1_A=s900-c-k-c0x00ffffff-no-rj",
+      "sourceType": "image/jpeg",
+      "sourceBytes": 103784,
+      "sourceSHA256": "f79e50f9a699949da9983356f68e2322b2375c04267e28c3f8f71ca5bdb71f44",
+      "file": "kojimatsuo.jpg",
+      "size": [
+        900,
+        900
+      ],
+      "bytes": 97466,
+      "sha256": "fb1c19dcd267ff051ef9dbfa7cd6fde2244c05112b25d3e2c1f348108c5d52b6",
+      "approved": true,
+      "identitySources": [
+        "https://rockinkorea.co.kr/SCHEDULE/?bmode=view&idx=175285785",
+        "https://www.youtube.com/@KOJIMATSUO"
+      ]
+    },
+    {
+      "artist": "H△G",
+      "handle": "@HAGofficial",
+      "channelId": "UC8DXdGQcmCkiXXfKiioW0Cw",
+      "title": "H△G",
+      "channel": "https://www.youtube.com/channel/UC8DXdGQcmCkiXXfKiioW0Cw",
+      "avatar": "https://yt3.googleusercontent.com/pf8SjL4naEsETJ2C23hV0U0zZ6vEqA02MoE95UL77CPPP6iPeslPM4sBC-q244Nd3oxWjdI=s900-c-k-c0x00ffffff-no-rj",
+      "sourceType": "image/jpeg",
+      "sourceBytes": 152767,
+      "sourceSHA256": "b4e14f258dab1c8ecd9f6e1cd543a74e7d708c88078a166d9d0a24929600d603",
+      "file": "hagofficial.jpg",
+      "size": [
+        900,
+        900
+      ],
+      "bytes": 143651,
+      "sha256": "a412b0c6153da0059b841e19c5f2070cc7e8d8fbba0d8dcaacda66251e7cca5e",
+      "approved": true,
+      "identitySources": [
+        "https://hag-official.com/",
+        "https://pylonport.bandainamcomusiclive.co.jp/news/676"
+      ]
+    },
+    {
+      "artist": "TAKASE TOYA",
+      "handle": "@takasetoya",
+      "channelId": "UC9eX-yFQNy_puCqa-QIKD0Q",
+      "title": "타카세 토야(Takase Toya)",
+      "channel": "https://www.youtube.com/channel/UC9eX-yFQNy_puCqa-QIKD0Q",
+      "avatar": "https://yt3.googleusercontent.com/qzuv53FEunLrFE_qNy-9OuOsV0XgjfXmn_3evDentpF-BrzsgyiU_pYJMfyhgkwEQEngz60c7FU=s900-c-k-c0x00ffffff-no-rj",
+      "sourceType": "image/jpeg",
+      "sourceBytes": 118178,
+      "sourceSHA256": "c8b9abe03124f302037a962d9337ac6919ed7c65405c199a9524e6285290ead7",
+      "file": "takasetoya.jpg",
+      "size": [
+        900,
+        900
+      ],
+      "bytes": 108629,
+      "sha256": "7695dbcd786c1a93afe3d1ab7d4c000489efdc568279ccf99bd87635e9eaad38",
+      "approved": true,
+      "identitySources": [
+        "https://mountalive.com/artist/more.php?artist=480"
+      ]
+    },
+    {
+      "artist": "FLOW",
+      "handle": "@flowSMEJ",
+      "channelId": "UCLakaKEelmUdqQISLjwIRmg",
+      "title": "FLOW Official YouTube Channel",
+      "channel": "https://www.youtube.com/channel/UCLakaKEelmUdqQISLjwIRmg",
+      "avatar": "https://yt3.googleusercontent.com/SNFDnXU9GWvNae3hDFG5u5ACerz9K9fiW6WLjXyJ7k53itYEKIrNJlQDScn0VfgD_Fhn5RUapQ=s900-c-k-c0x00ffffff-no-rj",
+      "sourceType": "image/jpeg",
+      "sourceBytes": 27608,
+      "sourceSHA256": "3575ea905ccc1ccdc9f98f14b06ec6215b283de195533ae3c3dc75868af1805c",
+      "file": "flowsmej.jpg",
+      "size": [
+        900,
+        900
+      ],
+      "bytes": 21917,
+      "sha256": "c698096c931e5ca51ffe4818cbcb029f9859a7812a8eb2ee7770f8ea92b7485f",
+      "approved": true,
+      "identitySources": [
+        "https://www.flow-official.jp/news/detail.php?id=2305"
+      ]
+    },
+    {
+      "artist": "MYTH & ROID",
+      "handle": "@MYTHandROID",
+      "channelId": "UCq2C9P2hxxOEDfQ8oinEbJg",
+      "title": "MYTH & ROID 공식 채널",
+      "channel": "https://www.youtube.com/channel/UCq2C9P2hxxOEDfQ8oinEbJg",
+      "avatar": "https://yt3.googleusercontent.com/CIBoqC1-ESQNWSjiXKbEAlpOou9c27zJ9-xF8XGpGp1wJJPMg7OlyL9wIM7DqS7wGdT98w558g=s900-c-k-c0x00ffffff-no-rj",
+      "sourceType": "image/jpeg",
+      "sourceBytes": 59367,
+      "sourceSHA256": "7badf9ef9b937435c2ad35e0d25665663d12428ad860d1930bef505f21a74fd1",
+      "file": "mythandroid.jpg",
+      "size": [
+        900,
+        900
+      ],
+      "bytes": 49249,
+      "sha256": "c540459bf05aa08b48b10fc9fade695c4fc097521648cfd1921047f062a38964",
+      "approved": true,
+      "identitySources": [
+        "https://mythandroid.com/contents/974138"
+      ]
+    },
+    {
+      "artist": "kinoue64",
+      "handle": "@kinoue64",
+      "channelId": "UCePODBWlvAeiwwJrZJT_q6w",
+      "title": "kinoue64",
+      "channel": "https://www.youtube.com/channel/UCePODBWlvAeiwwJrZJT_q6w",
+      "avatar": "https://yt3.googleusercontent.com/lIC09a5hRIigLAcM-9Ugfp_yRi1DAhMVCkIqBIGN_bln6tsr0TXVSDVc5KFRwVzk8QszPBagnA=s900-c-k-c0x00ffffff-no-rj",
+      "sourceType": "image/jpeg",
+      "sourceBytes": 212757,
+      "sourceSHA256": "4ebda4d55d10a6fe5c3562b8fc2a030de25d5976f1fd389dc2e1f4b92666d667",
+      "file": "kinoue64.jpg",
+      "size": [
+        900,
+        900
+      ],
+      "bytes": 183414,
+      "sha256": "aab1b29dea005e24a9f713fb502b778558dd2ac6d99b37fde1de3cce3d4035bb",
+      "approved": true,
+      "identitySources": [
+        "https://www.youtube.com/channel/UCePODBWlvAeiwwJrZJT_q6w"
+      ]
+    }
+  ],
+  "unchangedMissing": {
+    "ZAZEN BOYS": "Official-linked @matsuristudio is a shared studio title and pink abstract studio logo, not an identifiable artist-specific profile; artist site timed out.",
+    "Coaltar of the Deepers": "Promoter-linked @u-desperrecords8419 title and description explicitly record label, not artist profile; Topic account rejected.",
+    "Blue Note Tokyo All-Star Jazz Orchestra": "Official orchestra page links generic Blue Note Japan and individual Eric Miyashiro channel, not dedicated orchestra; no substitute.",
+    "PM Kenobi": "Cancelled event. BIG UP interview links EARTHKICK collective account; exact @pmkenobi channel URL returned HTTP404. No verified personal artist avatar."
+  }
+}

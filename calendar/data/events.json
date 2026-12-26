@@ -3505,6 +3505,7 @@
   {
     "id": "hag-2026-10-17",
     "artist": "H△G",
+    "youtubeProfileImage": "assets/artists/hagofficial.jpg",
     "title": "H△G 1st One Man Live in Seoul 夏の在りか",
     "genre": "J-POP",
     "concertDate": "2026-10-17",
@@ -3543,6 +3544,7 @@
   {
     "id": "takase-toya-2026-10-18",
     "artist": "TAKASE TOYA",
+    "youtubeProfileImage": "assets/artists/takasetoya.jpg",
     "title": "TAKASE TOYA ASIA TOUR 2026 “∞” SEOUL",
     "genre": "J-POP",
     "concertDate": "2026-10-18",
@@ -3575,6 +3577,7 @@
   {
     "id": "flow-2026-10-28",
     "artist": "FLOW",
+    "youtubeProfileImage": "assets/artists/flowsmej.jpg",
     "title": "FLOW NARUTO THE ROCK WORLD TOUR 2026 - SEOUL",
     "genre": "J-ROCK",
     "concertDate": "2026-10-28",
@@ -4120,6 +4123,7 @@
   {
     "id": "kinoue64-2026-11-14",
     "artist": "kinoue64",
+    "youtubeProfileImage": "assets/artists/kinoue64.jpg",
     "title": "(DAY 1) kinoue64 live in seoul 2026",
     "genre": "J-ROCK",
     "concertDate": "2026-11-14",
@@ -4160,6 +4164,7 @@
   {
     "id": "kinoue64-2026-11-15",
     "artist": "kinoue64",
+    "youtubeProfileImage": "assets/artists/kinoue64.jpg",
     "title": "(DAY 2) kinoue64 live in seoul 2026",
     "genre": "J-ROCK",
     "concertDate": "2026-11-15",
@@ -7547,6 +7552,7 @@
   {
     "id": "koji-matsuo-2026-12-27",
     "artist": "KOJI MATSUO",
+    "youtubeProfileImage": "assets/artists/kojimatsuo.jpg",
     "title": "2026 마츠오 코지 단독 콘서트 : ONE WAY STREET In KOREA",
     "genre": "J-POP",
     "concertDate": "2026-12-27",
@@ -9535,6 +9541,7 @@
     {
     "id": "myth-and-roid-2026-12-25",
     "artist": "MYTH & ROID",
+    "youtubeProfileImage": "assets/artists/mythandroid.jpg",
     "title": "MYTH & ROID Tour 2026-2027 「I know your fire」in Seoul",
     "genre": "",
     "concertDate": "2026-12-25",
