@@ -257,8 +257,13 @@ function seriesComparisonMarkup(event, group = []) {
   return `<div class="series-comparison"><h3>회차별 시작 시각</h3><div class="venue-table-wrap"><table class="venue-compare-table"><thead><tr><th scope="col">공연일</th><th scope="col">시작 시각</th></tr></thead><tbody>${dates}</tbody></table></div></div>`;
 }
 
+function eventTicketGuide(event, editorial, group = []) {
+  return [event, ...group].map(item => editorial.eventTicketGuides?.[item.id]).find(Boolean)
+    || editorial.ticketGuides?.[event.artist];
+}
+
 function ticketGuideMarkup(event, editorial, group = []) {
-  const guide = editorial.ticketGuides?.[event.artist];
+  const guide = eventTicketGuide(event, editorial, group);
   const rows = [
     ["관람 등급", guide?.age],
     ["공연 형식·시간", guide?.performance],
@@ -552,9 +557,10 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
   const indexable = pageDecision.indexable;
   const years = [...new Set(group.map(item => item.concertDate.slice(0, 4)))].join("·");
   const [, month, day] = event.concertDate.split("-").map(Number);
-  const title = `${event.artist} 내한 ${years} 예매 일정 | ${month}월 ${day}일 공연 정보`;
+  const searchName = eventTicketGuide(event, editorial, group)?.displayName || event.artist;
+  const title = `${searchName} 내한 ${years} 예매 일정 | ${month}월 ${day}일 공연 정보`;
   const dates = group.map(item => humanDate(item.concertDate, item.time)).join(", ");
-  const description = `${event.artist} 내한 공연은 ${dates} ${event.venue}에서 열립니다. 예매 정보와 공식 출처를 확인하세요.`;
+  const description = `${searchName} 내한 공연은 ${dates} ${event.venue}에서 열립니다. 예매 정보와 공식 출처를 확인하세요.`;
   const artistProfile = editorial.artistProfiles?.[event.artist] || null;
   const artistIntro = artistProfile?.summary || "";
   const artistProfileLink = artistProfileSlug

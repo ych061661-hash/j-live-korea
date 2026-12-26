@@ -1,0 +1,18 @@
+# J-LIVE P1: four source-reviewed series (2026-12-26 KST)
+
+Source-only change prepared from P0 `10cf82d50c54e7e04fba04752d1180e9689b8557` in a separate clone. No push, deployment, existing worktree or service changes.
+
+## Review outcome
+
+- Kenshi Yonezu: NOL official product 26015024 + Live Nation Seoul event. Reopened exact primary URLs in the record on 12/26; three dates, four prices, overall rating, delivery or pickup, shipping fee, wheelchair-only proof/phone/pickup, and payment restriction verified. General sale date is preserved from prior evidence, not refreshed on the basis of the wheelchair date. January 14 is the canonical representative; Jan 16/17 remain noindex.
+- ChoQMay: official artist announcement 1123197 reopened (VIP soundcheck/autograph, two linked vendors, date/time/venue and sale). Existing Melon 214199 checked by root (100 min, age 8+, standing/reserved price). One primary page.
+- IDOLiSH7: official overseas notice updated 12/9 reopened (14/19 show, 13/18 doors; physical ticket, global buyer FAQ, nonlocal pickup; no streaming/recording plan). Melon csoon 13415 checked by root (R floor, S second floor, prices). The 14:00 representative is indexed; 19:00 remains noindex and canonicalizes to 14:00.
+- Kessoku Band: existing Aniplex 71601 reopened (Seoul May 8 at KINTEX, Japan presale only, lineup subject to change). Melon csoon 13451 checked by root (KINTEX Hall 1, 2, 19:00, 90 min, age 8+, S benefit/A prices and general sale). No specific S benefit item or inventory inferred.
+
+Melon URLs were inaccessible via the web text renderer; root independently verified the corresponding official sources on 12/26. Existing exact source URLs are retained in each review. All four pass the existing `hasReviewedEventQuality` + explicit index approval; `ads` is `not-approved`. No new event records, inventory, song verification, presale verification or alias verification added. Seven existing records have only supported schedule/price/booking verification timestamps and real editorial modification dates refreshed; Yonezu general ticketing verification remains unchanged. The event-scoped ticket guides do not inherit into a future unrelated tour.
+
+## Integration
+
+Source files only: `calendar/content.js`, `calendar/data/events.json`, `calendar/data/page-reviews.json`, `tools/generate-seo-pages.js`, `tools/p1-editorial.test.js`, these notes. Generated outputs are deliberately excluded from the commit. Shared generator changes are limited to two hunks: (1) `eventTicketGuide(event, editorial, group)` selects a matching exact event/series record ID from `eventTicketGuides`, then falls back to the existing artist-keyed `ticketGuides`; `ticketGuideMarkup` calls it. (2) `renderEventPage` uses optional guide `displayName` for title and description, otherwise event.artist. Existing canonical, review and ads logic is untouched. If UX independently changed the same area, retain its layout and these two semantics; regenerate once after integrating both source commits.
+
+Local build and full tests 210/210 PASS, including new deterministic render review test. Generated sitemap 19 → 27 URLs (+4 primary event pages and +4 corresponding artist pages; no removals), five reviewed primary events total. The only existing ad-bearing event remains Fujii Kaze; all four new pages and secondary sessions have no ad code. All generated HTML/events, snapshot and sitemap are disposable local test results, not part of commit. After combining source changes, rerun `BUILD_DATE=<current Seoul date> node tools/generate-seo-pages.js`, `node --test tools/*.test.js tools/*.test.mjs`, `node tools/build-site.js` and public artifact/canonical verification before deployment approval.
