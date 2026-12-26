@@ -66,6 +66,31 @@
     return { key: "unknown", label: "현재 판매 상태는 공식 예매처에서 확인" };
   }
 
+  // A vendor URL can be an announcement, a general listing, or an actual product.
+  // Never describe the availability as current unless the underlying evidence supports it.
+  function ticketAction(event, now = new Date()) {
+    const state = ticketStatus(event, now);
+    if (state.key === "ended") return { key: "record", label: "공연 기록", href: "" };
+    const raw = String(event.vendorUrl || "");
+    let url;
+    try { url = new URL(raw); } catch { return { key: "none", label: "공식 출처 보기", href: "" }; }
+    if (url.protocol !== "https:" || url.username || url.password) return { key: "none", label: "공식 출처 보기", href: "" };
+    const host = url.hostname;
+    const path = url.pathname.toLowerCase();
+    const officialNotice = /(?:\/csoon\/|\/notice(?:\/|\.|$)|\/news(?:\/|\.|$)|\/announcements?\/)/i.test(path);
+    const product = (["ticket.melon.com", "m.ticket.melon.com"].includes(host) && path === "/performance/index.htm" && /^\d+$/.test(url.searchParams.get("prodId") || ""))
+      || (["ticket.yes24.com", "m.ticket.yes24.com"].includes(host) && /^\/perf(?:ormance)?\/\d+\/?$/.test(path))
+      || (["tickets.interpark.com", "ticket.interpark.com", "nol.yanolja.com", "world.nol.com", "ticketlink.co.kr", "www.ticketlink.co.kr"].includes(host) && /\/products?\/\d+\/?$/.test(path));
+    if (state.key === "cancelled" || state.key === "postponed" || officialNotice || state.key === "pending" || state.key === "upcoming")
+      return { key: "notice", label: officialNotice || ["cancelled", "postponed", "pending"].includes(state.key) ? "공식 공지 확인" : "공식 예매 일정 확인", href: raw };
+    const availability = ticketAvailability(event, now);
+    if (availability.key === "sold_out")
+      return { key: "check", label: "매진·변동 확인", href: raw };
+    if (product && state.key === "started" && availability.key === "in_stock" && verificationDates(event).availability === seoulDateParts(now).date)
+      return { key: "buy", label: "예매처 확인", href: raw };
+    return { key: "check", label: "판매 상태 확인", href: raw };
+  }
+
   function priceStatus(event) {
     const status = event.verification?.price?.status;
     if (status === "pending_announcement") return { key: "pending", label: "가격 발표 대기" };
@@ -96,6 +121,6 @@
     return parts.join(" · ");
   }
 
-  root.JLIVE_VISITOR = { isVerifiedDate, priceStatus, seoulDateParts, ticketAvailability, ticketStatus, timeMinutes, verificationDates, verificationSummary };
+  root.JLIVE_VISITOR = { isVerifiedDate, priceStatus, seoulDateParts, ticketAvailability, ticketStatus, ticketAction, timeMinutes, verificationDates, verificationSummary };
   if (typeof module === "object" && module.exports) module.exports = root.JLIVE_VISITOR;
 })(typeof window === "object" ? window : globalThis);

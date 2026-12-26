@@ -59,3 +59,13 @@ test("verification summary omits an unrecorded body edit date and includes only 
   assert.equal(visitor.verificationSummary(event), "일정 확인 2026-09-20 · 가격 확인 2026-09-21 · 판매 상태 확인 미확인");
   assert.equal(visitor.verificationSummary({ ...event, articleUpdatedAt: "2026-09-22" }), "일정 확인 2026-09-20 · 가격 확인 2026-09-21 · 판매 상태 확인 미확인 · 본문 수정 2026-09-22");
 });
+
+test("CTA distinguishes past records and official ticket announcements from live stock", () => {
+  const now = instant("2026-12-26T09:00:00Z");
+  const base = {status:"confirmed",concertDate:"2027-01-09",ticketingStatus:"confirmed",ticketDate:"2026-06-17",vendorUrl:"https://ticket.melon.com/csoon/detail.htm?csoonId=12366"};
+  assert.deepEqual(visitor.ticketAction(base,now),{key:"notice",label:"공식 공지 확인",href:base.vendorUrl});
+  assert.equal(visitor.ticketAction({...base,concertDate:"2026-12-25"},now).href,"");
+  assert.equal(visitor.ticketAction({...base,concertDate:"2026-12-25"},now).key,"record");
+  assert.equal(visitor.ticketAction({...base,vendorUrl:"javascript:alert(1)"},now).href,"");
+  assert.equal(visitor.ticketAction({...base,vendorUrl:"https://ticket.melon.com/performance/index.htm?prodId=214171"},now).label,"판매 상태 확인");
+});

@@ -204,10 +204,20 @@ function renderEvent(event, events) {
   document.querySelector("#eventVerified").textContent = window.JLIVE_VISITOR?.verificationSummary(event) || `일정 확인 ${verificationDates.schedule || "미기록"} · 가격 확인 ${verificationDates.price || "미기록"} · 판매 상태 확인 ${verificationDates.availability || "미확인"}`;
 
   const ticket = document.querySelector("#eventTicket");
-  ticket.hidden = !event.vendorUrl;
-  if (event.vendorUrl) ticket.href = event.vendorUrl;
-  else ticket.removeAttribute("href");
-  ticket.dataset.trackVendor = event.vendor || "미정";
+  const action = window.JLIVE_VISITOR.ticketAction(event);
+  ticket.hidden = false;
+  ticket.href = action.href || "#eventSources";
+  ticket.textContent = action.href ? action.label + " ↗" : "공식 출처 보기 ↓";
+  if (action.href) {
+    ticket.target = "_blank";
+    ticket.rel = "noopener noreferrer";
+    ticket.dataset.trackVendor = event.vendor || "미정";
+  } else {
+    ticket.removeAttribute("target");
+    ticket.removeAttribute("rel");
+    delete ticket.dataset.trackVendor;
+  }
+  renderPersonalActions(event);
   const correctionBase = location.pathname.includes("/calendar/events/") ? "../corrections" : "./corrections";
   document.querySelector("#correctionLink").href = `${correctionBase}?event=${encodeURIComponent(event.id)}&artist=${encodeURIComponent(event.artist)}`;
 
@@ -245,6 +255,58 @@ function renderEvent(event, events) {
   document.querySelector("#eventArticle").hidden = false;
 }
 
+function renderPersonalActions(event) {
+  const favoriteApi = window.JLIVE_FAVORITES;
+  const buttons = [["events", event.id, document.querySelector("#eventSaveButton")],["artists", event.artist, document.querySelector("#eventArtistSaveButton")]];
+  const feedback = document.querySelector("#eventActionFeedback");
+  const update = () => {
+    const saved = favoriteApi.read();
+    for (const [kind, value, button] of buttons) {
+      const selected = saved[kind].includes(value);
+      button.hidden = false;
+      button.setAttribute("aria-pressed", String(selected));
+      button.textContent = selected ? kind === "events" ? "✓ 공연 저장됨" : "✓ 관심 등록됨" : kind === "events" ? "＋ 공연 저장" : "♡ 아티스트 관심";
+    }
+  };
+  for (const [kind, value, button] of buttons) button.addEventListener("click", () => {
+    const saved = favoriteApi.read();
+    const saving = !saved[kind].includes(value);
+    const next = favoriteApi.write({...saved,[kind]:favoriteApi.toggle(saved[kind],value)});
+    window.dispatchEvent(new CustomEvent("jlive:favorites-changed", {detail:next}));
+    window.JLIVE_ANALYTICS.track("favorites_snapshot", {events:next.events.length, artists:next.artists.length});
+    if (saving) window.JLIVE_ANALYTICS.track("favorite_save", kind === "events" ? {type:kind,event_id:value} : {type:kind,artist:value});
+    update();
+    if (feedback) feedback.textContent = saving ? "이 브라우저에 저장했어요." : "저장을 해제했어요.";
+  });
+  window.addEventListener("storage", event => { if (event.key === favoriteApi.STORAGE_KEY) update(); });
+  window.addEventListener("pageshow", update);
+  update();
+
+  const prices = (event.seatPrices || []).filter(item => Number.isFinite(Number(item.price)) && Number(item.price) > 0);
+  document.querySelector("#eventQuickPrice").textContent = prices.length
+    ? prices.every(item => (item.priceCurrency || event.priceCurrency || "KRW") === "KRW")
+      ? `${prices.length > 1 ? "최저 " : ""}${Math.min(...prices.map(item => Number(item.price))).toLocaleString("ko-KR")}원`
+      : "좌석별 가격 확인"
+    : window.JLIVE_VISITOR.priceStatus(event).label;
+  const availability = window.JLIVE_VISITOR.ticketAvailability(event);
+  document.querySelector("#eventQuickState").textContent = availability.key === "unknown"
+    ? window.JLIVE_VISITOR.ticketStatus(event).label + " · 판매 미확인"
+    : `${availability.label}${availability.note ? " · " + availability.note : ""}`;
+  const calendars = document.querySelector("#eventCalendarActions");
+  const kinds = ["concert", "presale", "ticket"].filter(kind => window.JLIVE_ICAL.eligible(event,kind));
+  calendars.hidden = kinds.length === 0;
+  calendars.replaceChildren();
+  for (const kind of kinds) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = (kind === "concert" ? "공연" : kind === "presale" ? "선예매" : event.ticketLabel || "일반예매") + " 캘린더 추가";
+    button.addEventListener("click", () => {
+      if (window.JLIVE_ICAL.download(event,kind) && feedback) feedback.textContent = "캘린더 파일을 다운로드했어요.";
+    });
+    calendars.append(button);
+  }
+}
+
 async function initializeEvent() {
   if (!eventId) throw new Error("공연 식별자가 없습니다.");
   const loading = document.querySelector("#eventLoading");
@@ -252,13 +314,7 @@ async function initializeEvent() {
     loading.textContent = "공연 정보를 불러오는 중입니다.";
     loading.hidden = false;
   }
-  let response = await fetch("/api/events", { cache: "no-store" });
-  if (!response.ok) {
-    const fallback = location.pathname.includes("/calendar/events/") ? "../data/events.json" : "./data/events.json";
-    response = await fetch(fallback, { cache: "no-store" });
-  }
-  if (!response.ok) throw new Error("공연 데이터를 불러오지 못했습니다.");
-  const events = await response.json();
+  const events = await window.JLIVE_EVENT_DATA.loadEvents(fetch, window.JLIVE_VISITOR.seoulDateParts().date, { staticUrl: "/calendar/data/events.json" });
   const event = events.find(item => item.id === eventId && isPublicEvent(item));
   if (!event) throw new Error("공연을 찾을 수 없습니다.");
   renderEvent(event, events);

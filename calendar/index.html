@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/brand/j-live-app-logo.png">
   <link rel="apple-touch-icon" href="./assets/brand/j-live-app-logo.png">
-  <link rel="stylesheet" href="./styles.css?v=20261206vertical2">
-  <script src="./visitor-utils.js?v=20260925verify1"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261226p1">
+  <script src="./visitor-utils.js?v=20261226p1"></script>
   <script src="./site-config.js?v=20260808ea"></script>
   <script src="./site.js?v=20260925noavatarfallback1" defer></script>
 </head>
@@ -28,7 +28,7 @@
       <nav class="minimal-nav" aria-label="주요 메뉴">
         <a href="#calendar">공연 찾기</a>
         <a href="#guideTitle">예매 가이드</a>
-        <a id="myShowsNav" href="#myShows" hidden>내 저장 목록</a>
+        <a id="myShowsNav" href="#myShows">내 관심</a>
       </nav>
       <div class="header-actions">
         <details class="feature-menu">
@@ -67,6 +67,12 @@
           </div>
           <div class="artist-search-results" id="artistSearchResults" role="region" aria-label="공연 검색 결과" aria-live="polite" hidden></div>
         </div>
+        <nav class="quick-nav" aria-label="일정 바로가기">
+          <a href="./weekly/"><strong>이번 주</strong><small>공연·예매</small></a>
+          <a href="#homeSchedule" data-home-view-link="ticket"><strong>예매 일정</strong><small>오픈 예정</small></a>
+          <a href="#myShows"><strong>내 관심 <span id="quickSavedCount" hidden></span></strong><small>저장·알림</small></a>
+        </nav>
+        <div class="quick-browse"><a href="#calendar">월간 달력 ↓</a><a href="#homeSchedule" data-home-view-link="concert">전체 공연 목록 ↓</a></div>
       </div>
     </section>
 
@@ -102,8 +108,8 @@
           </div>
         </div>
         <div class="weekdays" aria-hidden="true">
-          <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span>
-          <span>THU</span><span>FRI</span><span>SAT</span>
+          <span>일</span><span>월</span><span>화</span><span>수</span>
+          <span>목</span><span>금</span><span>토</span>
         </div>
         <div class="calendar-grid" id="calendar" role="grid" aria-label="월간 공연 일정" aria-live="polite"></div>
         <p class="empty-calendar" id="emptyCalendar" hidden></p>
@@ -118,6 +124,7 @@
         </div>
         <div class="detail-empty" id="detailEmpty" hidden></div>
         <div id="detailBody" hidden>
+          <div class="day-lineup day-lineup-early" id="dayLineup" aria-label="같은 날짜의 전체 일정"></div>
           <div class="detail-visual">
             <img class="artist-photo" id="artistPhoto" alt="선택한 아티스트 프로필" referrerpolicy="no-referrer" width="800" height="800" decoding="async">
             <span class="detail-label" id="detailLabel">공연</span>
@@ -127,7 +134,6 @@
             </div>
           </div>
           <div class="detail-content">
-            <div class="day-lineup" id="dayLineup" aria-label="같은 날짜의 다른 일정"></div>
             <div class="date-line" id="detailDate"></div>
             <dl class="info-list">
               <div><dt>공연장</dt><dd id="detailVenue"></dd></div>
@@ -151,27 +157,13 @@
               <button class="save-button" id="saveEventButton" type="button" aria-pressed="false">＋ 공연 저장</button>
               <button class="save-button" id="saveArtistButton" type="button" aria-pressed="false">♡ 아티스트 관심</button>
             </div>
-            <a class="detail-page-button" id="detailPageButton">예매 정보 자세히 보기</a>
+            <div id="detailCalendarActions" class="calendar-export-actions" aria-label="개인 캘린더 저장" hidden></div>
+            <a class="detail-page-button" id="detailPageButton">공연 정보 자세히 보기</a>
             <a class="ticket-button" id="ticketButton" target="_blank" rel="noopener noreferrer">예매처 확인하기 ↗</a>
           </div>
         </div>
       </aside>
 </main>
-
-    <section class="guide-preview" aria-labelledby="guideTitle">
-      <div class="guide-preview-heading">
-        <div><span class="section-kicker">J-LIVE FEATURES</span><h2 id="guideTitle">다른 기능</h2></div>
-        <p>공연 일정 외에 예매 준비, 공연장 안내, 데이터와 업데이트를 확인하세요.</p>
-      </div>
-      <nav class="guide-preview-links" aria-label="J-LIVE 다른 기능">
-        <a href="./guides/venues/">공연장 방문 가이드 <span aria-hidden="true">→</span></a>
-        <a href="./guides/standing-concert">스탠딩 공연 준비 안내 <span aria-hidden="true">→</span></a>
-        <a href="./guides/verification">편집·검증 기준 <span aria-hidden="true">→</span></a>
-        <a href="./updates">공연 업데이트 <span aria-hidden="true">→</span></a>
-        <a href="./reports/2026-jpop-live">2026 J-LIVE 데이터 리포트 <span aria-hidden="true">→</span></a>
-        <a href="./artists/">아티스트별 공연·내한 이력 <span aria-hidden="true">→</span></a>
-      </nav>
-    </section>
 
     <!-- SEO_UPCOMING_START -->
     <section class="home-schedule" id="homeSchedule" aria-labelledby="homeScheduleTitle">
@@ -406,6 +398,7 @@
           <div class="my-shows-tools">
             <p id="myShowsSummary">로그인 없이 이 브라우저에만 저장됩니다.</p>
             <a class="my-shows-record-link" id="myShowsRecordLink" href="#attendanceLedgerDisclosure">관람 기록·지출 보기 ↗</a>
+            <a class="my-shows-record-link" href="./alerts/">이메일 공연 알림 신청 ↗</a>
             <button id="alertButton" type="button">예매 알림 켜기</button>
           </div>
         </div>
@@ -477,6 +470,21 @@
       </section>
       </details>
     </section></template>
+    <section class="guide-preview" aria-labelledby="guideTitle">
+      <div class="guide-preview-heading">
+        <div><span class="section-kicker">J-LIVE FEATURES</span><h2 id="guideTitle">다른 기능</h2></div>
+        <p>공연 일정 외에 예매 준비, 공연장 안내, 데이터와 업데이트를 확인하세요.</p>
+      </div>
+      <nav class="guide-preview-links" aria-label="J-LIVE 다른 기능">
+        <a href="./guides/venues/">공연장 방문 가이드 <span aria-hidden="true">→</span></a>
+        <a href="./guides/standing-concert">스탠딩 공연 준비 안내 <span aria-hidden="true">→</span></a>
+        <a href="./guides/verification">편집·검증 기준 <span aria-hidden="true">→</span></a>
+        <a href="./updates">공연 업데이트 <span aria-hidden="true">→</span></a>
+        <a href="./reports/2026-jpop-live">2026 J-LIVE 데이터 리포트 <span aria-hidden="true">→</span></a>
+        <a href="./artists/">아티스트별 공연·내한 이력 <span aria-hidden="true">→</span></a>
+      </nav>
+    </section>
+
     <section class="attendance-board" id="attendanceBoard" aria-labelledby="attendanceTitle" hidden>
       <div class="attendance-board-heading">
         <div>
@@ -495,11 +503,12 @@
   </div>
   <script src="./analytics.js?v=20260729" defer></script>
   <script src="./favorites.js?v=20260729" defer></script>
+  <script src="./calendar-export.js?v=20261226p1" defer></script>
   <script src="./attendance.js?v=20260813" defer></script>
   <script src="./alerts.js?v=20260729" defer></script>
   <script src="./search-utils.js?v=20260825conversion1" defer></script>
   <script src="./upcoming-spotlight.js?v=20261204" defer></script>
-  <script src="./event-data.js?v=20261226p0" defer></script>
-  <script src="./app.js?v=20261226p0" defer></script>
+  <script src="./event-data.js?v=20261226p1" defer></script>
+  <script src="./app.js?v=20261226p1" defer></script>
 </body>
 </html>

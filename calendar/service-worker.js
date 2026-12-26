@@ -1,15 +1,18 @@
 "use strict";
 
-const CACHE_VERSION = "j-live-pwa-v117-20261226-p0";
+const CACHE_VERSION = "j-live-pwa-v118-20261226-p1";
 const APP_SHELL = [
   "/calendar/",
   "/calendar/index.html",
   "/calendar/offline.html",
-  "/calendar/styles.css?v=20261206vertical2",
+  "/calendar/styles.css?v=20261226p1",
   "/calendar/site-config.js?v=20260808ea",
   "/calendar/site.js?v=20260925noavatarfallback1",
   "/calendar/analytics.js",
   "/calendar/favorites.js",
+  "/calendar/favorites.js?v=20260729",
+  "/calendar/visitor-utils.js?v=20261226p1",
+  "/calendar/calendar-export.js?v=20261226p1",
   "/calendar/attendance.js?v=20260813",
   "/calendar/alerts.js",
   "/calendar/email-alerts.js?v=20260825conversion1",
@@ -17,10 +20,10 @@ const APP_SHELL = [
   "/calendar/alerts/index.html",
   "/calendar/search-utils.js?v=20260825conversion1",
   "/calendar/upcoming-spotlight.js?v=20261204",
-  "/calendar/event-data.js?v=20261226p0",
-  "/calendar/app.js?v=20261226p0",
+  "/calendar/event-data.js?v=20261226p1",
+  "/calendar/app.js?v=20261226p1",
   "/calendar/content.js",
-  "/calendar/event.js?v=20260925noavatarfallback2",
+  "/calendar/event.js?v=20261226p1",
   "/calendar/data/events.json",
   "/calendar/data/historical-events.json",
   "/calendar/data/historical-events-2023.json",

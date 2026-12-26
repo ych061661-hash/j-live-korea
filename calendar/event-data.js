@@ -22,11 +22,10 @@
     if (!validEvents(data)) throw new Error("공연 데이터 형식이 올바르지 않습니다.");
     return data;
   }
-  async function loadEvents(fetcher, today) {
+  async function loadEvents(fetcher, today, { staticUrl = "./data/events.json" } = {}) {
     // The production API is an internal rewrite of events.json. Do not download
     // the same 359 KB body twice. Preserve legacy price supplementation only if
     // the received event shape actually requires it.
-    const staticUrl = "./data/events.json";
     let primary;
     try {
       primary = await fetchArray(fetcher, "/api/events");

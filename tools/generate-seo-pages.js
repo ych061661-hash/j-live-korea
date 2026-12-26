@@ -564,6 +564,11 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
   const seriesSummary = event.status === "cancelled" ? "이 공연은 공식 취소 상태로 기록되어 있습니다. 자세한 변경 내용은 연결된 공식 출처를 확인하세요." : event.status === "postponed" ? "이 공연은 공식 연기 상태로 기록되어 있습니다. 새 일정은 연결된 공식 출처를 확인하세요." : pageDecision.archive || event.concertDate < today ? `지난 공연 기록입니다. 일정과 예매 조건은 당시의 기록이며 현재 판매 상태를 나타내지 않습니다. 동일 시리즈에는 ${group.length}회 공연 기록이 있습니다.` : group.length > 1 ? `이번 내한은 ${group.length}회 공연으로 진행됩니다. 날짜별 공연 시각과 예매 조건이 달라질 수 있으므로 선택한 회차를 확인하세요.` : "";
   const robots = indexable ? "index,follow,max-image-preview:large" : "noindex,follow";
   const ticketAnalysis = ticketGuideMarkup(event, editorial, group);
+  const action = visitor.ticketAction(event, buildInstant(today));
+  const quickPrices = (event.seatPrices || []).filter(item => Number.isFinite(Number(item.price)) && Number(item.price) > 0);
+  const quickPrice = quickPrices.length ? (quickPrices.every(item => (item.priceCurrency || event.priceCurrency || "KRW") === "KRW")
+    ? `${quickPrices.length > 1 ? "최저 " : ""}${Math.min(...quickPrices.map(item => Number(item.price))).toLocaleString("ko-KR")}원`
+    : "좌석별 가격 확인") : visitor.priceStatus(event).label;
   const detailGuides = [richEventGuideMarkup(event, editorial, primary)].filter(Boolean).join("\n            ");
 
   return template
@@ -597,7 +602,9 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
     .replace('<dd id="factAvailability"></dd>', `<dd id="factAvailability">${escapeHtml(ticketAvailabilityDisplay(event))}</dd>`)
     .replace('<dd id="factScheduleVerified"></dd>', `<dd id="factScheduleVerified">${escapeHtml(visitor.verificationDates(event).schedule || "미기록")}</dd>`)
     .replace('<dd id="factPriceVerified"></dd>', `<dd id="factPriceVerified">${escapeHtml(visitor.verificationDates(event).price || "미기록")}</dd>`)
-    .replace('id="eventTicket" target=', `id="eventTicket"${event.vendorUrl ? ` href="${escapeHtml(event.vendorUrl)}"` : " hidden"} data-track-vendor="${escapeHtml(event.vendor || "미정")}" target=`)
+    .replace('<span id="eventQuickPrice"></span>', `<span id="eventQuickPrice">${escapeHtml(quickPrice)}</span>`)
+    .replace('<span id="eventQuickState"></span>', `<span id="eventQuickState">${escapeHtml(visitor.ticketAvailability(event, buildInstant(today)).key === "unknown" ? visitor.ticketStatus(event, buildInstant(today)).label + " · 판매 미확인" : ticketAvailabilityDisplay(event))}</span>`)
+    .replace('<a class="ticket-button" id="eventTicket" target="_blank" rel="noopener noreferrer">공식 예매처 확인 ↗</a>', `<a class="ticket-button" id="eventTicket" href="${escapeHtml(action.href || "#eventSources")}"${action.href ? ` target="_blank" rel="noopener noreferrer" data-track-vendor="${escapeHtml(event.vendor || "미정")}"` : ""}>${escapeHtml(action.href ? action.label + " ↗" : "공식 출처 보기 ↓")}</a>`)
     .replaceAll('href="./', 'href="../').replaceAll('src="./', 'src="../')
     .replace(/^[ \t]+$/gm, "");
 }

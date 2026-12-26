@@ -29,9 +29,11 @@ test("homepage exposes compact paths to existing guides, report, updates and art
     assert.ok(featureMenu.includes(`href="${href}"`), `header feature menu must link to ${href}`);
   }
   const calendarEnd = html.indexOf("</main>");
-  const linksEnd = html.indexOf("<!-- SEO_UPCOMING_START -->");
-  assert.ok(calendarEnd >= 0 && linksEnd > calendarEnd, "the resource links must follow the primary calendar");
-  const resourceNav = html.slice(calendarEnd, linksEnd);
+  const scheduleEnd = html.indexOf("<!-- SEO_UPCOMING_END -->");
+  const guideStart = html.indexOf('<section class="guide-preview"');
+  const guideEnd = html.indexOf("</section>", guideStart);
+  assert.ok(calendarEnd >= 0 && scheduleEnd > calendarEnd && guideStart > scheduleEnd && guideEnd > guideStart, "resources follow primary calendar and complete upcoming schedule");
+  const resourceNav = html.slice(guideStart, guideEnd);
   for (const [href, file] of [
     ["./guides/venues/", "calendar/guides/venues/index.html"],
     ["./guides/standing-concert", "calendar/guides/standing-concert.html"],
