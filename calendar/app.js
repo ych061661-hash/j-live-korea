@@ -98,9 +98,7 @@ let mobileDetailReturnFocus = null;
 let mobileDetailReturnFocusSelector = "";
 let mobileDetailRestoreSearchResults = false;
 let homeScheduleView = "concert";
-// Mobile opens the entire month agenda; desktop always shows the existing grid.
-const calendarModeVersion = 2;
-let calendarMode = "list";
+let calendarMode = "grid";
 let restoredHomeScheduleState = null;
 const homeScheduleStateKey = "j-live-home-schedule-state";
 const mobileQuery = window.matchMedia("(max-width: 820px)");
@@ -325,7 +323,6 @@ function saveHomeScheduleState() {
     query: artistSearch?.value || "",
     view: homeScheduleView,
     calendarMode,
-    calendarModeVersion,
     expanded: homeScheduleDisclosure?.open === true,
     scrollY: window.scrollY,
     month: `${viewDate.getFullYear()}-${String(viewDate.getMonth() + 1).padStart(2, "0")}`,
@@ -350,9 +347,7 @@ function restoreHomeScheduleState() {
     }
     if (typeof state.query === "string") artistSearch.value = state.query;
     if (state.view === "ticket" || state.view === "concert") homeScheduleView = state.view;
-    // Older releases saved the former default grid even without a user choice.
-    // Apply the new mobile default once, then remember explicit view choices.
-    if (state.calendarModeVersion === calendarModeVersion && (state.calendarMode === "grid" || state.calendarMode === "list")) calendarMode = state.calendarMode;
+    if (state.calendarMode === "grid" || state.calendarMode === "list") calendarMode = state.calendarMode;
     if (/^\d{4}-(0[1-9]|1[0-2])$/.test(state.month || "")) {
       const [year, month] = state.month.split("-").map(Number);
       viewDate = new Date(year, month - 1, 1);
@@ -1051,19 +1046,20 @@ function renderCalendarDateList(monthDays, visibleCount) {
     return;
   }
   calendarDateList.innerHTML = monthDays.map(({key,events}) => {
-    const date = parseDate(key);
     const heading = formatDate(key);
     const selected = selectedDateKey === key;
     const rows = events.map(({type,schedule}) => {
+      const time = type === "ticket" ? schedule.ticketTime : type === "presale" ? schedule.presaleTime : schedule.time;
       const label = typeLabel(type,schedule);
       const name = homeArtistName(schedule);
-      const contents = `<span class="calendar-list-type ${escapeHtml(type)}" aria-hidden="true" title="${escapeHtml(label)}"></span><span class="calendar-list-main"><strong>${escapeHtml(name)}</strong></span>`;
-      const description = escapeHtml(heading + ' · ' + name + ' · ' + label + ' 상세 보기');
-      if (type === "festival") return `<li><a class="calendar-list-event" href="${escapeHtml(schedule.festivalUrl)}" aria-label="${description}">${contents}</a></li>`;
+      const verifiedTicketDate = type === "ticket" || type === "presale" ? window.JLIVE_VISITOR.isVerifiedDate(schedule,type === "ticket" ? "ticketDate" : "presaleDate") : true;
+      const meta = type === "festival" ? "라인업 보기" : !verifiedTicketDate ? "예매 일정 확인 중" : (time || "시간 미확인");
+      const contents = `<span class="calendar-list-type ${escapeHtml(type)}">${escapeHtml(label)}</span><span class="calendar-list-main"><strong>${escapeHtml(name)}</strong><span class="calendar-list-meta">${escapeHtml(meta)}</span></span><span class="calendar-list-arrow" aria-hidden="true">→</span>`;
+      if (type === "festival") return `<li><a class="calendar-list-event" href="${escapeHtml(schedule.festivalUrl)}">${contents}</a></li>`;
       const active = selected && selectedId === schedule.id && selectedType === type;
-      return `<li><button type="button" class="calendar-list-event" data-calendar-event-id="${escapeHtml(schedule.id)}" data-calendar-event-type="${escapeHtml(type)}" data-calendar-date="${escapeHtml(key)}" data-calendar-focus="${escapeHtml(key+":"+type+":"+schedule.id)}"${active ? ' aria-current="true"' : ''} aria-label="${description}">${contents}</button></li>`;
+      return `<li><button type="button" class="calendar-list-event" data-calendar-event-id="${escapeHtml(schedule.id)}" data-calendar-event-type="${escapeHtml(type)}" data-calendar-date="${escapeHtml(key)}" data-calendar-focus="${escapeHtml(key+":"+type+":"+schedule.id)}"${active ? ' aria-current="true"' : ''} aria-label="${escapeHtml(name + ' · ' + label + ' · ' + meta + ' 상세')}">${contents}</button></li>`;
     }).join("");
-    return `<section class="calendar-list-day${selected ? " is-selected" : ""}" aria-labelledby="calendar-list-day-${escapeHtml(key)}"><h3 id="calendar-list-day-${escapeHtml(key)}"><button type="button" class="calendar-list-date" data-calendar-date="${escapeHtml(key)}" data-calendar-focus="${escapeHtml("date:"+key)}" aria-label="${escapeHtml(heading + ', 일정 ' + events.length + '개 상세 보기')}"><time datetime="${escapeHtml(key)}"><strong>${date.getDate()}</strong><span>${weekdays[date.getDay()][0]}</span></time></button></h3><ul>${rows}</ul></section>`;
+    return `<section class="calendar-list-day${selected ? " is-selected" : ""}" aria-labelledby="calendar-list-day-${escapeHtml(key)}"><h3 id="calendar-list-day-${escapeHtml(key)}"><button type="button" class="calendar-list-date" data-calendar-date="${escapeHtml(key)}" data-calendar-focus="${escapeHtml("date:"+key)}" aria-label="${escapeHtml(heading + ', 일정 ' + events.length + '개 보기')}"><span>${escapeHtml(heading)}</span><small>${events.length}건 <span aria-hidden="true">→</span></small></button></h3><ul>${rows}</ul></section>`;
   }).join("");
 }
 
