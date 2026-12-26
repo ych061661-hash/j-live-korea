@@ -12,8 +12,8 @@ test("calendar's public hash leads to the toolbar while grid and mobile list hav
   assert.equal((page.match(/id="calendar"/g)||[]).length,1);
   assert.match(page,/<section class="calendar-area" id="calendar"[^>]*>\s*<div class="calendar-toolbar">/);
   assert.match(page,/id="calendarGrid" role="grid"/);
-  assert.match(page,/data-calendar-mode="grid" aria-controls="calendarGrid" aria-pressed="true"/);
-  assert.match(page,/data-calendar-mode="list" aria-controls="calendarDateList" aria-pressed="false"/);
+  assert.match(page,/data-calendar-mode="grid" aria-controls="calendarGrid" aria-pressed="false"/);
+  assert.match(page,/data-calendar-mode="list" aria-controls="calendarDateList" aria-pressed="true"/);
   assert.match(page,/id="calendarDateList" role="region"[^>]*hidden/);
   const app=read("calendar/app.js");
   assert.match(app,/const calendar = document.querySelector\("#calendarGrid"\)/);
@@ -21,7 +21,10 @@ test("calendar's public hash leads to the toolbar while grid and mobile list hav
   assert.match(app,/monthDays.push\(\{key,events\}\)/);
   assert.match(app,/renderCalendarDateList\(monthDays, visibleCount\)/);
   assert.match(app,/data-calendar-focus/);
-  assert.match(app,/calendarMode = state.calendarMode/);
+  assert.match(app,/let calendarMode = "list"/);
+  assert.match(app,/mobileQuery.matches && calendarMode === "list"/);
+  assert.match(app,/state.calendarModeVersion === calendarModeVersion[\s\S]*?calendarMode = state.calendarMode/);
+  assert.match(app,/calendarModeVersion,/);
 });
 
 test("static upcoming month navigation has exact unique destinations and preserves SEO links", () => {
@@ -41,4 +44,23 @@ test("static upcoming month navigation has exact unique destinations and preserv
 
 test("keeps the saved-show carousel within the mobile home viewport", () => {
   assert.match(fs.readFileSync(path.join(root, "calendar/styles.css"), "utf8"), /\.home-page \.my-show-events \{ margin-right:0; padding-right:0; min-width:0; max-width:100%; \}/);
+});
+
+
+test("mobile agenda shows all names alongside dates, uses distinct accessible markers and excludes secondary metadata", () => {
+  const app=read("calendar/app.js");
+  const agenda=app.slice(app.indexOf("function renderCalendarDateList("),app.indexOf("function renderCalendar()"));
+  assert.match(agenda,/monthDays.map/);
+  assert.match(agenda,/events.map/);
+  assert.match(agenda,/const name = homeArtistName\(schedule\)/);
+  assert.match(agenda,/calendar-list-type[^>]*aria-hidden="true"/);
+  assert.match(agenda,/heading \+ ' · ' \+ name \+ ' · ' \+ label/);
+  assert.match(agenda,/data-calendar-event-id/);
+  assert.match(agenda,/data-calendar-date/);
+  assert.doesNotMatch(agenda,/schedule\.(time|venue|ticketTime|presaleTime)|calendar-list-meta|calendar-list-arrow|calendarArtistName/);
+  const css=read("calendar/styles.css");
+  assert.match(css,/\.calendar-list-day \{ display:grid; grid-template-columns:50px minmax\(0,1fr\)/);
+  assert.match(css,/\.calendar-list-main strong \{[^}]*white-space:normal; overflow-wrap:anywhere/);
+  assert.match(css,/\.calendar-list-type\.ticket \{[^}]*rotate\(45deg\)/);
+  assert.match(css,/\.calendar-list-type\.presale \{[^}]*clip-path:polygon/);
 });
