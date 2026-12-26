@@ -372,6 +372,76 @@ function buildUpdateHistory(events, previousSnapshot = {}, previousUpdates = [],
   return [...deduped.values()].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
 
+
+// One annual planning view rebuilt from public records; editorial approval remains separate.
+function annualScheduleHtml({ year = "2027", events = [], aliases = {}, siteUrl, today, artistProfileSlugs = new Map() }) {
+  const yearText = String(year);
+  if (!/^\d{4}$/.test(yearText)) throw new Error("Invalid annual overview year");
+  const isHostingPending = event => event.status === "pending" && event.hostingStatus === "confirmed";
+  const validDate = date => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
+    && date.startsWith(yearText + "-") && dateKey(parseDate(date)) === date;
+  const seen = new Set();
+  const rows = events.filter(event => event.id && event.artist && validDate(event.concertDate)
+    && (event.status === "confirmed" || isHostingPending(event))
+    && event.ticketingStatus !== "conflict" && event.verification?.ticketing?.status !== "conflict"
+    && !seen.has(event.id) && seen.add(event.id))
+    .sort((a,b) => a.concertDate.localeCompare(b.concertDate)
+      || timeMinutes(a.time) - timeMinutes(b.time) || a.id.localeCompare(b.id));
+  const months = Array.from({length:12}, (_,i) => {
+    const n = i + 1;
+    const key = `${yearText}-${String(n).padStart(2,"0")}`;
+    return { n, key, items: rows.filter(item => item.concertDate.startsWith(key + "-")) };
+  });
+  const now = new Date(`${today}T00:00:00+09:00`);
+  const upcoming = rows.filter(item => item.concertDate >= today);
+  const published = rows.filter(item => item.status === "confirmed").length;
+  const waiting = rows.length - published;
+  const uniqueArtists = new Set(rows.map(item => item.artist)).size;
+  const rowHtml = event => {
+    const names = languageNames(event.artist, aliases[event.artist] || []);
+    const name = names.korean !== event.artist ? `${names.korean} (${event.artist})` : event.artist;
+    const date = parseDate(event.concertDate);
+    const weekday = ["일","월","화","수","목","금","토"][date.getDay()];
+    const isPast = event.concertDate < today;
+    const ticketDate = event.ticketDate && visitor.isVerifiedDate(event,"ticketDate") ? ticketDateDisplay(event) : "";
+    const ticket = isPast ? "지난 공연 기록" : [isHostingPending(event) ? "개최 확인·세부 검증 중" : "", ticketDate ? "일반예매 " + ticketDate : visitor.ticketStatus(event,now).label].filter(Boolean).join(" · ");
+    const schedule = visitor.verificationDates(event).schedule;
+    const profileSlug = artistProfileSlugs.get(event.artist);
+    return `<li class="annual-event"><time class="annual-event-date" datetime="${escapeHtml(event.concertDate)}"><strong>${date.getDate()}</strong><span>${weekday}요일</span></time><div class="annual-event-copy"><a class="annual-event-name" href="../events/${encodeURIComponent(event.id)}">${escapeHtml(name)} <span aria-hidden="true">→</span></a><p>${escapeHtml(event.time || "시간 미확인")} · ${escapeHtml(event.venue || "장소 미확인")}</p><small>${escapeHtml(ticket)}${schedule ? " · 일정 확인 " + escapeHtml(schedule) : " · 일정 확인일 미기록"}</small>${profileSlug ? `<a class="annual-artist-link" href="../artists/${encodeURIComponent(profileSlug)}">아티스트 내한 이력</a>` : ""}</div></li>`;
+  };
+  const monthHtml = month => {
+    const dayCounts = new Map();
+    for (const event of month.items) dayCounts.set(event.concertDate, (dayCounts.get(event.concertDate) || 0) + 1);
+    const busyDays = [...dayCounts].filter(([,count]) => count > 1);
+    const artistCount = new Set(month.items.map(item => item.artist)).size;
+    const note = busyDays.length ? `<p class="annual-month-note">${busyDays.map(([day,count]) => `${Number(day.slice(-2))}일 ${count}회`).join(" · ")}: 같은 날 여러 회차가 열립니다. 시작 시각과 공연장 간 이동 시간을 확인하세요.</p>` : "";
+    return `<section class="annual-month" id="month-${month.n}" aria-labelledby="annual-month-${month.n}"><h2 id="annual-month-${month.n}">${month.n}월 <span>${month.items.length ? `${month.items.length}회 · ${artistCount}팀` : "공개 기록 0회"}</span></h2>${month.items.length ? note + `<ol class="annual-event-list">${month.items.map(rowHtml).join("")}</ol>` : '<p class="annual-empty">아직 J-LIVE 공개 기록이 없습니다. 미발표 또는 미수록 공연이 있을 수 있습니다.</p>'}</section>`;
+  };
+  const quickMonth = upcoming.length ? Number(upcoming[0].concertDate.slice(5,7)) : 1;
+  const body = `<main class="annual-page">
+    <nav class="annual-breadcrumb" aria-label="현재 위치"><a href="../">공연 캘린더</a><span aria-hidden="true"> / </span><span>${yearText}년 내한 일정</span></nav>
+    <span class="section-kicker">J-LIVE / YEARLY CALENDAR</span><h1>${yearText}년 J-POP 내한<br>월별 공연 일정</h1>
+    <p class="guide-lead">관심 공연을 고르고 날짜가 겹치는지 확인하세요. 공식 출처에 근거한 공개 회차를 모아, 예매와 관람 준비까지 상세 페이지로 연결합니다.</p>
+    <div class="annual-stats" aria-label="공개 기록 요약"><div><strong>${rows.length}<small>회</small></strong><span>공개 공연 회차</span></div><div><strong>${uniqueArtists}<small>팀</small></strong><span>아티스트</span></div><div><strong>${upcoming.length}<small>회</small></strong><span>오늘·이후 일정</span></div></div>
+    <p class="annual-scope">데이터 기준일 <time datetime="${escapeHtml(today)}">${escapeHtml(today)}</time> (한국 시간) · 일정 확정 ${published}회${waiting ? ` · 개최 확인·세부 검증 중 ${waiting}회` : ""}. 각 공연의 실제 확인일은 아래 표시 또는 상세 페이지를 확인하세요. 전체 내한 공연 시장 통계가 아니며, 취소·연기·정보 충돌 일정은 이 목록에서 제외합니다.</p>
+    <nav class="annual-month-nav" aria-label="월별 바로가기">${months.map(month => `<a href="#month-${month.n}"${month.n === quickMonth ? ' class="annual-next-month"' : ""}><strong>${month.n}월</strong><span>${month.items.length}회</span></a>`).join("")}</nav>
+    <div class="annual-actions"><a href="../weekly/">이번 주 일정·예매 오픈 →</a><a href="../alerts/">새 공연 알림 신청 →</a></div>
+    ${months.map(monthHtml).join("")}
+    <section class="annual-planning" aria-labelledby="annual-planning-title"><span class="section-kicker">PLAN YOUR SHOW</span><h2 id="annual-planning-title">내한 공연을 고른 뒤</h2><ol>
+      <li><h3>예매 전</h3><p>일반예매와 선예매 날짜는 공연 날짜와 다릅니다. 아직 오픈되지 않은 회차는 이번 주 목록에서 확인하고, 이미 예매가 열린 회차는 날짜만으로 판매 중이라고 판단하지 마세요.</p><a href="../weekly/">예매 일정 찾아보기 →</a></li>
+      <li><h3>권종을 고를 때</h3><p>같은 가격이라도 스탠딩과 지정석은 관람 방식이 다릅니다. VIP 특전, 매수 제한, 본인 확인, 시야 제한은 공연 상세의 공식 조건을 비교하세요.</p><a href="../guides/standing-concert">스탠딩 공연 준비 안내 →</a></li>
+      <li><h3>공연 당일</h3><p>주최사의 최신 입장 안내, 티켓 수령과 반입 조건을 확인하고 귀가 경로를 미리 확보하세요. 이름이 비슷한 공연장은 실제 주소를 다시 확인합니다.</p><a href="../guides/venues/">공연장 가이드 →</a></li></ol>
+      <p class="annual-scope">공식 출처 확인 범위와 AI 보조 편집 원칙은 <a href="../guides/verification">편집·검증 기준</a>에 공개되어 있습니다. 잘못된 정보는 <a href="../corrections">수정 요청</a>으로 알려주세요.</p>
+    </section>
+  </main>`;
+  return pageShell({
+    title: `${yearText}년 J-POP 내한 공연 월별 일정 | 제이라이브 코리아`,
+    description: `${yearText}년 한국 J-POP 내한 공연 일정과 같은 날 열리는 회차를 월별로 보고 예매·입장 준비를 확인하세요.`,
+    canonical: `${siteUrl}/calendar/reports/${yearText}-jpop-calendar`,
+    body, siteUrl, robots:"noindex,follow", includeAds:false
+  }).replace("</head>", '  <link rel="stylesheet" href="../annual-overview.css?v=20261226">\n</head>');
+}
+
 function updatesPageHtml({ updates, siteUrl, validEventIds = null }) {
   const hasPage = eventId => eventId && (!validEventIds || validEventIds.has(eventId));
   const cards = updates.slice(0, 100).map(update => {
@@ -399,6 +469,6 @@ function updatesPageHtml({ updates, siteUrl, validEventIds = null }) {
 }
 
 module.exports = {
-  artistIndexHtml, artistPageHtml, artistSlug, buildUpdateHistory, dateKey, humanDate,
+  annualScheduleHtml, artistIndexHtml, artistPageHtml, artistSlug, buildUpdateHistory, dateKey, humanDate,
   mondayFor, repairWeeklySnapshotNavigation, snapshotEvents, timeMinutes, updatesPageHtml, weeklyArchiveHtml, weeklyPageHtml
 };

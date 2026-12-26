@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const {
-  artistIndexHtml, artistPageHtml, artistSlug, buildUpdateHistory,
+  annualScheduleHtml, artistIndexHtml, artistPageHtml, artistSlug, buildUpdateHistory,
   repairWeeklySnapshotNavigation, snapshotEvents, updatesPageHtml, weeklyArchiveHtml, weeklyPageHtml
 } = require("./discovery-pages");
 const visitor = require("../calendar/visitor-utils");
@@ -258,7 +258,8 @@ function seriesComparisonMarkup(event, group = []) {
 }
 
 function eventTicketGuide(event, editorial, group = []) {
-  return [event, ...group].map(item => editorial.eventTicketGuides?.[item.id]).find(Boolean)
+  return [event, ...group].map(item => editorial.eventTicketGuides?.[item.id])
+    .find(guide => guide && (!guide.eventIds || guide.eventIds.includes(event.id)))
     || editorial.ticketGuides?.[event.artist];
 }
 
@@ -267,6 +268,12 @@ function ticketGuideMarkup(event, editorial, group = []) {
   const rows = [
     ["관람 등급", guide?.age],
     ["공연 형식·시간", guide?.performance],
+    ["로비·입장 시각", guide?.entry],
+    ["VIP·현장 행사", guide?.benefits],
+    ["촬영·녹음", guide?.recording],
+    ["시야·휠체어석", guide?.accessibility],
+    ["공연장 이동", guide?.travel],
+    ["짐·보관 안내", guide?.baggage],
     ["선예매·일반예매 조건", guide?.presale],
     ["할인·증빙 조건", guide?.discount],
     ["본인 확인·증빙 조건", guide?.identity],
@@ -276,12 +283,14 @@ function ticketGuideMarkup(event, editorial, group = []) {
     ["취소표가 풀리는 방식", guide?.cancellation]
   ].filter(([, value]) => value);
   if (!rows.length && group.length < 2) return "";
+  const evidence = (guide?.sources || []).filter(source => source.label && /^https:\/\//i.test(source.url || ""));
   return `<section class="editorial-section ticket-analysis">
               <div class="section-kicker">TICKETING DETAILS</div>
               <h2>예매 조건·티켓 안내</h2>
               <p class="content-note">확인된 공연별 조건입니다. 가격은 공연 정보 요약에서 확인할 수 있습니다. · 마지막 확인 ${escapeHtml(guide?.verifiedAt || event.priceVerifiedAt || event.verifiedAt || "기록 없음")}</p>
               ${seriesComparisonMarkup(event, group)}
               ${rows.length ? `<dl class="analysis-list">${rows.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>` : ""}
+              ${evidence.length ? `<p class="content-note" style="margin-top:14px">위 조건을 확인한 공식 원문</p><div class="source-links">${evidence.map(source => `<a class="source-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)} ↗</a>`).join("")}</div>` : ""}
             </section>`;
 }
 
@@ -295,6 +304,18 @@ function venueGuideLink(event, editorial) {
     ? `<a class="inline-guide-link" href="../guides/venues/${encodeURIComponent(entry[0])}">${escapeHtml(entry[1].name)} 방문 가이드 보기 →</a>`
     : `<a class="inline-guide-link" href="../guides/venues/">공연장별 방문 가이드에서 ${escapeHtml(event.venue || "공연장")} 정보 찾기 →</a>`;
   return `<div class="event-related-guides"><p>${venueLink}</p><p><a class="inline-guide-link" href="../guides/standing-concert">예매·입장 준비 체크리스트 보기 →</a></p></div>`;
+}
+
+function sameArtistTimelineMarkup(event, allArtistEvents, group, today) {
+  const seriesIds = new Set([event.id, ...group.map(item => item.id)]);
+  const candidates = allArtistEvents.filter(item => item.artist === event.artist && !seriesIds.has(item.id)
+    && (item.status === "confirmed" || isHostingConfirmedPending(item)));
+  const recent = candidates.filter(item => item.status === "confirmed" && item.concertDate < today)
+    .sort((a,b) => b.concertDate.localeCompare(a.concertDate))[0];
+  const next = candidates.filter(item => item.concertDate >= today && item.ticketingStatus !== "conflict" && item.verification?.ticketing?.status !== "conflict")
+    .sort((a,b) => a.concertDate.localeCompare(b.concertDate) || a.id.localeCompare(b.id))[0];
+  const rows = [["지난 공식 확인 공연",recent],["다음 확인된 공연",next]].filter(([,item]) => item);
+  return rows.length ? `<div class="event-related-guides"><h3>같은 아티스트의 다른 내한</h3>${rows.map(([label,item]) => `<p><a class="inline-guide-link" href="../events/${encodeURIComponent(item.id)}">${label} · ${escapeHtml(humanDate(item.concertDate,item.time))} · ${escapeHtml(item.venue)}${isHostingConfirmedPending(item) ? " · 세부 정보 확인 중" : ""} →</a></p>`).join("")}</div>` : "";
 }
 
 function richEventGuideMarkup(event, editorial, primary = event) {
@@ -544,7 +565,7 @@ function articleStructuredData(event, canonical, siteUrl) {
   }).replace(/</g, "\\u003c");
 }
 
-function renderEventPage({ event, events, group, primary, editorial, review, siteUrl, template, today, artistProfileSlug = "" }) {
+function renderEventPage({ event, events, group, primary, editorial, review, siteUrl, template, today, artistProfileSlug = "", artistEvents = [] }) {
   const canonical = `${siteUrl}/calendar/events/${encodeURIComponent(primary.id)}`;
   const image = artistImageInfo(event, siteUrl);
   const socialImage = image.url;
@@ -564,8 +585,9 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
   const artistProfile = editorial.artistProfiles?.[event.artist] || null;
   const artistIntro = artistProfile?.summary || "";
   const artistProfileLink = artistProfileSlug
-    ? `<a class="artist-profile-link" href="../artists/${encodeURIComponent(artistProfileSlug)}">${escapeHtml(event.artist)} 아티스트 정보 →</a>`
+    ? `<a class="artist-profile-link" href="../artists/${encodeURIComponent(artistProfileSlug)}">${escapeHtml(event.artist)} 아티스트 정보 · 내한 이력과 예정 공연 →</a>`
     : "";
+  const artistTimeline = sameArtistTimelineMarkup(event, artistEvents, group, today);
   const songs = (event.songs || []).filter(song => song[0] && song[2]);
   const seriesSummary = event.status === "cancelled" ? "이 공연은 공식 취소 상태로 기록되어 있습니다. 자세한 변경 내용은 연결된 공식 출처를 확인하세요." : event.status === "postponed" ? "이 공연은 공식 연기 상태로 기록되어 있습니다. 새 일정은 연결된 공식 출처를 확인하세요." : pageDecision.archive || event.concertDate < today ? `지난 공연 기록입니다. 일정과 예매 조건은 당시의 기록이며 현재 판매 상태를 나타내지 않습니다. 동일 시리즈에는 ${group.length}회 공연 기록이 있습니다.` : group.length > 1 ? `이번 내한은 ${group.length}회 공연으로 진행됩니다. 날짜별 공연 시각과 예매 조건이 달라질 수 있으므로 선택한 회차를 확인하세요.` : "";
   const robots = indexable ? "index,follow,max-image-preview:large" : "noindex,follow";
@@ -591,7 +613,7 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
     .replace('<strong id="eventSummary"></strong>', `<strong id="eventSummary">${escapeHtml(`${event.status === "cancelled" ? "공식 취소 · " : event.status === "postponed" ? "공식 연기 · " : ""}${dates} · ${event.venue}`)}</strong>`)
     .replace('<!-- EVENT_SERIES -->', group.length > 1 ? `<section class="editorial-section series-section"><div class="section-kicker">CONCERT DATES</div><h2>확인된 공연 일정</h2><p id="seriesSummary">${escapeHtml(seriesSummary)}</p><ul class="series-date-list" id="seriesDates">${seriesDatesMarkup(group, event.id)}</ul></section>` : "")
     .replace('<ul class="series-date-list" id="seriesDates"></ul>', `<ul class="series-date-list" id="seriesDates">${seriesDatesMarkup(group, event.id)}</ul>`)
-    .replace('<!-- EVENT_ARTIST_INTRO -->', artistIntro || artistProfileLink ? `<section class="editorial-section" id="artistIntroSection"><div class="section-kicker">ARTIST</div><h2>${artistIntro ? "아티스트 소개" : "아티스트 정보"}</h2>${artistIntro ? `<p id="artistIntro">${escapeHtml(artistIntro)}</p><p class="artist-profile-source"><a href="${escapeHtml(artistProfile.source)}" target="_blank" rel="noopener noreferrer">아티스트 공식 프로필 ↗</a> · 공식 프로필 확인 ${escapeHtml(artistProfile.verifiedAt || "미기록")}</p>` : ""}${artistProfileLink}</section>` : "")
+    .replace('<!-- EVENT_ARTIST_INTRO -->', artistIntro || artistProfileLink || artistTimeline ? `<section class="editorial-section" id="artistIntroSection"><div class="section-kicker">ARTIST</div><h2>${artistIntro ? "아티스트 소개" : "아티스트 정보"}</h2>${artistIntro ? `<p id="artistIntro">${escapeHtml(artistIntro)}</p><p class="artist-profile-source"><a href="${escapeHtml(artistProfile.source)}" target="_blank" rel="noopener noreferrer">아티스트 공식 프로필 ↗</a> · 공식 프로필 확인 ${escapeHtml(artistProfile.verifiedAt || "미기록")}</p>` : ""}${artistProfileLink}${artistTimeline}</section>` : "")
     .replace('<!-- EVENT_VENUE_GUIDE -->', `<section class="editorial-section" id="venueGuideSection"><div class="section-kicker">VENUE & PREPARATION</div><h2>공연장·관람 준비</h2>${venueGuideLink(event, editorial)}</section>`)
     .replace('<!-- EVENT_TICKET_ANALYSIS -->', ticketAnalysis || "<!-- no event-specific ticket analysis -->")
     .replace('<!-- EVENT_SONGS -->', songs.length ? `<section class="editorial-section"><div class="section-kicker">YOUTUBE LINKS</div><h2>관련 곡 영상</h2><div class="song-list" id="eventSongs">${songsMarkup({ ...event, songs })}</div></section>` : "")
@@ -1039,7 +1061,8 @@ function main() {
       siteUrl,
       template,
       today,
-      artistProfileSlug: artistProfileSlugs.get(event.artist) || ""
+      artistProfileSlug: artistProfileSlugs.get(event.artist) || "",
+      artistEvents: pageEvents
     });
     writeUtf8(path.join(eventsDirectory, `${event.id}.html`), html);
   }
@@ -1054,6 +1077,11 @@ function main() {
   const reportDirectory = path.join(calendar, "reports");
   fs.mkdirSync(reportDirectory, { recursive: true });
   writeUtf8(path.join(reportDirectory, "2026-jpop-live.html"), dataReportHtml(events, siteUrl, today));
+  // The single annual editorial overview is generated from the same public
+  // records. It starts noindex and ad-free until a separate content review.
+  writeUtf8(path.join(reportDirectory, "2027-jpop-calendar.html"), annualScheduleHtml({
+    year: "2027", events: pageEvents, aliases, siteUrl, today, artistProfileSlugs
+  }));
 
   const artistGroups = new Map();
   for (const event of events) {
