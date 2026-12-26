@@ -498,12 +498,13 @@ test("uses accessible home schedule controls and replaces the static list after 
   assert.match(homepage, /role="group" aria-label="목록 기준 선택"/);
   assert.match(homepage, /id="homeScheduleStatus" aria-live="polite"/);
   assert.match(styles, /\.home-schedule-switch button \{ min-height:44px;/);
-  assert.match(app, /homeScheduleList\.innerHTML = cards/);
+  assert.match(app, /homeScheduleList\.innerHTML = ticketMonths\.size \?/);
+  assert.match(app, /homeMonthNavigation\(\[\.\.\.ticketMonths\.keys\(\)\], "ticket"\)/);
   assert.match(app, /homeTicketFallback\) homeTicketFallback\.hidden = true/);
   assert.match(app, /artistSearchReset\?\.addEventListener\("click"/);
   assert.match(app, /homeScheduleStateKey/);
   assert.match(app, /공연 일정을 불러오는 중입니다/);
-  assert.match(app, /schedulesReady = true;\s*restoreHomeScheduleState\(\);\s*renderArtistSearch\(\);/);
+  assert.match(app, /schedulesReady = true;\s*restoreHomeScheduleState\(\);\s*openHomeScheduleFromHash\(\);\s*renderArtistSearch\(\);/);
   assert.match(app, /history\.replaceState\(\{ \.\.\.\(history\.state \|\| \{\}\), homeSchedule: state \}, ""\)/);
   assert.match(app, /closeArtistSearch\(false\);\s*saveHomeScheduleState\(\);\s*selectSchedule\(schedule, "concert", schedule\.concertDate, true, button\);/);
   assert.match(app, /location\.assign\(link\.href\)/);

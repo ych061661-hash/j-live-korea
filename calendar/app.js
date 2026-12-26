@@ -8,7 +8,11 @@ if (personalToolsTemplate && !document.querySelector("#myShows")) {
   personalToolsTemplate.replaceWith(personalToolsTemplate.content.cloneNode(true));
 }
 
-const calendar = document.querySelector("#calendar");
+const calendarSection = document.querySelector("#calendar");
+const calendar = document.querySelector("#calendarGrid");
+const calendarDateList = document.querySelector("#calendarDateList");
+const calendarWeekdays = document.querySelector("#calendarWeekdays");
+const calendarListStatus = document.querySelector("#calendarListStatus");
 const weekendEvents = document.querySelector("#weekendEvents");
 const weekendSpotlight = document.querySelector(".weekend-spotlight");
 const weekendKicker = document.querySelector("#weekendKicker")
@@ -94,6 +98,7 @@ let mobileDetailReturnFocus = null;
 let mobileDetailReturnFocusSelector = "";
 let mobileDetailRestoreSearchResults = false;
 let homeScheduleView = "concert";
+let calendarMode = "grid";
 let restoredHomeScheduleState = null;
 const homeScheduleStateKey = "j-live-home-schedule-state";
 const mobileQuery = window.matchMedia("(max-width: 820px)");
@@ -246,12 +251,21 @@ function renderHomeConcertCard(series) {
   return `<article class="home-schedule-card" data-home-event-id="${escapeHtml(schedule.id)}">
     <div class="schedule-card-main"><p class="schedule-date">${escapeHtml(formatAttendanceDate(schedule.concertDate))}${schedule.time ? " · " + escapeHtml(schedule.time) : " · 시간 미확인"}${multi ? ` 외 ${occurrences.length - 1}회` : ""}</p>
     <h3><a href="${detailHref}">${escapeHtml(homeArtistName(schedule))}</a></h3>
-    <p class="schedule-venue">${escapeHtml(schedule.venue || "미확인")} <span>· ${escapeHtml(priceSummary)}</span></p><p class="schedule-status-text">${escapeHtml(status)}${availability.key === "unknown" ? '<span> · 판매 미확인</span>' : ''}</p></div>
+    <p class="schedule-venue"><span class="schedule-venue-name">${escapeHtml(schedule.venue || "미확인")}</span><span class="schedule-price-summary"><span class="schedule-price-separator" aria-hidden="true"> · </span>${escapeHtml(priceSummary)}</span></p><p class="schedule-status-text">${escapeHtml(status)}${availability.key === "unknown" ? '<span> · 판매 미확인</span>' : ''}</p></div>
     <div class="schedule-actions"><a href="${detailHref}">공연 상세 →</a><button type="button" data-list-save-kind="${saveKind}" data-list-save-value="${escapeHtml(saveValue)}" aria-pressed="${saved}">${saved ? "✓ 저장됨" : multi ? "♡ 아티스트 관심" : "＋ 공연 저장"}</button></div>
     <details class="schedule-more"><summary>${multi ? `회차 ${occurrences.length}개 · 예매·가격 정보` : "예매·좌석·검증 정보"}</summary>
     <dl><div><dt>회차</dt><dd><ul class="home-series-dates">${dates}</ul></dd></div><div><dt>공연장</dt><dd>${escapeHtml(schedule.venue || "미확인")}</dd></div><div><dt>예매 일정</dt><dd>${escapeHtml(ticketState.label)}${ticketState.note ? ` · ${escapeHtml(ticketState.note)}` : ""}</dd></div><div><dt>판매 상태</dt><dd>${escapeHtml(ticketAvailabilityDisplay(schedule))}</dd></div>${!multi ? `<div><dt>${escapeHtml(schedule.ticketLabel || "일반예매")}</dt><dd>${escapeHtml(ticketDateDisplay(schedule))}</dd></div><div><dt>선예매</dt><dd>${escapeHtml(presaleDisplay(schedule))}</dd></div><div><dt>가격</dt><dd>${homePriceMarkup(schedule)}</dd></div>` : prices.size === 1 ? `<div><dt>가격</dt><dd>${homePriceMarkup(schedule)}</dd></div>` : ""}</dl>
     <p class="home-schedule-verified">${escapeHtml(scheduleVerificationDisplay(schedule))}</p>
     ${action.href ? `<div class="home-schedule-links"><a href="${escapeHtml(action.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(action.label)} ↗</a></div>` : ""}</details></article>`;
+}
+
+function homeMonthNavigation(keys, kind = "concert") {
+  if (!keys.length) return "";
+  const prefix = kind === "ticket" ? "ticket-month-" : "upcoming-month-";
+  return `<nav class="home-month-jumps" aria-label="예정 일정 월별 바로가기"><span>월별 바로가기</span><div>${keys.map(key => {
+    const [year, month] = key.split("-").map(Number);
+    return `<a href="#${prefix}${escapeHtml(key)}"><time datetime="${escapeHtml(key)}">${year}년 ${month}월</time></a>`;
+  }).join("")}</div></nav>`;
 }
 
 function renderHomeSchedule() {
@@ -271,8 +285,18 @@ function renderHomeSchedule() {
       if (!groups.has(key)) groups.set(key, { ...item, schedules: [] });
       groups.get(key).schedules.push(item.schedule);
     }
-    const cards = [...groups.values()].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || a.schedule.artist.localeCompare(b.schedule.artist)).map(group => `<article class="home-ticket-card"><span class="section-kicker">${escapeHtml(group.label)}</span><h3>${escapeHtml(homeArtistName(group.schedule))}</h3><p><strong>${escapeHtml(formatAttendanceDate(group.date))}${group.time ? ` · ${escapeHtml(group.time)}` : " · 시간 미확인"}</strong></p><p>대상 공연: ${escapeHtml(group.schedules.map(schedule => `${formatDate(schedule.concertDate)}${schedule.time ? ` ${schedule.time}` : " 시간 미확인"}`).join(" · "))}</p><a href="./events/${encodeURIComponent(group.schedule.id)}">공연·예매 조건 보기 <span aria-hidden="true">→</span></a></article>`).join("");
-    homeScheduleList.innerHTML = cards ? `<div class="home-ticket-grid">${cards}</div>` : `<p class="home-schedule-empty">${query ? "검색어와 일치하는 예매 오픈 예정 일정이 없습니다." : "현재 예매 오픈 예정으로 확인된 일정이 없습니다. 예매일이 발표 대기인 공연은 다가오는 공연에서 확인할 수 있습니다."}</p>`;
+    const sortedGroups = [...groups.values()].sort((a, b) => a.date.localeCompare(b.date) || timeMinutes(a.time) - timeMinutes(b.time) || a.schedule.artist.localeCompare(b.schedule.artist));
+    const ticketMonths = new Map();
+    for (const group of sortedGroups) {
+      const key = group.date.slice(0, 7);
+      if (!ticketMonths.has(key)) ticketMonths.set(key, []);
+      ticketMonths.get(key).push(group);
+    }
+    const ticketCard = group => `<article class="home-ticket-card"><span class="section-kicker">${escapeHtml(group.label)}</span><h3>${escapeHtml(homeArtistName(group.schedule))}</h3><p><strong>${escapeHtml(formatAttendanceDate(group.date))}${group.time ? ` · ${escapeHtml(group.time)}` : " · 시간 미확인"}</strong></p><p>대상 공연: ${escapeHtml(group.schedules.map(schedule => `${formatDate(schedule.concertDate)}${schedule.time ? ` ${schedule.time}` : " 시간 미확인"}`).join(" · "))}</p><a href="./events/${encodeURIComponent(group.schedule.id)}">공연·예매 조건 보기 <span aria-hidden="true">→</span></a></article>`;
+    homeScheduleList.innerHTML = ticketMonths.size ? homeMonthNavigation([...ticketMonths.keys()], "ticket") + [...ticketMonths.entries()].map(([key, entries]) => {
+      const [year, month] = key.split("-").map(Number);
+      return `<section class="home-schedule-month" id="ticket-month-${escapeHtml(key)}"><h3>${year}년 ${month}월</h3><div class="home-ticket-grid">${entries.map(ticketCard).join("")}</div></section>`;
+    }).join("") : `<p class="home-schedule-empty">${query ? "검색어와 일치하는 예매 오픈 예정 일정이 없습니다." : "현재 예매 오픈 예정으로 확인된 일정이 없습니다. 예매일이 발표 대기인 공연은 다가오는 공연에서 확인할 수 있습니다."}</p>`;
     homeScheduleStatus.textContent = "예매 시작 날짜와 시각 순으로 보여줍니다. 시간이 미확인인 당일 일정은 이미 오픈했다고 단정하지 않습니다.";
     return;
   }
@@ -290,7 +314,7 @@ function renderHomeSchedule() {
     if (!months.has(key)) months.set(key, []);
     months.get(key).push(occurrences);
   }
-  homeScheduleList.innerHTML = months.size ? [...months.entries()].map(([key, entries]) => { const [year, month] = key.split("-").map(Number); return `<section class="home-schedule-month"><h3>${year}년 ${month}월</h3><div class="home-schedule-grid">${entries.map(renderHomeConcertCard).join("")}</div></section>`; }).join("") : `<p class="home-schedule-empty">${query ? "검색어와 일치하는 예정 공연이 없습니다." : "현재 공개 가능한 예정 공연이 없습니다."}</p>`;
+  homeScheduleList.innerHTML = months.size ? homeMonthNavigation([...months.keys()]) + [...months.entries()].map(([key, entries]) => { const [year, month] = key.split("-").map(Number); return `<section class="home-schedule-month" id="upcoming-month-${escapeHtml(key)}"><h3>${year}년 ${month}월</h3><div class="home-schedule-grid">${entries.map(renderHomeConcertCard).join("")}</div></section>`; }).join("") : `<p class="home-schedule-empty">${query ? "검색어와 일치하는 예정 공연이 없습니다." : "현재 공개 가능한 예정 공연이 없습니다."}</p>`;
   homeScheduleStatus.textContent = query ? `“${artistSearch.value.trim()}” 검색 결과를 공연일과 시작 시각 순으로 보여줍니다.` : "다가오는 공연을 공연일과 시작 시각 순으로 보여줍니다.";
 }
 
@@ -298,6 +322,7 @@ function saveHomeScheduleState() {
   const state = {
     query: artistSearch?.value || "",
     view: homeScheduleView,
+    calendarMode,
     expanded: homeScheduleDisclosure?.open === true,
     scrollY: window.scrollY,
     month: `${viewDate.getFullYear()}-${String(viewDate.getMonth() + 1).padStart(2, "0")}`,
@@ -322,6 +347,7 @@ function restoreHomeScheduleState() {
     }
     if (typeof state.query === "string") artistSearch.value = state.query;
     if (state.view === "ticket" || state.view === "concert") homeScheduleView = state.view;
+    if (state.calendarMode === "grid" || state.calendarMode === "list") calendarMode = state.calendarMode;
     if (/^\d{4}-(0[1-9]|1[0-2])$/.test(state.month || "")) {
       const [year, month] = state.month.split("-").map(Number);
       viewDate = new Date(year, month - 1, 1);
@@ -796,7 +822,7 @@ function renderWeekendSpotlight() {
     const url = window.JLIVE_ARTIST_IMAGES.localUrl(schedule);
     return `<span class="spotlight-avatar" aria-hidden="true">${url ? `<img src="${escapeHtml(url)}" alt="" loading="lazy">` : ""}</span>`;
   };
-  const content = (schedule, date, detail) => `<span class="spotlight-row-content"><span class="spotlight-row-title"><strong title="${escapeHtml(schedule.artist)}">${escapeHtml(schedule.artist)}</strong><span class="spotlight-countdown">${escapeHtml(countdown(date))}</span></span><small title="${escapeHtml(detail)}">${escapeHtml(detail)}</small></span><span class="spotlight-row-arrow" aria-hidden="true">↗</span>`;
+  const content = (schedule, date, detail, venue = "") => `<span class="spotlight-row-content"><span class="spotlight-row-title"><strong title="${escapeHtml(schedule.artist)}">${escapeHtml(schedule.artist)}</strong><span class="spotlight-countdown">${escapeHtml(countdown(date))}</span></span><small title="${escapeHtml(venue ? detail + " · " + venue : detail)}"><span class="spotlight-row-date">${escapeHtml(detail)}</span>${venue ? `<span class="spotlight-row-venue"><span class="spotlight-venue-separator" aria-hidden="true"> · </span>${escapeHtml(venue)}</span>` : ""}</small></span><span class="spotlight-row-arrow" aria-hidden="true">↗</span>`;
   const ticketList = document.querySelector("#spotlightTickets");
   ticketList.innerHTML = tickets.map(({ schedule, kind, date, time }) => {
     const detail = `${kind === "presale" ? "선예매" : schedule.ticketLabel || "일반예매"} · ${spotlightDate(date, time || "시간 미확인")}`;
@@ -804,11 +830,12 @@ function renderWeekendSpotlight() {
   }).join("") || '<p class="spotlight-empty">확인된 예매 예정 일정이 없습니다.</p>';
 
   weekendEvents.innerHTML = events.map(schedule => {
-    const detail = `${spotlightDate(schedule.concertDate, schedule.time || "시간 미확인")} · ${schedule.venue || "공연장 미확인"}`;
+    const detail = spotlightDate(schedule.concertDate, schedule.time || "시간 미확인");
+    const venue = schedule.venue || "공연장 미확인";
     return `
       <a class="weekend-card spotlight-row" href="./events/${encodeURIComponent(schedule.id)}"
         aria-label="${escapeHtml(schedule.artist)} ${escapeHtml(formatDate(schedule.concertDate))} ${escapeHtml(schedule.time || "시간 미정")} 공연 상세 보기">
-        ${photo(schedule)}${content(schedule, schedule.concertDate, detail)}
+        ${photo(schedule)}${content(schedule, schedule.concertDate, detail, venue)}
       </a>`;
   }).join("") || '<p class="spotlight-empty">예정된 공연이 없습니다.</p>';
 
@@ -994,6 +1021,46 @@ function revealCalendarApp() {
   const app = document.querySelector(".app");
   app.hidden = false;
   app.setAttribute("aria-busy", "false");
+  // A direct #calendar link can arrive while the app is hidden during hydration.
+  // Back/forward navigation keeps the saved scroll position instead.
+  if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+    if (location.hash === "#calendar" || /^#(?:upcoming|ticket)-month-\d{4}-\d{2}$/.test(location.hash)) {
+      requestAnimationFrame(() => {
+        const target = location.hash === "#calendar" ? calendarSection : document.getElementById(location.hash.slice(1)) || homeSchedule;
+        target?.scrollIntoView({block:"start", behavior:"instant"});
+      });
+    }
+  }
+}
+
+function renderCalendarDateList(monthDays, visibleCount) {
+  const showList = mobileQuery.matches && calendarMode === "list";
+  calendar.hidden = showList;
+  calendarWeekdays.hidden = showList;
+  calendarDateList.hidden = !showList;
+  document.querySelectorAll("[data-calendar-mode]").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.calendarMode === (showList ? "list" : "grid"))));
+  calendarListStatus.textContent = showList ? `이번 달 선택한 일정 ${visibleCount}개, ${monthDays.length}일` : "";
+  if (!showList) {
+    calendarDateList.replaceChildren();
+    return;
+  }
+  calendarDateList.innerHTML = monthDays.map(({key,events}) => {
+    const heading = formatDate(key);
+    const selected = selectedDateKey === key;
+    const rows = events.map(({type,schedule}) => {
+      const time = type === "ticket" ? schedule.ticketTime : type === "presale" ? schedule.presaleTime : schedule.time;
+      const label = typeLabel(type,schedule);
+      const name = homeArtistName(schedule);
+      const verifiedTicketDate = type === "ticket" || type === "presale" ? window.JLIVE_VISITOR.isVerifiedDate(schedule,type === "ticket" ? "ticketDate" : "presaleDate") : true;
+      const meta = type === "festival" ? "라인업 보기" : !verifiedTicketDate ? "예매 일정 확인 중" : (time || "시간 미확인");
+      const contents = `<span class="calendar-list-type ${escapeHtml(type)}">${escapeHtml(label)}</span><span class="calendar-list-main"><strong>${escapeHtml(name)}</strong><span class="calendar-list-meta">${escapeHtml(meta)}</span></span><span class="calendar-list-arrow" aria-hidden="true">→</span>`;
+      if (type === "festival") return `<li><a class="calendar-list-event" href="${escapeHtml(schedule.festivalUrl)}">${contents}</a></li>`;
+      const active = selected && selectedId === schedule.id && selectedType === type;
+      return `<li><button type="button" class="calendar-list-event" data-calendar-event-id="${escapeHtml(schedule.id)}" data-calendar-event-type="${escapeHtml(type)}" data-calendar-date="${escapeHtml(key)}" data-calendar-focus="${escapeHtml(key+":"+type+":"+schedule.id)}"${active ? ' aria-current="true"' : ''} aria-label="${escapeHtml(name + ' · ' + label + ' · ' + meta + ' 상세')}">${contents}</button></li>`;
+    }).join("");
+    return `<section class="calendar-list-day${selected ? " is-selected" : ""}" aria-labelledby="calendar-list-day-${escapeHtml(key)}"><h3 id="calendar-list-day-${escapeHtml(key)}"><button type="button" class="calendar-list-date" data-calendar-date="${escapeHtml(key)}" data-calendar-focus="${escapeHtml("date:"+key)}" aria-label="${escapeHtml(heading + ', 일정 ' + events.length + '개 보기')}"><span>${escapeHtml(heading)}</span><small>${events.length}건 <span aria-hidden="true">→</span></small></button></h3><ul>${rows}</ul></section>`;
+  }).join("");
 }
 
 function renderCalendar() {
@@ -1004,13 +1071,17 @@ function renderCalendar() {
   const first = new Date(year, month, 1);
   const start = new Date(year, month, 1 - first.getDay());
   let visibleCount = 0;
+  const monthDays = [];
 
   for (let index = 0; index < 42; index += 1) {
     const date = new Date(start);
     date.setDate(start.getDate() + index);
     const key = dateKey(date);
     const events = eventsForDate(key).filter(({ type }) => filters.has(type));
-    if (date.getMonth() === month) visibleCount += events.length;
+    if (date.getMonth() === month) {
+      visibleCount += events.length;
+      if (events.length) monthDays.push({key,events});
+    }
     const day = document.createElement("article");
     day.className = [
       "day",
@@ -1055,8 +1126,9 @@ function renderCalendar() {
     calendar.append(day);
   }
   const emptyCalendar = document.querySelector("#emptyCalendar");
-  emptyCalendar.textContent = visibleCount > 0 ? "" : "이 달에는 등록된 일정이 없습니다.";
+  emptyCalendar.textContent = visibleCount > 0 ? "" : filters.size < Object.keys(typeLabels).length ? "선택한 필터에 해당하는 일정이 없습니다." : "이 달에는 등록된 일정이 없습니다.";
   emptyCalendar.hidden = visibleCount > 0;
+  renderCalendarDateList(monthDays, visibleCount);
 }
 
 function renderLineup(key) {
@@ -1146,6 +1218,8 @@ function openMobileDetail(schedule, returnFocus = document.activeElement) {
   mobileDetailRestoreSearchResults = Boolean(mobileDetailReturnFocus?.closest("#artistSearchResults"));
   const activeDay = mobileDetailReturnFocus?.closest(".day[data-date]");
   mobileDetailReturnFocusSelector = activeDay?.dataset.date ? `.day[data-date="${activeDay.dataset.date}"]` : "";
+  const listTrigger = mobileDetailReturnFocus?.closest("[data-calendar-focus]");
+  if (listTrigger) mobileDetailReturnFocusSelector = `[data-calendar-focus="${CSS.escape(listTrigger.dataset.calendarFocus)}"]`;
   if (!mobileDetailHistoryActive) {
     mobileDetailHistoryActive = true;
     history.pushState({ jLiveMobileDetail: true, eventId: schedule?.id || "" }, "", `#show-${encodeURIComponent(schedule?.id || "detail")}`);
@@ -1454,6 +1528,17 @@ document.querySelectorAll("[data-home-view]").forEach(button => button.addEventL
 }));
 function openHomeScheduleFromHash() {
   if (location.hash === "#homeSchedule" && homeScheduleDisclosure) homeScheduleDisclosure.open = true;
+  const monthHash = location.hash.match(/^#(upcoming|ticket)-month-\d{4}-\d{2}$/);
+  if (!monthHash || !homeScheduleDisclosure) return;
+  homeScheduleDisclosure.open = true;
+  const nextView = monthHash[1] === "ticket" ? "ticket" : "concert";
+  if (homeScheduleView !== nextView) {
+    homeScheduleView = nextView;
+    if (schedulesReady) {
+      renderHomeSchedule();
+      requestAnimationFrame(() => (document.getElementById(location.hash.slice(1)) || homeSchedule)?.scrollIntoView({block:"start"}));
+    }
+  }
 }
 openHomeScheduleFromHash();
 window.addEventListener("hashchange", openHomeScheduleFromHash);
@@ -1552,6 +1637,22 @@ document.querySelector("#detailPageButton").addEventListener("click", () => {
   if (schedule) window.JLIVE_ANALYTICS.track("event_detail_open", { event_id: schedule.id, artist: schedule.artist });
 });
 
+document.querySelectorAll("[data-calendar-mode]").forEach(button => button.addEventListener("click", () => {
+  calendarMode = button.dataset.calendarMode === "list" ? "list" : "grid";
+  renderCalendar();
+  saveHomeScheduleState();
+}));
+calendarDateList.addEventListener("click", event => {
+  const trigger = event.target.closest("button[data-calendar-date]");
+  if (!trigger) return;
+  const key = trigger.dataset.calendarDate;
+  const id = trigger.dataset.calendarEventId;
+  if (!id) return selectCalendarDate(key,trigger);
+  const type = trigger.dataset.calendarEventType;
+  const match = eventsForDate(key).find(item => filters.has(item.type) && item.type === type && item.schedule.id === id);
+  if (match) selectSchedule(match.schedule,type,key,true,trigger);
+});
+
 document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
   filters.has(button.dataset.type) ? filters.delete(button.dataset.type) : filters.add(button.dataset.type);
   button.classList.toggle("active", filters.has(button.dataset.type));
@@ -1589,6 +1690,7 @@ document.addEventListener("keydown", event => {
 });
 mobileQuery.addEventListener("change", event => {
   if (!event.matches) closeMobileDetail();
+  renderCalendar();
 });
 window.addEventListener("storage", event => {
   if (event.key === window.JLIVE_FAVORITES.STORAGE_KEY) {
@@ -1652,6 +1754,7 @@ async function initialize() {
     schedules.sort((a, b) => a.concertDate.localeCompare(b.concertDate));
     schedulesReady = true;
     restoreHomeScheduleState();
+    openHomeScheduleFromHash();
     renderArtistSearch();
     renderHomeSchedule();
     renderWeekendSpotlight();

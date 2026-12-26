@@ -94,7 +94,7 @@
     </section>
 
     <main class="app" hidden aria-busy="true">
-      <section class="calendar-area">
+      <section class="calendar-area" id="calendar" aria-labelledby="monthTitle">
         <div class="calendar-toolbar">
           <div class="month-nav">
             <button class="icon-button" id="prevMonth" type="button" aria-label="이전 달">‹</button>
@@ -106,12 +106,18 @@
             <button class="filter active" data-type="ticket" type="button" aria-pressed="true"><i aria-hidden="true"></i>일반예매일</button>
             <button class="filter active" data-type="presale" type="button" aria-pressed="true"><i aria-hidden="true"></i>선예매일</button>
           </div>
+          <div class="calendar-mode" role="group" aria-label="월간 일정 보기">
+            <button type="button" data-calendar-mode="grid" aria-controls="calendarGrid" aria-pressed="true">달력</button>
+            <button type="button" data-calendar-mode="list" aria-controls="calendarDateList" aria-pressed="false">날짜별 목록</button>
+          </div>
         </div>
-        <div class="weekdays" aria-hidden="true">
+        <div class="weekdays" id="calendarWeekdays" aria-hidden="true">
           <span>일</span><span>월</span><span>화</span><span>수</span>
           <span>목</span><span>금</span><span>토</span>
         </div>
-        <div class="calendar-grid" id="calendar" role="grid" aria-label="월간 공연 일정" aria-live="polite"></div>
+        <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="월간 공연 일정" aria-live="polite"></div>
+        <div class="calendar-date-list" id="calendarDateList" role="region" aria-labelledby="monthTitle" hidden></div>
+        <p class="sr-only" id="calendarListStatus" aria-live="polite"></p>
         <p class="empty-calendar" id="emptyCalendar" hidden></p>
       </section>
 

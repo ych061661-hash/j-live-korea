@@ -417,7 +417,12 @@ function monthGroupsMarkup(events, aliases, now) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(event);
   }
-  return [...groups.entries()].sort(([left], [right]) => left.localeCompare(right)).map(([key, entries]) => {
+  const monthEntries = [...groups.entries()].sort(([left], [right]) => left.localeCompare(right));
+  const monthNavigation = monthEntries.length ? `<nav class="home-month-jumps" aria-label="예정 일정 월별 바로가기"><span>월별 바로가기</span><div>${monthEntries.map(([key]) => {
+    const [year, month] = key.split("-").map(Number);
+    return `<a href="#upcoming-month-${escapeHtml(key)}"><time datetime="${escapeHtml(key)}">${year}년 ${month}월</time></a>`;
+  }).join("")}</div></nav>` : "";
+  return monthNavigation + monthEntries.map(([key, entries]) => {
     const [year, month] = key.split("-").map(Number);
     const ordered = entries.sort((a, b) => a.concertDate.localeCompare(b.concertDate) || (a.time || "").localeCompare(b.time || "") || a.id.localeCompare(b.id));
     const series = new Map();
@@ -433,7 +438,7 @@ function monthGroupsMarkup(events, aliases, now) {
       const samePrices = new Set(group.map(item => JSON.stringify(item.seatPrices || []))).size === 1;
       return `<article class="home-schedule-card" data-home-event-id="${escapeHtml(event.id)}"><div><span class="section-kicker">${escapeHtml(event.genre || "J-POP")}</span><h3><a href="./events/${encodeURIComponent(event.id)}">${escapeHtml(homeArtistName(event, aliases))}</a> <small>${group.length}회</small></h3></div><dl><div><dt>회차</dt><dd><ul class="home-series-dates">${dates}</ul></dd></div><div><dt>공연장</dt><dd>${escapeHtml(event.venue || "미확인")}</dd></div>${samePrices ? `<div><dt>가격</dt><dd>${seatPriceMarkup(event)}</dd></div>` : ""}</dl><p class="home-schedule-verified">일정 확인 ${escapeHtml(visitor.verificationDates(event).schedule || "미기록")} · 가격 확인 ${escapeHtml(visitor.verificationDates(event).price || "미기록")}</p><div class="home-schedule-links">${event.vendorUrl ? `<a href="${escapeHtml(event.vendorUrl)}" target="_blank" rel="noopener noreferrer">공식 예매처 <span aria-hidden="true">↗</span></a>` : ""}</div></article>`;
     }).join("\n");
-    return `<section class="home-schedule-month"><h3>${year}년 ${month}월</h3><div class="home-schedule-grid">${cards}</div></section>`;
+    return `<section class="home-schedule-month" id="upcoming-month-${escapeHtml(key)}"><h3>${year}년 ${month}월</h3><div class="home-schedule-grid">${cards}</div></section>`;
   }).join("\n");
 }
 
