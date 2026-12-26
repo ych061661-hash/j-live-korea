@@ -51,7 +51,9 @@ test("keeps mobile search results in page flow and names date categories without
 
 test("keeps the mobile detail close target and ticket CTA clear of overlap", () => {
   assert.match(styles, /\.mobile-detail-handle button \{ width:44px; height:44px;/);
-  assert.match(styles, /\.ticket-button \{ position:sticky; bottom:max\(10px,env\(safe-area-inset-bottom\)\); z-index:2;/);
+  assert.match(styles, /\.detail-actions\[data-layout="mobile"\] \.ticket-button \{ position:static; min-height:46px;/);
+  assert.match(app, /actions\.append\(ticket,save,detail,downloads\)/);
+  assert.match(app, /actions\.append\(save,downloads,detail,ticket\)/);
   const index = fs.readFileSync(path.join(__dirname, "..", "calendar", "index.html"), "utf8");
   assert.match(index, /id="mobileDetailBackdrop"[^>]+tabindex="-1"/);
   assert.ok(index.indexOf('id="detailPageButton"') < index.indexOf('id="ticketButton"'));

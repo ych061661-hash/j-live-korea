@@ -10,10 +10,11 @@ const css = fs.readFileSync(path.join(root, "calendar", "styles.css"), "utf8");
 const eventTemplate = fs.readFileSync(path.join(root, "tools", "event-page-template.html"), "utf8");
 const calendarHome = fs.readFileSync(path.join(root, "calendar", "index.html"), "utf8");
 
-test("mobile sticky ticket CTA is scoped to the scrollable calendar detail panel", () => {
-  const stickyRule = css.match(/\.detail-content\s+\.ticket-button\s*\{([^}]*)\}/);
-  assert.ok(stickyRule, "calendar detail panel keeps its sticky ticket action");
-  assert.match(stickyRule[1], /position\s*:\s*sticky/);
+test("mobile primary ticket CTA is an accessible in-flow control scoped to the calendar detail panel", () => {
+  const primaryRule = css.match(/\.detail-panel \.detail-actions\[data-layout="mobile"\] \.ticket-button\s*\{([^}]*)\}/);
+  assert.ok(primaryRule, "calendar detail panel has its own primary ticket action");
+  assert.match(primaryRule[1], /position\s*:\s*static/);
+  assert.match(primaryRule[1], /min-height\s*:\s*46px/);
 
   const baseRule = css.match(/^\s*\.ticket-button\s*\{([^}]*)\}/m);
   assert.ok(baseRule, "base ticket button rule exists");

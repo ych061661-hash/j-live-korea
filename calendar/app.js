@@ -1133,6 +1133,7 @@ function renderCalendar() {
 
 function renderLineup(key) {
   const lineup = document.querySelector("#dayLineup");
+  const previousScroll = lineup.dataset.date === key ? lineup.scrollLeft : 0;
   lineup.innerHTML = eventsForDate(key).filter(({ type }) => filters.has(type)).map(({ type, schedule }) => {
     if (type === "festival") return `<a class="lineup-button" href="${escapeHtml(schedule.festivalUrl)}"><strong>${escapeHtml(schedule.artist)}</strong><small>페스티벌 · 라인업 보기 →</small></a>`;
     const time = type === "ticket" ? schedule.ticketTime : type === "presale" ? schedule.presaleTime : schedule.time;
@@ -1140,7 +1141,103 @@ function renderLineup(key) {
     return `<button type="button" class="lineup-button ${active ? "active" : ""}" aria-pressed="${active}" data-id="${escapeHtml(schedule.id)}" data-type="${type}">
       <strong>${escapeHtml(schedule.artist)}</strong><small>${escapeHtml(typeLabel(type, schedule))} · ${escapeHtml(time || "시간 미정")}</small></button>`;
   }).join("");
+  lineup.dataset.date = key;
+  lineup.dataset.count = String(lineup.children.length);
+  lineup.scrollLeft = previousScroll;
+  const hint = document.querySelector("#detailLineupHint");
+  hint.hidden = lineup.children.length <= 1;
+  hint.textContent = `같은 날짜 일정 ${lineup.children.length}개 · 좌우로 보기`;
+}
 
+// A different selected artist must never display the previous portrait. Each
+// request gets its own image element, so an old load/error/decode callback can't
+// reveal a different artist or erase the image belonging to a newer selection.
+function renderDetailPhoto(schedule) {
+  const previous = document.querySelector("#artistPhoto");
+  previous.hidden = true;
+  previous.removeAttribute("src");
+  previous.alt = "";
+  previous.onload = null;
+  previous.onerror = null;
+  const photo = previous.cloneNode(false);
+  previous.replaceWith(photo);
+  const visual = photo.closest(".detail-visual");
+  visual.dataset.photoState = "empty";
+  const localPhoto = schedule && window.JLIVE_ARTIST_IMAGES.localUrl(schedule);
+  if (!localPhoto) return;
+  const expectedUrl = new URL(localPhoto, document.baseURI).href;
+  const isCurrent = () => photo.isConnected && photo.src === expectedUrl;
+  const fail = () => {
+    if (!isCurrent()) return;
+    photo.hidden = true;
+    photo.onload = null;
+    photo.onerror = null;
+    photo.removeAttribute("src");
+    photo.alt = "";
+    visual.dataset.photoState = "empty";
+  };
+  photo.onerror = fail;
+  photo.onload = async () => {
+    try { if (typeof photo.decode === "function") await photo.decode(); }
+    catch { fail(); return; }
+    if (!isCurrent()) return;
+    if (!photo.naturalWidth || photo.currentSrc !== expectedUrl) { fail(); return; }
+    photo.alt = `${schedule.artist} YouTube 프로필`;
+    photo.hidden = false;
+    photo.onload = null;
+    photo.onerror = null;
+    visual.dataset.photoState = "ready";
+  };
+  visual.dataset.photoState = "loading";
+  photo.src = expectedUrl;
+}
+
+function detailPriceSummary(schedule) {
+  const unknown = () => window.JLIVE_VISITOR.priceStatus(schedule).label;
+  const proof = schedule.verification?.price;
+  if (proof?.status && proof.status !== "confirmed") return unknown();
+  const officialSource = source => {
+    try { const url = new URL(typeof source === "object" ? source.url : source); return url.protocol === "https:" && !url.username && !url.password; }
+    catch { return false; }
+  };
+  const verified = proof?.status === "confirmed" && proof.sources?.some(officialSource)
+    || /^\d{4}-\d{2}-\d{2}$/.test(String(schedule.priceVerifiedAt || "")) && schedule.sources?.some(officialSource);
+  if (!verified) return unknown();
+  const toAmount = item => ({price:Number(item.price), currency:item.priceCurrency || schedule.priceCurrency});
+  const validAmount = item => Number.isFinite(item.price) && item.price > 0 && /^[A-Z]{3}$/.test(item.currency || "");
+  const tiers = (schedule.seatPrices || []).map(toAmount).filter(validAmount);
+  const scalar = toAmount(schedule);
+  const amounts = tiers.length ? tiers : validAmount(scalar) ? [scalar] : [];
+  if (!amounts.length) return unknown();
+  const currencies = [...new Set(amounts.map(item => item.currency))];
+  const format = (price, currency) => `${price.toLocaleString("ko-KR")}${currency === "KRW" ? "원" : ` ${currency}`}`;
+  if (currencies.length !== 1) return amounts.map(item => format(item.price,item.currency)).join(" · ");
+  const values = amounts.map(item => item.price);
+  const min = Math.min(...values), max = Math.max(...values), currency = currencies[0];
+  return min === max ? format(min,currency) : `${min.toLocaleString("ko-KR")}~${format(max,currency)}`;
+}
+
+// Move the existing controls, not copies. On mobile their DOM/focus order is
+// the same as the visible high-priority action order; desktop restores the
+// original layout after the verification and song sections.
+function syncDetailActionLayout() {
+  const actions = document.querySelector("#detailActions");
+  const layout = mobileQuery.matches ? "mobile" : "desktop";
+  if (actions.dataset.layout === layout) return;
+  const focused = actions.contains(document.activeElement) ? document.activeElement : null;
+  const save = actions.querySelector(".save-actions");
+  const ticket = document.querySelector("#ticketButton");
+  const detail = document.querySelector("#detailPageButton");
+  const downloads = document.querySelector("#detailCalendarActions");
+  if (layout === "mobile") {
+    document.querySelector(".detail-primary-info").after(actions);
+    actions.append(ticket,save,detail,downloads);
+  } else {
+    document.querySelector("#songsSection").after(actions);
+    actions.append(save,downloads,detail,ticket);
+  }
+  actions.dataset.layout = layout;
+  focused?.focus({preventScroll:true});
 }
 
 function renderDetail(schedule, type) {
@@ -1151,6 +1248,7 @@ function renderDetail(schedule, type) {
   document.querySelector("#detailArtist").textContent = schedule.artist;
   document.querySelector("#detailDate").textContent = `${formatDate(schedule.concertDate)} · ${schedule.time || "시간 미정"}`;
   document.querySelector("#detailVenue").textContent = schedule.venue;
+  document.querySelector("#detailPrice").textContent = detailPriceSummary(schedule);
   document.querySelector("#detailPresale").textContent = presaleDisplay(schedule);
   document.querySelector("#detailTicket").textContent = ticketDateDisplay(schedule);
   document.querySelector("#detailVendor").textContent = schedule.vendor || "미정";
@@ -1161,18 +1259,7 @@ function renderDetail(schedule, type) {
     return `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel(source))} ↗</a>`;
   }).join("");
 
-  const photo = document.querySelector("#artistPhoto");
-  const localPhoto = window.JLIVE_ARTIST_IMAGES.localUrl(schedule);
-  const photoUrl = localPhoto;
-  photo.alt = photoUrl ? `${schedule.artist} YouTube 프로필` : "";
-  photo.hidden = !photoUrl;
-  if (photoUrl) photo.src = photoUrl;
-  else photo.removeAttribute("src");
-  photo.onerror = () => {
-    photo.onerror = null;
-    photo.removeAttribute("src");
-    photo.hidden = true;
-  };
+  renderDetailPhoto(schedule);
 
   const songs = Array.isArray(schedule.songs) ? schedule.songs : [];
   document.querySelector("#songsSection").hidden = songs.length === 0;
@@ -1195,6 +1282,8 @@ function renderDetail(schedule, type) {
   downloads.hidden = !kinds.length;
   downloads.innerHTML = kinds.map(kind => `<button type="button" data-ics-kind="${kind}">${kind === "concert" ? "공연" : kind === "presale" ? "선예매" : "일반예매"} 캘린더 추가</button>`).join("");
   updateSaveButtons(schedule);
+  syncDetailActionLayout();
+  if (mobileQuery.matches) document.querySelector("#detailPanel").scrollTop = 0;
 }
 
 function setMobileDetailIsolation(open) {
@@ -1276,6 +1365,8 @@ function selectCalendarDate(key, returnFocus = document.activeElement) {
   selectedType = "concert";
   selectedDateKey = key;
   document.querySelector("#detailBody").hidden = true;
+  renderDetailPhoto(null);
+  document.querySelector("#detailPanel").scrollTop = 0;
   const empty = document.querySelector("#detailEmpty");
   empty.hidden = false;
   empty.innerHTML = `<strong>${escapeHtml(formatDate(key))}</strong><span>이 날짜에는 등록된 공연이나 예매 일정이 없습니다.</span>`;
@@ -1689,6 +1780,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && document.body.classList.contains("mobile-detail-open")) closeMobileDetail();
 });
 mobileQuery.addEventListener("change", event => {
+  syncDetailActionLayout();
   if (!event.matches) closeMobileDetail();
   renderCalendar();
 });

@@ -130,9 +130,12 @@
         </div>
         <div class="detail-empty" id="detailEmpty" hidden></div>
         <div id="detailBody" hidden>
+          <p class="detail-lineup-hint" id="detailLineupHint" hidden></p>
           <div class="day-lineup day-lineup-early" id="dayLineup" aria-label="같은 날짜의 전체 일정"></div>
-          <div class="detail-visual">
-            <img class="artist-photo" id="artistPhoto" alt="선택한 아티스트 프로필" referrerpolicy="no-referrer" width="800" height="800" decoding="async">
+          <div class="detail-visual" data-photo-state="empty">
+            <div class="detail-photo-frame">
+              <img class="artist-photo" id="artistPhoto" alt="선택한 아티스트 프로필" referrerpolicy="no-referrer" width="800" height="800" decoding="async" hidden>
+            </div>
             <span class="detail-label" id="detailLabel">공연</span>
             <div class="artist-heading">
               <small id="detailGenre"></small>
@@ -141,8 +144,11 @@
           </div>
           <div class="detail-content">
             <div class="date-line" id="detailDate"></div>
-            <dl class="info-list">
+            <dl class="info-list detail-primary-info">
               <div><dt>공연장</dt><dd id="detailVenue"></dd></div>
+              <div class="detail-price-row"><dt>확인 가격</dt><dd id="detailPrice"></dd></div>
+            </dl>
+            <dl class="info-list detail-secondary-info">
               <div><dt>선예매</dt><dd id="detailPresale"></dd></div>
               <div><dt>일반예매</dt><dd id="detailTicket"></dd></div>
               <div><dt>예매처</dt><dd id="detailVendor"></dd></div>
@@ -159,13 +165,15 @@
               <h4>대표곡 바로 듣기</h4>
               <div class="song-list" id="songList"></div>
             </section>
-            <div class="save-actions" aria-label="내 공연 저장">
-              <button class="save-button" id="saveEventButton" type="button" aria-pressed="false">＋ 공연 저장</button>
-              <button class="save-button" id="saveArtistButton" type="button" aria-pressed="false">♡ 아티스트 관심</button>
+            <div class="detail-actions" id="detailActions" data-layout="desktop">
+              <div class="save-actions" aria-label="내 공연 저장">
+                <button class="save-button" id="saveEventButton" type="button" aria-pressed="false">＋ 공연 저장</button>
+                <button class="save-button" id="saveArtistButton" type="button" aria-pressed="false">♡ 아티스트 관심</button>
+              </div>
+              <div id="detailCalendarActions" class="calendar-export-actions" aria-label="개인 캘린더 저장" hidden></div>
+              <a class="detail-page-button" id="detailPageButton">공연 정보 자세히 보기</a>
+              <a class="ticket-button" id="ticketButton" target="_blank" rel="noopener noreferrer">예매처 확인하기 ↗</a>
             </div>
-            <div id="detailCalendarActions" class="calendar-export-actions" aria-label="개인 캘린더 저장" hidden></div>
-            <a class="detail-page-button" id="detailPageButton">공연 정보 자세히 보기</a>
-            <a class="ticket-button" id="ticketButton" target="_blank" rel="noopener noreferrer">예매처 확인하기 ↗</a>
           </div>
         </div>
       </aside>
