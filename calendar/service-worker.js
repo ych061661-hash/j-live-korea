@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "j-live-pwa-v118-20261226-p1";
+const CACHE_VERSION = "j-live-pwa-v119-20261226-meta";
 const APP_SHELL = [
   "/calendar/",
   "/calendar/index.html",
@@ -23,7 +23,7 @@ const APP_SHELL = [
   "/calendar/event-data.js?v=20261226p1",
   "/calendar/app.js?v=20261226p1",
   "/calendar/content.js",
-  "/calendar/event.js?v=20261226p1",
+  "/calendar/event.js?v=20261226p1meta1",
   "/calendar/data/events.json",
   "/calendar/data/historical-events.json",
   "/calendar/data/historical-events-2023.json",

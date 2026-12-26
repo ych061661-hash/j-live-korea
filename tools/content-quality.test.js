@@ -166,7 +166,7 @@ test("keeps complete Event structured data after client rendering", () => {
     }
   }
   const client = read("calendar/event.js");
-  assert.match(client, /document\.body\.dataset\.eventId && existingScript\?\.textContent\.trim\(\)/);
+  assert.match(client, /serverEventId === event\.id && existingScript\?\.textContent\.trim\(\)/);
 });
 
 test("keeps rendered event facts aligned with Event structured data", () => {

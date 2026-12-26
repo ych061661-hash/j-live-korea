@@ -3,7 +3,10 @@
 const config = window.JLIVE_CONFIG || {};
 const editorial = window.JLIVE_CONTENT || { artists: {}, venues: {}, ticketTips: {} };
 const params = new URLSearchParams(location.search);
-const eventId = params.get("id") || document.body.dataset.eventId || "";
+// A generated event document owns its identity and verified editorial metadata.
+// A query parameter is only a fallback for an unpopulated legacy shell.
+const serverEventId = document.body.dataset.eventId || "";
+const eventId = serverEventId || params.get("id") || "";
 const weekdaysLong = ["일", "월", "화", "수", "목", "금", "토"];
 
 const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, character => ({
@@ -137,7 +140,7 @@ function addStructuredData(event) {
     ? `${config.siteUrl || location.origin}/calendar/events/${encodeURIComponent(event.id)}`
     : `${config.siteUrl || location.origin}/calendar/event?id=${encodeURIComponent(event.id)}`);
   const existingScript = document.querySelector("#eventStructuredData");
-  if (document.body.dataset.eventId && existingScript?.textContent.trim()) return;
+  if (serverEventId === event.id && existingScript?.textContent.trim()) return;
   const script = existingScript || document.createElement("script");
   script.type = "application/ld+json";
   script.id = "eventStructuredData";
@@ -165,18 +168,35 @@ function addStructuredData(event) {
   if (!script.isConnected) document.head.append(script);
 }
 
-function renderEvent(event, events) {
+function hydrateEventMetadata(event, events) {
+  const canonicalElement = document.querySelector("#canonicalLink");
+  // Preserve the generator's reviewed/localized title, description, OG data,
+  // canonical representative and index directive on ordinary event URLs.
+  if (serverEventId === event.id && canonicalElement?.getAttribute("href")) return;
+
   const [year, month, day] = event.concertDate.split("-").map(Number);
-  document.body.dataset.eventId = event.id;
   const title = `${event.artist} 내한 ${year} | ${month}월 ${day}일 공연·예매 정보`;
   const description = `${humanDate(event.concertDate, event.time)}, ${event.venue}에서 열리는 ${event.artist} 내한 공연의 예매 일정과 공식 출처입니다.`;
   document.title = title;
-  document.querySelector('meta[name="description"]').content = description;
-  const canonicalElement = document.querySelector("#canonicalLink");
-  const canonical = canonicalElement.getAttribute("href") || (location.pathname.includes("/calendar/events/")
-    ? `${config.siteUrl || location.origin}/calendar/events/${encodeURIComponent(event.id)}`
-    : `${config.siteUrl || location.origin}/calendar/event?id=${encodeURIComponent(event.id)}`);
-  canonicalElement.href = canonical;
+  const descriptionElement = document.querySelector('meta[name="description"]');
+  if (descriptionElement) descriptionElement.content = description;
+  // A legacy shell is not index-approved; its canonical is the corresponding
+  // generated clean route (or series representative), never a query URL.
+  const series = events.filter(item => sameSeries(item, event) && (event.status === "confirmed" ? item.status === "confirmed" : isPublicEvent(item)))
+    .sort((a, b) => a.concertDate.localeCompare(b.concertDate) || (a.time || "").localeCompare(b.time || ""));
+  const today = window.JLIVE_VISITOR.seoulDateParts().date;
+  const primary = series.find(item => item.concertDate >= today) || series.at(-1) || event;
+  const canonical = `${config.siteUrl || location.origin}/calendar/events/${encodeURIComponent(primary.id)}`;
+  if (canonicalElement) canonicalElement.href = canonical;
+  for (const [property, content] of [["og:title", title], ["og:description", description], ["og:url", canonical]]) {
+    const element = document.querySelector(`meta[property="${property}"]`);
+    if (element) element.content = content;
+  }
+}
+
+function renderEvent(event, events) {
+  document.body.dataset.eventId = event.id;
+  hydrateEventMetadata(event, events);
 
   document.querySelector("#eventArtist").textContent = event.artist;
   document.querySelector("#eventGenre").textContent = event.genre || "J-POP";
