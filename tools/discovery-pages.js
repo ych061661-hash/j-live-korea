@@ -190,38 +190,63 @@ function mondayFor(today) {
   return date;
 }
 
+// The weekly page is a discovery surface, not a new editorial/index approval.
+const isWeeklyPublic = event => (event.status === "confirmed" || (event.status === "pending" && event.hostingStatus === "confirmed"))
+  && event.ticketingStatus !== "conflict" && event.verification?.ticketing?.status !== "conflict";
+const weeklyNavigation = '<nav class="weekly-nav" aria-label="주간 일정 이동"><a href="../#homeSchedule">전체 예정 공연 보기</a><a href="./archive">지난 주간 일정</a><a href="./">이번 주 일정</a></nav>';
+
+function weeklyTicketIsVerified(event, field) {
+  if (!visitor.isVerifiedDate(event, field)) return false;
+  // Use the same conservative rule as the homepage spotlight for presales.
+  if (field === "presaleDate" && event.verification?.presaleDate?.status !== "confirmed") return false;
+  const statuses = [event.ticketingStatus, event.verification?.ticketing?.status];
+  if (field === "presaleDate") statuses.push(event.presaleStatus, event.verification?.presale?.status);
+  return statuses.every(status => !status || status === "confirmed");
+}
+
 function weeklyPageHtml({ events, aliases, editorial, siteUrl, today }) {
   const monday = mondayFor(today);
   const sunday = new Date(monday);
   sunday.setDate(monday.getDate() + 6);
   const start = dateKey(monday);
   const end = dateKey(sunday);
-  const concerts = events
+  const publicEvents = events.filter(isWeeklyPublic);
+  const concerts = publicEvents
     .filter(event => event.concertDate >= start && event.concertDate <= end)
     .sort((a, b) => a.concertDate.localeCompare(b.concertDate) || timeMinutes(a.time) - timeMinutes(b.time) || a.id.localeCompare(b.id));
   const ticketItems = [];
   const seen = new Set();
-  for (const event of events) {
-    for (const [type, date, time] of [["선예매", event.presaleDate, event.presaleTime], [event.ticketLabel || "일반예매", event.ticketDate, event.ticketTime]]) {
-      const key = `${type}|${event.artist}|${date}|${time || ""}`;
-      if (!date || date < start || date > end || seen.has(key)) continue;
+  for (const event of publicEvents) {
+    for (const [type, date, time, field] of [["선예매", event.presaleDate, event.presaleTime, "presaleDate"], [event.ticketLabel || "일반예매", event.ticketDate, event.ticketTime, "ticketDate"]]) {
+      const identity = event.seriesId || (event.vendorUrl && event.venue ? `${event.venue}|${event.vendorUrl}` : event.id);
+      const key = JSON.stringify([field, type, event.artist, identity, date, time || "", event.presaleCondition || event.presaleEligibility || event.presaleAudience || ""]);
+      if (!date || date < start || date > end || seen.has(key) || !weeklyTicketIsVerified(event, field)) continue;
       seen.add(key);
       ticketItems.push({ event, type, date, time });
     }
   }
   ticketItems.sort((a, b) => a.date.localeCompare(b.date) || timeMinutes(a.time) - timeMinutes(b.time) || a.event.id.localeCompare(b.event.id));
+  const artistSlugs = new Map();
+  for (const event of events) if (event.status === "confirmed" && !artistSlugs.has(event.artist)) artistSlugs.set(event.artist, artistSlug(event));
   const eventCard = event => {
-    const slug = artistSlug(event);
-    return `<article class="weekly-card"><div><span class="section-kicker">${escapeHtml(humanDate(event.concertDate, event.time))}</span><h3><a href="../artists/${encodeURIComponent(slug)}">${escapeHtml(event.artist)}</a></h3><p>${escapeHtml(event.venue)} · ${escapeHtml(event.vendor || "예매처 미정")}</p></div><div class="weekly-songs">${(event.songs || []).slice(0, 3).map(song => `<a href="${escapeHtml(song[2])}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(song[0])}</a>`).join("")}</div><div class="weekly-actions"><a href="../events/${encodeURIComponent(event.id)}">공연 정보</a>${event.vendorUrl ? `<a href="${escapeHtml(event.vendorUrl)}" target="_blank" rel="noopener noreferrer" data-track-vendor="${escapeHtml(event.vendor || "미정")}">예매처 ↗</a>` : ""}</div></article>`;
+    const pending = event.status === "pending";
+    const slug = artistSlugs.get(event.artist);
+    const name = escapeHtml(event.artist);
+    const artistLink = slug ? `<a href="../artists/${encodeURIComponent(slug)}">${name}</a>` : `<a href="../events/${encodeURIComponent(event.id)}">${name}</a>`;
+    const safeFact = (value, field) => !value || (event.verification?.[field]?.status && event.verification[field].status !== "confirmed") ? "" : value;
+    const vendorConfirmed = event.status === "confirmed" || (event.ticketingStatus === "confirmed" && (!event.verification?.ticketing?.status || event.verification.ticketing.status === "confirmed"));
+    const vendorLink = vendorConfirmed && event.vendorUrl ? `<a href="${escapeHtml(event.vendorUrl)}" target="_blank" rel="noopener noreferrer" data-track-vendor="${escapeHtml(event.vendor || "미정")}">예매처 확인 ↗</a>` : "";
+    const songs = !pending || event.verification?.representativeSongs?.status === "confirmed" ? (event.songs || []) : [];
+    return `<article class="weekly-card"><div><span class="section-kicker">${escapeHtml(humanDate(event.concertDate, safeFact(event.time, "concertTime") || "시간 미확인"))}</span><h3>${artistLink}</h3><p>${escapeHtml(safeFact(event.venue, "venue") || "공연장 미확인")} · ${escapeHtml(vendorConfirmed && event.vendor || "예매처 확인 중")}</p>${pending ? '<p>공연 개최 확인 · 일부 세부 정보 확인 중</p>' : ""}</div><div class="weekly-songs">${songs.slice(0, 3).map(song => `<a href="${escapeHtml(song[2])}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(song[0])}</a>`).join("")}</div><div class="weekly-actions"><a href="../events/${encodeURIComponent(event.id)}">공연 정보</a>${vendorLink}</div></article>`;
   };
-  const body = `<main class="weekly-page"><span class="section-kicker">WEEKLY J-POP</span><h1>${monday.getMonth() + 1}월 ${monday.getDate()}일–${sunday.getMonth() + 1}월 ${sunday.getDate()}일</h1><p class="guide-lead">이번 주 한국에서 열리는 J-POP 공연과 티켓팅 일정을 한곳에 정리했습니다.</p><nav class="weekly-nav" aria-label="주간 일정 이동"><a href="../#homeSchedule">전체 예정 공연 보기</a><a href="./">주간 일정 목록</a></nav><button class="share-page-button" type="button" data-share-page>이번 주 일정 공유</button>
-    <section><h2>이번 주 공연</h2><div class="weekly-grid">${concerts.length ? concerts.map(eventCard).join("") : '<div class="empty-row"><p>이 기간에는 등록된 공연이 없습니다.</p><a href="../#calendar">전체 달력에서 다른 날짜 보기 →</a></div>'}</div></section>
-    <section><h2>이번 주 티켓팅</h2><div class="weekly-ticket-list">${ticketItems.length ? ticketItems.map(item => `<article><time>${escapeHtml(humanDate(item.date, item.time))}</time><strong>${escapeHtml(item.event.artist)} · ${escapeHtml(item.type)}</strong><span>${escapeHtml(item.event.venue)}</span>${item.event.vendorUrl ? `<a href="${escapeHtml(item.event.vendorUrl)}" target="_blank" rel="noopener noreferrer" data-track-vendor="${escapeHtml(item.event.vendor || "미정")}">예매처 확인 ↗</a>` : ""}</article>`).join("") : '<div class="empty-row"><p>이 기간에는 확인된 예매 일정이 없습니다.</p><a href="../#homeSchedule">전체 예매 일정 보기 →</a></div>'}</div></section>
+  const body = `<main class="weekly-page"><span class="section-kicker">WEEKLY J-POP</span><h1>${humanDate(start)}–${humanDate(end)}</h1><p class="guide-lead">이 기간 한국에서 열리는 J-POP 공연과 공식 확인된 티켓팅 일정을 정리했습니다. 일부 세부 정보가 확인 중인 공연은 구분하여 표시합니다.</p>${weeklyNavigation}<button class="share-page-button" type="button" data-share-page>이 주간 일정 공유</button>
+    <section><h2>주간 공연</h2><div class="weekly-grid">${concerts.length ? concerts.map(eventCard).join("") : '<div class="empty-row"><p>이 기간에는 등록된 공연이 없습니다.</p><a href="../#calendar">전체 달력에서 다른 날짜 보기 →</a></div>'}</div></section>
+    <section><h2>주간 티켓팅</h2><div class="weekly-ticket-list">${ticketItems.length ? ticketItems.map(item => `<article><time>${escapeHtml(humanDate(item.date, item.time || "시간 미확인"))}</time><strong>${escapeHtml(item.event.artist)} · ${escapeHtml(item.type)}</strong><span>${escapeHtml(item.event.venue || "공연장 미확인")}</span><a href="../events/${encodeURIComponent(item.event.id)}">공연·예매 정보</a>${item.event.vendorUrl ? `<a href="${escapeHtml(item.event.vendorUrl)}" target="_blank" rel="noopener noreferrer" data-track-vendor="${escapeHtml(item.event.vendor || "미정")}">예매처 확인 ↗</a>` : ""}</article>`).join("") : '<div class="empty-row"><p>이 기간에는 확인된 예매 일정이 없습니다.</p><a href="../#homeSchedule">전체 예매 일정 보기 →</a></div>'}</div></section>
   </main>`;
   return {
     start,
     html: pageShell({
-      title: `[내한정보] ${monday.getMonth() + 1}월 ${Math.ceil(monday.getDate() / 7)}주차 J-POP 공연·티켓팅`,
+      title: `[내한정보] ${monday.getFullYear()}년 ${monday.getMonth() + 1}월 ${Math.ceil(monday.getDate() / 7)}주차 J-POP 공연·티켓팅`,
       description: `${humanDate(start)}부터 ${humanDate(end)}까지의 J-POP 내한 공연, 선예매와 일반예매 일정입니다.`,
       canonical: `${siteUrl}/calendar/weekly/${start}`,
       body, siteUrl,
@@ -229,6 +254,21 @@ function weeklyPageHtml({ events, aliases, editorial, siteUrl, today }) {
       includeAds: false
     })
   };
+}
+
+function weeklyArchiveHtml({ weeks, currentWeek, siteUrl }) {
+  const entries = [...new Set(weeks)].filter(week => /^\d{4}-\d{2}-\d{2}$/.test(week) && week < currentWeek).sort().reverse();
+  const links = entries.map(week => {
+    const sunday = parseDate(week); sunday.setDate(sunday.getDate() + 6);
+    return `<li><a href="./${week}">${escapeHtml(humanDate(week))}–${escapeHtml(humanDate(dateKey(sunday)))} →</a></li>`;
+  }).join("");
+  const body = `<main class="weekly-page"><span class="section-kicker">WEEKLY ARCHIVE</span><h1>지난 주간 일정</h1><p class="guide-lead">당시 공개된 일정을 기록한 페이지입니다. 변경·취소 및 예매 정보는 해당 공연 상세에서 최신 내용을 확인하세요.</p><nav class="weekly-nav"><a href="./">이번 주 일정</a><a href="../#homeSchedule">전체 예정 공연</a></nav><ul>${links || "<li>기록된 지난 주간 일정이 없습니다.</li>"}</ul></main>`;
+  return pageShell({ title: "지난 주간 J-POP 내한 일정 | J-LIVE", description: "J-LIVE에 기록된 지난 주간 공연과 예매 일정 목록입니다.", canonical: `${siteUrl}/calendar/weekly/archive`, body, siteUrl, robots: "noindex,follow", includeAds: false });
+}
+
+// Keep the original cards in old snapshots, but repair the misleading rotating index link.
+function repairWeeklySnapshotNavigation(html) {
+  return html.replace(/<nav class="weekly-nav" aria-label="주간 일정 이동">[\s\S]*?<\/nav>/, weeklyNavigation);
 }
 
 const updateLabels = {
@@ -360,5 +400,5 @@ function updatesPageHtml({ updates, siteUrl, validEventIds = null }) {
 
 module.exports = {
   artistIndexHtml, artistPageHtml, artistSlug, buildUpdateHistory, dateKey, humanDate,
-  mondayFor, snapshotEvents, timeMinutes, updatesPageHtml, weeklyPageHtml
+  mondayFor, repairWeeklySnapshotNavigation, snapshotEvents, timeMinutes, updatesPageHtml, weeklyArchiveHtml, weeklyPageHtml
 };

@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "j-live-pwa-v116-20261206-vertical";
+const CACHE_VERSION = "j-live-pwa-v117-20261226-p0";
 const APP_SHELL = [
   "/calendar/",
   "/calendar/index.html",
@@ -17,7 +17,8 @@ const APP_SHELL = [
   "/calendar/alerts/index.html",
   "/calendar/search-utils.js?v=20260825conversion1",
   "/calendar/upcoming-spotlight.js?v=20261204",
-  "/calendar/app.js?v=20261204spotlight2",
+  "/calendar/event-data.js?v=20261226p0",
+  "/calendar/app.js?v=20261226p0",
   "/calendar/content.js",
   "/calendar/event.js?v=20260925noavatarfallback2",
   "/calendar/data/events.json",
@@ -36,6 +37,7 @@ const APP_SHELL = [
   "/calendar/fanclubs/fanclubs.js",
   "/calendar/updates.html",
   "/calendar/weekly/index.html",
+  "/calendar/weekly/archive",
   "/calendar/assets/brand/j-live-app-logo.png",
   "/calendar/about.html",
   "/calendar/contact.html",
@@ -87,7 +89,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== location.origin || !url.pathname.startsWith("/calendar/")) return;
+  if (url.origin !== location.origin || (!url.pathname.startsWith("/calendar/") && url.pathname !== "/api/events")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
@@ -102,7 +104,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  if (url.pathname === "/calendar/data/events.json") {
+  if (url.pathname === "/calendar/data/events.json" || url.pathname === "/api/events") {
     event.respondWith(
       fetch(request)
         .then(response => {

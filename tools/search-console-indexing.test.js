@@ -62,9 +62,9 @@ test("redirects legacy Search Console URLs to canonical paths with specific rule
   assert.ok(lines.indexOf("/calendar/guides/olympic-park.html  /calendar/guides/venues/olympic-hall  301") < lines.indexOf("/calendar/guides/venues/:venue.html  /calendar/guides/venues/:venue  301"));
   const weeklyCanonical = read("calendar/weekly/index.html").match(/<link rel="canonical" href="https:\/\/j-live\.kr\/calendar\/weekly\/(\d{4}-\d{2}-\d{2})">/)?.[1];
   assert.ok(weeklyCanonical, "the current weekly page must have a dated canonical path");
-  assert.ok(lines.indexOf(`/calendar/weekly/index.html  /calendar/weekly/${weeklyCanonical}  301`) < lines.indexOf("/calendar/weekly/:week.html  /calendar/weekly/:week  301"));
-  assert.ok(lines.includes(`/calendar/weekly/  /calendar/weekly/${weeklyCanonical}  301`));
-  assert.ok(lines.includes(`/calendar/weekly  /calendar/weekly/${weeklyCanonical}  301`));
+  assert.ok(lines.indexOf(`/calendar/weekly/index.html  /calendar/weekly/${weeklyCanonical}  302`) < lines.indexOf("/calendar/weekly/:week.html  /calendar/weekly/:week  301"));
+  assert.ok(lines.includes(`/calendar/weekly/  /calendar/weekly/${weeklyCanonical}  302`));
+  assert.ok(lines.includes(`/calendar/weekly  /calendar/weekly/${weeklyCanonical}  302`));
   assert.equal(lines.includes("/demo/*  /calendar/:splat  301"), false, "unknown demo URLs must not be redirected to unrelated or nonexistent calendar paths");
   assert.doesNotMatch(read("_redirects"), /\s404!?\s*$/, "Cloudflare Pages _redirects cannot force an HTTP 404; retired assets must not be published");
   for (const retiredPath of [

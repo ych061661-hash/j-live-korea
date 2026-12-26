@@ -72,6 +72,9 @@ let schedulesReady = false;
 let festivalLineups = [];
 let attendanceSchedules = [];
 let updates = [];
+let historicalLoad = null;
+let historicalAttendance = [];
+let updatesLoad = null;
 let selectedId = "";
 let selectedType = "concert";
 let selectedDateKey = "";
@@ -384,7 +387,28 @@ function closeAttendanceForm() {
   updateAttendanceFormTotal();
 }
 
-function openAttendanceForm(record = null) {
+function refreshAttendanceSchedules() {
+  const scheduleIds = new Set(schedules.map(event => event.id));
+  attendanceSchedules = [...schedules, ...historicalAttendance.filter(event => event.status === "confirmed" && !scheduleIds.has(event.id))
+    .map(event => ({ ...event, historical: true }))];
+}
+
+function loadHistoricalAttendance() {
+  if (historicalLoad) return historicalLoad;
+  const { optionalJson } = window.JLIVE_EVENT_DATA;
+  historicalLoad = Promise.all([
+    optionalJson(fetch, "./data/historical-events-2023.json", []),
+    optionalJson(fetch, "./data/historical-events.json", [])
+  ]).then(histories => {
+    historicalAttendance = histories.flat();
+    refreshAttendanceSchedules();
+    renderAttendanceLog();
+  });
+  return historicalLoad;
+}
+
+async function openAttendanceForm(record = null) {
+  await loadHistoricalAttendance();
   const events = eligibleAttendanceEvents();
   const recordSchedule = record && attendanceSchedules.find(schedule => schedule.id === record.eventId);
   attendanceForm.elements.recordId.value = record?.id || "";
@@ -886,6 +910,8 @@ function renderAlertPlan() {
 
 async function sendDueAlerts() {
   if (!alertSettings.enabled || !("Notification" in window) || Notification.permission !== "granted") return;
+  updatesLoad ||= window.JLIVE_EVENT_DATA.optionalJson(fetch, "./data/updates.json", []);
+  updates = await updatesLoad;
   const due = window.JLIVE_ALERTS.buildAlerts(schedules, updates, savedFavorites, dateKey(new Date()))
     .filter(alert => !alertSettings.sent.includes(alert.id));
   if (!due.length) return;
@@ -1224,8 +1250,11 @@ setInterval(() => {
   moveMyShowsFeature(1);
 }, 5000);
 
+attendanceLedgerDisclosure.addEventListener("toggle", () => {
+  if (attendanceLedgerDisclosure.open && schedulesReady) void loadHistoricalAttendance();
+});
 attendanceAddButton.addEventListener("click", () => {
-  if (attendanceFormWrap.hidden) openAttendanceForm();
+  if (attendanceFormWrap.hidden) void openAttendanceForm();
   else closeAttendanceForm();
 });
 attendanceImageButton.addEventListener("click", saveAttendanceImage);
@@ -1506,56 +1535,29 @@ calendar.addEventListener("keydown", event => {
 
 async function initialize() {
   try {
-    let response;
-    try {
-      response = await fetch("/api/events", { cache: "no-store" });
-      if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) {
-        throw new Error("API response is unavailable");
-      }
-    } catch {
-      response = await fetch("./data/events.json", { cache: "no-store" });
-    }
-    if (!response.ok) throw new Error("공연 데이터를 불러오지 못했습니다.");
-    const primaryEvents = await response.json();
-    const staticResponse = await fetch("./data/events.json", { cache: "no-store" }).catch(() => null);
-    const staticEvents = staticResponse?.ok ? await staticResponse.json() : [];
-    const staticById = new Map(staticEvents.map(event => [event.id, event]));
-    schedules = primaryEvents.map(event => {
-      const staticEvent = staticById.get(event.id) || {};
-      return {
-        ...event,
-        seatPrices: event.seatPrices?.length ? event.seatPrices : staticEvent.seatPrices,
-        price: event.price ?? staticEvent.price,
-        priceCurrency: event.priceCurrency || staticEvent.priceCurrency,
-        priceVerifiedAt: event.priceVerifiedAt || staticEvent.priceVerifiedAt
-      };
-    }).filter(isPublicSchedule);
-    const [aliasResponse, updateResponse, historicalResponse, historical2023Response, festivalResponse] = await Promise.all([
-      fetch("./data/artist-aliases.json", { cache: "no-store" }).catch(() => null),
-      fetch("./data/updates.json", { cache: "no-store" }).catch(() => null),
-      fetch("./data/historical-events.json", { cache: "no-store" }).catch(() => null),
-      fetch("./data/historical-events-2023.json", { cache: "no-store" }).catch(() => null),
-      fetch("./data/festival-lineups.json", { cache: "no-store" }).catch(() => null)
+    const { loadEvents, optionalJson } = window.JLIVE_EVENT_DATA;
+    const [primaryEvents, aliases, lineups] = await Promise.all([
+      loadEvents(fetch, dateKey(new Date())),
+      optionalJson(fetch, "./data/artist-aliases.json", {}),
+      optionalJson(fetch, "./data/festival-lineups.json", [])
     ]);
-    artistAliases = aliasResponse?.ok ? await aliasResponse.json() : {};
-    festivalLineups = festivalResponse?.ok ? await festivalResponse.json() : [];
-    updates = updateResponse?.ok ? await updateResponse.json() : [];
-    const historicalEvents = historicalResponse?.ok ? await historicalResponse.json() : [];
-    const historical2023Events = historical2023Response?.ok ? await historical2023Response.json() : [];
-    const scheduleIds = new Set(schedules.map(event => event.id));
-    attendanceSchedules = [...schedules, ...[...historical2023Events, ...historicalEvents].filter(event =>
-      event.status === "confirmed" && !scheduleIds.has(event.id)).map(event => ({ ...event, historical: true }))];
+    schedules = primaryEvents.filter(isPublicSchedule);
+    artistAliases = aliases;
+    festivalLineups = lineups;
+    refreshAttendanceSchedules();
     schedules.sort((a, b) => a.concertDate.localeCompare(b.concertDate));
     schedulesReady = true;
     restoreHomeScheduleState();
     renderArtistSearch();
     renderHomeSchedule();
-    window.JLIVE_ARTIST_IMAGES.preload(schedules);
     renderWeekendSpotlight();
     renderMyShows();
     renderAttendanceLog();
     window.JLIVE_ANALYTICS.track("favorites_snapshot", { events: savedFavorites.events.length, artists: savedFavorites.artists.length });
-    await sendDueAlerts();
+    // The calendar and its first search results must not wait for an optional
+    // notification service worker or historical records.
+    if (attendanceLedgerDisclosure.open || attendanceLog.length) void loadHistoricalAttendance();
+    void sendDueAlerts().catch(() => {});
     renderAttendanceRanking();
     const upcoming = schedules.find(event => event.concertDate >= dateKey(new Date())) || schedules[0];
     if (!upcoming) {

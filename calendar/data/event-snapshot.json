@@ -1438,9 +1438,9 @@
     "presaleStatus": null,
     "status": "confirmed",
     "ticketLabel": null,
-    "verifiedAt": "2026-12-01",
-    "scheduleVerifiedAt": "2026-12-01",
-    "priceVerifiedAt": "2026-11-23",
+    "verifiedAt": "2026-12-26",
+    "scheduleVerifiedAt": "2026-12-26",
+    "priceVerifiedAt": "2026-12-26",
     "sources": [
       "https://hehn.fujiikaze.com/pwt/",
       "https://fujiikaze.com/news-article/news260610/",
@@ -1489,7 +1489,7 @@
     "verification": {
       "hosting": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-01",
+        "verifiedAt": "2026-12-26",
         "sources": [
           "https://hehn.fujiikaze.com/pwt/",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
@@ -1497,7 +1497,7 @@
       },
       "concertDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-01",
+        "verifiedAt": "2026-12-26",
         "sources": [
           "https://hehn.fujiikaze.com/pwt/",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
@@ -1505,7 +1505,7 @@
       },
       "concertTime": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-01",
+        "verifiedAt": "2026-12-26",
         "sources": [
           "https://hehn.fujiikaze.com/pwt/",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
@@ -1513,7 +1513,7 @@
       },
       "venue": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-01",
+        "verifiedAt": "2026-12-26",
         "sources": [
           "https://hehn.fujiikaze.com/pwt/",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
@@ -1521,7 +1521,7 @@
       },
       "ticketDate": {
         "status": "confirmed",
-        "verifiedAt": "2026-12-01",
+        "verifiedAt": "2026-12-26",
         "sources": [
           "https://hehn.fujiikaze.com/pwt/",
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
@@ -1529,7 +1529,7 @@
       },
       "price": {
         "status": "confirmed",
-        "verifiedAt": "2026-11-23",
+        "verifiedAt": "2026-12-26",
         "sources": [
           "https://ticket.melon.com/csoon/detail.htm?csoonId=12366"
         ]

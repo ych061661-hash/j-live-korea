@@ -253,3 +253,35 @@ test("does not link update cards to events without a generated detail page", () 
   assert.match(pending, /상세 검증 중/);
   assert.match(confirmed, /href="\.\/events\/pending-event"/);
 });
+
+test("weekly lists public hosting with pending fields, not rumors or unverified ticket dates", () => {
+  const pending = { ...event, id: "pending-2026-08-01", artist: "Pending", status: "pending", hostingStatus: "confirmed", ticketDate: "2026-07-30", ticketingStatus: "unverified", verification: { price: { status: "pending_announcement" } } };
+  const verified = { ...pending, id: "approved-2026-08-01", artist: "Official", ticketingStatus: "confirmed", verification: { ticketDate: { status: "confirmed" }, representativeSongs: { status: "unverified" } }, presaleDate: "2026-07-29" };
+  const page = weeklyPageHtml({ events: [event, pending, verified,
+    { ...pending, id: "rumor", artist: "Rumor", hostingStatus: "unverified" },
+    { ...pending, id: "conflict", artist: "Conflict", ticketingStatus: "conflict" },
+    { ...pending, id: "cancelled", artist: "Cancelled", status: "cancelled" }
+  ], aliases: {}, editorial: {}, siteUrl: "https://j-live.kr", today: "2026-07-29" });
+  const tickets = page.html.split("주간 티켓팅</h2>")[1];
+  assert.match(page.html, /Pending/);
+  assert.match(page.html, /공연 개최 확인 · 일부 세부 정보 확인 중/);
+  assert.match(page.html, /href="\.\.\/events\/pending-2026-08-01"/);
+  assert.doesNotMatch(page.html, /Rumor|Conflict|Cancelled|\.\.\/artists\/pending/);
+  assert.match(tickets, /Official · 일반예매/);
+  assert.doesNotMatch(tickets, /Pending|Official · 선예매/);
+  assert.match(page.html, /href="\.\/archive">지난 주간 일정/);
+  assert.match(page.html, /name="robots" content="noindex,follow"/);
+  assert.doesNotMatch(page.html, /pagead2\.googlesyndication\.com/);
+});
+
+test("archive links only dated prior snapshots and keeps the current-week route distinct", () => {
+  const { weeklyArchiveHtml, repairWeeklySnapshotNavigation } = require("./discovery-pages");
+  const html = weeklyArchiveHtml({ weeks: ["2026-12-21", "2026-12-14", "2026-12-28", "nonsense"], currentWeek: "2026-12-21", siteUrl: "https://j-live.kr" });
+  assert.match(html, /canonical" href="https:\/\/j-live\.kr\/calendar\/weekly\/archive"/);
+  assert.match(html, /href="\.\/2026-12-14"/);
+  assert.doesNotMatch(html, /href="\.\/2026-12-21"|href="\.\/2026-12-28"/);
+  assert.match(html, /href="\.\/">이번 주 일정/);
+  assert.match(html, /noindex,follow/);
+  const repaired = repairWeeklySnapshotNavigation('<nav class="weekly-nav" aria-label="주간 일정 이동"><a href="./">주간 일정 목록</a></nav>');
+  assert.match(repaired, /href="\.\/archive">지난 주간 일정/);
+});

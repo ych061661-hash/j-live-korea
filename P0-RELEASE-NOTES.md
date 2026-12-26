@@ -1,0 +1,16 @@
+# J-LIVE P0 preparation (2026-12-26, KST)
+
+- Baseline: origin/main e139564db8d833c798e4b5558217a13a017b8df0, isolated branch; all other worktrees untouched. Baseline test: 199/202, 3 failures (dated structured-data fixture, Fujii Kaze 14-day freshness gate, no active ad-bearing page). No deployment or remote push.
+- P0-1: persistent inline template markers in canonical homepage source/output; build metadata and heading for current and next published year at December rollover. Verify repeat builds and stable canonical URL.
+- P0-2: weekly list uses same public-hosting policy, verified ticket dates only, explicit pending notices. Keep weekly snapshots and link a distinct archive. Rolling current-week redirect must not be permanently cached.
+- P0-3: eliminate canonical API/static duplicate payload while retaining price fallback for legacy incomplete API; aliases/festival calendar remain core; defer attendance history and alert updates, only load images on demand. Keep offline static cache updated and test fallback/error paths.
+- Data verification: incorporate only official Fujii Kaze schedule and price facts rechecked by root on 12/26; preserve the existing review/ads policy and leave sales inventory unknown. Fix deterministic test fixture rather than changing the clock-sensitive policy.
+- Validation: focused tests then full Node suite; generate production artifacts and test actual entry paths with local browser if available; record actual measurements and limits before handoff to P1.
+
+## Verified results
+
+- Full tests 209/209 passing (Node v26.13.1, previous 199/202); targeted 65/65. `node tools/build-site.js` successful; `git diff --check` clean. The CI uses Node 22, which is not installed locally (no claims of CI run).
+- Fresh local browser (360×800 mobile emulation, temporary headless Chromium, no external network, service worker disabled only for comparison): 7→3 initial JSON requests; 79→3 initial artist-image requests; one local calendar-ready observation 192→87 ms. The event dataset remains 359,392 raw bytes; avoiding the duplicate removes one such body (about 42–43 KB gzip in local compression). This does not measure public network or Core Web Vitals. Service worker precaches optional data separately after load.
+- Both versions showed 42 calendar cells and 3 spotlight cards; Korean Yonezu alias search returned 6 name matches (three sessions). P0 favorite save, lazy 65 historical records, 2023 search, actual service worker activation and offline reload with 119 public records passed. Weekly current URL and archive navigation tested; 6 public performances in week 12/21 vs 1 before, 15 previous weekly snapshot links. Sitemap still 19 entries and noindex/ad review policy is unchanged.
+- Fujii Kaze schedule and ticket-price sources reverified on Dec 26 by root: official artist https://fujiikaze.com/news-article/news260610/, tour https://hehn.fujiikaze.com/pwt/, official Korean ticket notice https://ticket.melon.com/csoon/detail.htm?csoonId=12366. No stock claim or new ad approval. Existing unrelated detached worktree and its 11 staged edits remain untouched.
+- No production change, no push, no service changes. Continue P1 from this commit, preserve HOME_* markers and app/SW script version consistency.

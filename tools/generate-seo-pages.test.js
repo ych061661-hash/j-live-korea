@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { weeklyRedirectRules } = require("./generate-seo-pages");
+const { weeklyRedirectRules, renderHomepage } = require("./generate-seo-pages");
 const { articleStructuredData, buildSeries, dataReportHtml, eventPageDecision, hasEditorialGuide, hasIndexableEventContent, homepageMeta, homepageScheduleMarkup, humanDate, isFreshlyVerified, relatedEvents, renderEventPage, richEventGuideMarkup, seoulDateKey, seriesDatesMarkup, songsMarkup, sourceLabel, structuredData, ticketGuideMarkup, ticketGroups, ticketGroupsMarkup, venueGuideForEvent, venueIndexHtml, venuePageHtml, venueRelatedEventsMarkup } = require("./generate-seo-pages");
 
 test("event detail uses the explicit booking label rather than assuming general sale", () => {
@@ -41,11 +41,29 @@ test("derives homepage year copy from the build date", () => {
   assert.equal(homepageMeta("2027-01-01").headingYear, "2027");
 });
 
+test("retains generated home slots through repeated year-boundary builds", () => {
+  const template = fs.readFileSync(path.join(__dirname, "../calendar/index.html"), "utf8");
+  const events = [{ id: "next", artist: "Next", venue: "Hall", concertDate: "2027-01-09", status: "confirmed" }];
+  const december = renderHomepage(template, events, {}, "2026-12-31");
+  const january = renderHomepage(december, events, {}, "2027-01-01");
+  const januaryAgain = renderHomepage(january, events, {}, "2027-01-01");
+  assert.match(december, /<title>2026·2027 J-POP 내한 공연·티켓팅 일정/);
+  assert.match(december, /<span>2026·2027 J-POP 내한<\/span>/);
+  assert.match(january, /<title>2027 J-POP 내한 공연·티켓팅 일정/);
+  assert.match(january, /<meta property="og:title" content="2027 J-POP 내한/);
+  assert.match(january, /<meta name="description" content="2027년/);
+  assert.match(january, /<meta property="og:description" content="2027년/);
+  assert.match(january, /<span>2027 J-POP 내한<\/span>/);
+  assert.match(january, /rel="canonical" href="https:\/\/j-live\.kr\/calendar\/"/);
+  assert.equal(januaryAgain, january);
+  assert.throws(() => renderHomepage(template.replace("<!-- HOME_TITLE_START -->", ""), events, {}, "2027-01-01"), /Missing or duplicated home template slot/);
+});
+
 test("redirects the weekly index to its current dated canonical page", () => {
   const rules = weeklyRedirectRules("# BEGIN GENERATED WEEKLY REDIRECTS\n# END GENERATED WEEKLY REDIRECTS\n", "2026-09-21");
-  assert.match(rules, /\/calendar\/weekly\/index\.html  \/calendar\/weekly\/2026-09-21  301/);
-  assert.match(rules, /\/calendar\/weekly\/  \/calendar\/weekly\/2026-09-21  301/);
-  assert.match(rules, /\/calendar\/weekly  \/calendar\/weekly\/2026-09-21  301/);
+  assert.match(rules, /\/calendar\/weekly\/index\.html  \/calendar\/weekly\/2026-09-21  302/);
+  assert.match(rules, /\/calendar\/weekly\/  \/calendar\/weekly\/2026-09-21  302/);
+  assert.match(rules, /\/calendar\/weekly  \/calendar\/weekly\/2026-09-21  302/);
   assert.throws(() => weeklyRedirectRules("", "2026-09-21"), /Missing generated weekly redirect markers/);
   assert.throws(() => weeklyRedirectRules("# BEGIN GENERATED WEEKLY REDIRECTS\n# END GENERATED WEEKLY REDIRECTS\n", "not-a-date"), /Invalid weekly redirect date/);
 });
@@ -268,21 +286,22 @@ test("attributes indexable event articles to the named author and policy", () =>
 });
 
 test("does not publish unverified or historical ticket inventory in structured data", () => {
+  const now = new Date("2026-10-20T03:00:00Z");
   const base = { artist: "Artist", concertDate: "2026-12-20", time: "오후 7:00", venue: "Hall", vendorUrl: "https://tickets.example/show", ticketDate: "2026-08-01", ticketTime: "오후 8:00", price: 99000 };
-  const unknown = JSON.parse(structuredData(base, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr"));
+  const unknown = JSON.parse(structuredData(base, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr", now));
   assert.equal(unknown.offers.availability, undefined);
   assert.equal(unknown.offers.validFrom, undefined);
   assert.equal(unknown.offers.price, undefined);
-  const verifiedOffer = JSON.parse(structuredData({ ...base, ticketingStatus: "confirmed" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr"));
+  const verifiedOffer = JSON.parse(structuredData({ ...base, ticketingStatus: "confirmed" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr", now));
   assert.equal(verifiedOffer.offers.validFrom, "2026-08-01T20:00:00+09:00");
   assert.equal(verifiedOffer.offers.price, 99000);
-  const soldOut = JSON.parse(structuredData({ ...base, ticketAvailability: "sold_out" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr"));
+  const soldOut = JSON.parse(structuredData({ ...base, ticketAvailability: "sold_out" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr", now));
   assert.equal(soldOut.offers.availability, undefined);
-  const verifiedSoldOut = JSON.parse(structuredData({ ...base, ticketAvailability: "sold_out", ticketStatusVerifiedAt: "2026-10-13T10:00:00+09:00", ticketStatusSource: "https://tickets.example/show" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr"));
+  const verifiedSoldOut = JSON.parse(structuredData({ ...base, ticketAvailability: "sold_out", ticketStatusVerifiedAt: "2026-10-13T10:00:00+09:00", ticketStatusSource: "https://tickets.example/show" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr", now));
   assert.equal(verifiedSoldOut.offers.availability, "https://schema.org/SoldOut");
-  const pastSoldOut = JSON.parse(structuredData({ ...base, concertDate: "2026-09-01", ticketAvailability: "sold_out", ticketStatusVerifiedAt: "2026-08-15T10:00:00+09:00", ticketStatusSource: "https://tickets.example/show" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr"));
+  const pastSoldOut = JSON.parse(structuredData({ ...base, concertDate: "2026-09-01", ticketAvailability: "sold_out", ticketStatusVerifiedAt: "2026-08-15T10:00:00+09:00", ticketStatusSource: "https://tickets.example/show" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr", now));
   assert.equal(pastSoldOut.offers.availability, undefined);
-  assert.equal(JSON.parse(structuredData({ ...base, status: "cancelled" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr")).eventStatus, "https://schema.org/EventCancelled");
+  assert.equal(JSON.parse(structuredData({ ...base, status: "cancelled" }, [base], "https://j-live.kr/calendar/events/artist", "https://j-live.kr", now)).eventStatus, "https://schema.org/EventCancelled");
 });
 
 test("omits unverified song descriptions and labels sources by verified vendor or exact domain", () => {

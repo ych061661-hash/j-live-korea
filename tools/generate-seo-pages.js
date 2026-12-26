@@ -5,7 +5,7 @@ const path = require("path");
 const vm = require("vm");
 const {
   artistIndexHtml, artistPageHtml, artistSlug, buildUpdateHistory,
-  snapshotEvents, updatesPageHtml, weeklyPageHtml
+  repairWeeklySnapshotNavigation, snapshotEvents, updatesPageHtml, weeklyArchiveHtml, weeklyPageHtml
 } = require("./discovery-pages");
 const visitor = require("../calendar/visitor-utils");
 
@@ -453,21 +453,50 @@ function homepageScheduleMarkup(events, aliases, today = "") {
   </section>`;
 }
 
-function homepageMeta(today) {
+// Keep stable markers around generated HTML. The checked-in home page is both an
+// authored UI and a deploy artifact; never consume one-time placeholder tokens.
+function homepageMeta(today, events = []) {
   const year = Number(String(today).slice(0, 4));
+  const nextYear = year + 1;
+  const includesNextYear = today.slice(5, 7) === "12" && events.some(event =>
+    isHomepageEvent(event, today) && event.concertDate.startsWith(`${nextYear}-`));
+  const headingYear = includesNextYear ? `${year}·${nextYear}` : String(year);
+  const descriptionYear = includesNextYear ? `${year}년과 ${nextYear}년` : `${year}년`;
   return {
     year,
-    headingYear: String(year),
-    title: `${year} J-POP 내한 공연·티켓팅 일정 | J-LIVE`,
-    description: `${year}년 한국에서 열리는 J-POP 내한 공연과 예매 오픈 일정을 공식 출처 기준으로 확인하세요.`,
-    ogDescription: `${year}년 J-POP 내한 공연일과 예매 오픈 일정을 공식 출처 기준으로 확인하세요.`
+    headingYear,
+    title: `${headingYear} J-POP 내한 공연·티켓팅 일정 | J-LIVE`,
+    description: `${descriptionYear} 한국에서 열리는 J-POP 내한 공연과 예매 오픈 일정을 공식 출처 기준으로 확인하세요.`,
+    ogDescription: `${descriptionYear} J-POP 내한 공연일과 예매 오픈 일정을 공식 출처 기준으로 확인하세요.`
   };
 }
 
-function structuredData(event, group, canonical, siteUrl) {
-  const availability = visitor.ticketAvailability(event).key === "sold_out"
+function renderHomepage(template, events, aliases, today) {
+  const meta = homepageMeta(today, events);
+  const slots = {
+    TITLE: `<title>${escapeHtml(meta.title)}</title>`,
+    DESCRIPTION: `<meta name="description" content="${escapeHtml(meta.description)}">`,
+    OG_TITLE: `<meta property="og:title" content="${escapeHtml(meta.title)}">`,
+    OG_DESCRIPTION: `<meta property="og:description" content="${escapeHtml(meta.ogDescription)}">`,
+    HEADING: `<span>${escapeHtml(meta.headingYear)} J-POP 내한</span>`
+  };
+  for (const [name, markup] of Object.entries(slots)) {
+    const start = `<!-- HOME_${name}_START -->`;
+    const end = `<!-- HOME_${name}_END -->`;
+    if (template.split(start).length !== 2 || template.split(end).length !== 2 || template.indexOf(start) > template.indexOf(end)) {
+      throw new Error(`Missing or duplicated home template slot: ${name}`);
+    }
+    template = template.slice(0, template.indexOf(start) + start.length) + markup + template.slice(template.indexOf(end));
+  }
+  if (!/<!-- SEO_UPCOMING_START -->[\s\S]*?<!-- SEO_UPCOMING_END -->/.test(template)) throw new Error("Missing homepage schedule slot");
+  return template.replace(/<!-- SEO_UPCOMING_START -->[\s\S]*?<!-- SEO_UPCOMING_END -->/,
+    () => `<!-- SEO_UPCOMING_START -->\n    ${homepageScheduleMarkup(events, aliases, today)}\n    <!-- SEO_UPCOMING_END -->`);
+}
+
+function structuredData(event, group, canonical, siteUrl, now = new Date()) {
+  const availability = visitor.ticketAvailability(event, now).key === "sold_out"
     ? "https://schema.org/SoldOut"
-    : visitor.ticketAvailability(event).key === "in_stock"
+    : visitor.ticketAvailability(event, now).key === "in_stock"
       ? "https://schema.org/InStock"
       : undefined;
   const offer = event.vendorUrl ? {
@@ -542,7 +571,7 @@ function renderEventPage({ event, events, group, primary, editorial, review, sit
     .replace("<title>공연 상세 | 제이라이브 코리아</title>", `<title>${escapeHtml(title)}</title>`)
     .replace('content="J-POP 내한 공연 일정, 예매 정보, 공연장 교통과 대표곡을 확인하세요."', `content="${escapeHtml(description)}"`)
     .replace(/\s*<meta name="robots" content="noindex,follow">\r?\n?/, "\n")
-    .replace('<link rel="canonical" id="canonicalLink" href="">', `<link rel="canonical" id="canonicalLink" href="${escapeHtml(canonical)}">\n  <meta name="author" content="여일육">\n  <meta name="robots" content="${robots}">\n  <meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="제이라이브 코리아">\n  <meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}">\n  <meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">\n  ${imageMetadata}\n  <meta name="twitter:card" content="${socialImage ? "summary_large_image" : "summary"}">\n  <script type="application/ld+json" id="eventStructuredData">${structuredData(event, group, canonical, siteUrl)}</script>\n  <script type="application/ld+json" id="articleStructuredData">${articleStructuredData(event, canonical, siteUrl)}</script>`)
+    .replace('<link rel="canonical" id="canonicalLink" href="">', `<link rel="canonical" id="canonicalLink" href="${escapeHtml(canonical)}">\n  <meta name="author" content="여일육">\n  <meta name="robots" content="${robots}">\n  <meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="제이라이브 코리아">\n  <meta property="og:type" content="article"><meta property="og:title" content="${escapeHtml(title)}">\n  <meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">\n  ${imageMetadata}\n  <meta name="twitter:card" content="${socialImage ? "summary_large_image" : "summary"}">\n  <script type="application/ld+json" id="eventStructuredData">${structuredData(event, group, canonical, siteUrl, buildInstant(today))}</script>\n  <script type="application/ld+json" id="articleStructuredData">${articleStructuredData(event, canonical, siteUrl)}</script>`)
     .replace("<body>", `<body data-event-id="${escapeHtml(event.id)}">`)
     .replace('<article id="eventArticle" hidden>', '<article id="eventArticle">')
     .replace('<img id="eventPhoto" alt="" referrerpolicy="no-referrer" width="1200" height="675" decoding="async" fetchpriority="high">', pageImage ? `<img id="eventPhoto" src="${escapeHtml(pageImage)}" alt="${escapeHtml(imageAlt)}" referrerpolicy="no-referrer" width="1200" height="675" decoding="async" fetchpriority="high">` : "")
@@ -960,7 +989,7 @@ function weeklyRedirectRules(redirects, weekStart) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(weekStart)) throw new Error(`Invalid weekly redirect date: ${weekStart}`);
   const marker = /(^# BEGIN GENERATED WEEKLY REDIRECTS\r?\n)[\s\S]*?(^# END GENERATED WEEKLY REDIRECTS$)/m;
   if (!marker.test(redirects)) throw new Error("Missing generated weekly redirect markers in _redirects");
-  return redirects.replace(marker, `$1/calendar/weekly/index.html  /calendar/weekly/${weekStart}  301\n/calendar/weekly/  /calendar/weekly/${weekStart}  301\n/calendar/weekly  /calendar/weekly/${weekStart}  301\n$2`);
+  return redirects.replace(marker, `$1/calendar/weekly/index.html  /calendar/weekly/${weekStart}  302\n/calendar/weekly/  /calendar/weekly/${weekStart}  302\n/calendar/weekly  /calendar/weekly/${weekStart}  302\n$2`);
 }
 
 function main() {
@@ -1041,12 +1070,21 @@ function main() {
   writeUtf8(updatesFile, `${JSON.stringify(updates, null, 2)}\n`);
   writeUtf8(path.join(calendar, "updates.html"), updatesPageHtml({ updates, siteUrl, validEventIds: new Set(events.map(event => event.id)) }));
 
-  const weekly = weeklyPageHtml({ events, aliases, editorial, siteUrl, today });
+  const weekly = weeklyPageHtml({ events: allEvents, aliases, editorial, siteUrl, today });
   const weeklyDirectory = path.join(calendar, "weekly");
   fs.mkdirSync(weeklyDirectory, { recursive: true });
   // Keep dated pages as stable weekly snapshots so old shares and bookmarks stay valid.
   writeUtf8(path.join(weeklyDirectory, `${weekly.start}.html`), weekly.html);
   writeUtf8(path.join(weeklyDirectory, "index.html"), weekly.html);
+  const weeks = fs.readdirSync(weeklyDirectory).filter(name => /^\d{4}-\d{2}-\d{2}\.html$/.test(name)).map(name => name.slice(0, -5));
+  for (const week of weeks) {
+    if (week === weekly.start) continue;
+    const filename = path.join(weeklyDirectory, `${week}.html`);
+    const original = readUtf8(filename);
+    const repaired = repairWeeklySnapshotNavigation(original);
+    if (repaired !== original) writeUtf8(filename, repaired);
+  }
+  writeUtf8(path.join(weeklyDirectory, "archive.html"), weeklyArchiveHtml({ weeks, currentWeek: weekly.start, siteUrl }));
   const redirectsFile = path.join(root, "_redirects");
   writeUtf8(redirectsFile, weeklyRedirectRules(readUtf8(redirectsFile), weekly.start));
 
@@ -1071,18 +1109,7 @@ function main() {
     { path: "/calendar/stories/why-j-live" }
   ];
   const primaryEvents = indexablePrimaryEvents;
-  const homeMeta = homepageMeta(today);
-  const homepage = homepageTemplate
-    .replace("<!-- HOME_HEADING_YEAR -->", String(homeMeta.headingYear))
-    .replace("<!-- HOME_YEAR -->", String(homeMeta.year))
-    .replace("<!-- HOME_TITLE -->", homeMeta.title)
-    .replace("<!-- HOME_TITLE -->", homeMeta.title)
-    .replace("<!-- HOME_DESCRIPTION -->", homeMeta.description)
-    .replace("<!-- HOME_OG_DESCRIPTION -->", homeMeta.ogDescription)
-    .replace(
-    /<!-- SEO_UPCOMING_START -->[\s\S]*?<!-- SEO_UPCOMING_END -->/,
-    `<!-- SEO_UPCOMING_START -->\n    ${homepageScheduleMarkup(pageEvents, aliases, today)}\n    <!-- SEO_UPCOMING_END -->`
-  );
+  const homepage = renderHomepage(homepageTemplate, pageEvents, aliases, today);
   writeUtf8(path.join(calendar, "index.html"), homepage);
   const lastmod = today;
   const urls = [
@@ -1098,4 +1125,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { articleStructuredData, assertCleanText, buildSeries, dataReportHtml, eventPageDecision, hasEditorialGuide, hasIndexableEventContent, hasReviewedEventQuality, homepageMeta, homepageScheduleMarkup, humanDate, isFreshlyVerified, isHomepageEvent, isHostingConfirmedPending, isPublicEvent, monthGroupsMarkup, relatedEvents, renderEventPage, richEventGuideMarkup, seatPriceMarkup, songsMarkup, sourceLabel, sourcesMarkup, ticketGroups, ticketGroupsMarkup, seoulDateKey, seriesDatesMarkup, seriesKey, structuredData, ticketDateDisplay, ticketGuideMarkup, venueFacilityMapMarkup, venueGuideForEvent, venueRelatedEventsMarkup, venueIndexHtml, venuePageHtml, weeklyRedirectRules, youtubeVideoId };
+module.exports = { articleStructuredData, assertCleanText, buildSeries, dataReportHtml, eventPageDecision, hasEditorialGuide, hasIndexableEventContent, hasReviewedEventQuality, homepageMeta, homepageScheduleMarkup, humanDate, isFreshlyVerified, isHomepageEvent, isHostingConfirmedPending, isPublicEvent, monthGroupsMarkup, relatedEvents, renderEventPage, renderHomepage, richEventGuideMarkup, seatPriceMarkup, songsMarkup, sourceLabel, sourcesMarkup, ticketGroups, ticketGroupsMarkup, seoulDateKey, seriesDatesMarkup, seriesKey, structuredData, ticketDateDisplay, ticketGuideMarkup, venueFacilityMapMarkup, venueGuideForEvent, venueRelatedEventsMarkup, venueIndexHtml, venuePageHtml, weeklyRedirectRules, youtubeVideoId };

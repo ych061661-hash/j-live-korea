@@ -482,7 +482,8 @@ test("keeps every public upcoming show and its detail link in initial homepage H
     && event.verification?.ticketing?.status !== "conflict"
     && event.concertDate >= today
   ));
-  assert.match(homepage, new RegExp(`${today.slice(0, 4)} J-POP 내한 공연·티켓팅 일정`));
+  const years = require("./generate-seo-pages").homepageMeta(today, events).headingYear;
+  assert.ok(homepage.includes(`${years} J-POP 내한 공연·티켓팅 일정`));
   assert.match(homepage, /id="homeScheduleList"/);
   assert.match(homepage, /data-home-view="concert"[^>]+aria-pressed="true"/);
   assert.match(homepage, /data-home-view="ticket"[^>]+aria-pressed="false"/);
