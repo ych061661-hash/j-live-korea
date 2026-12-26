@@ -471,11 +471,14 @@ function homepageScheduleMarkup(events, aliases, today = "") {
   const upcoming = monthGroupsMarkup(publicEvents, aliases, now) || "<p class=\"home-schedule-empty\">현재 공개 가능한 예정 공연이 없습니다.</p>";
   const tickets = ticketGroupsMarkup(publicEvents, aliases, today, now);
   return `<section class="home-schedule" id="homeSchedule" aria-labelledby="homeScheduleTitle">
-    <div class="home-schedule-heading"><div><span class="section-kicker">ALL UPCOMING SHOWS</span><h2 id="homeScheduleTitle">전체 예정 공연</h2></div><a href="#calendar">달력에서 날짜 찾기 <span aria-hidden="true">↓</span></a></div>
-    <div class="home-schedule-switch" role="group" aria-label="목록 기준 선택"><button type="button" data-home-view="concert" aria-pressed="true">다가오는 공연</button><button type="button" data-home-view="ticket" aria-pressed="false">예매 오픈 예정</button></div>
+    <details class="home-schedule-disclosure" id="homeScheduleDisclosure">
+    <summary class="home-schedule-heading"><h2 id="homeScheduleTitle"><span class="section-kicker">ALL UPCOMING SHOWS</span><span>전체 예정 공연 <small id="homeScheduleCount">${publicEvents.length}회차</small></span></h2><span class="home-schedule-toggle"><span class="home-schedule-expand">펼치기 <span aria-hidden="true">↓</span></span><span class="home-schedule-collapse">접기 <span aria-hidden="true">↑</span></span></span></summary>
+    <div class="home-schedule-toolbar"><div class="home-schedule-switch" role="group" aria-label="목록 기준 선택"><button type="button" data-home-view="concert" aria-pressed="true">다가오는 공연</button><button type="button" data-home-view="ticket" aria-pressed="false">예매 오픈 예정</button></div><a href="#calendar">달력에서 날짜 찾기 <span aria-hidden="true">↑</span></a></div>
     <p class="sr-only" id="homeScheduleStatus" aria-live="polite"></p>
     <div class="home-schedule-list" id="homeScheduleList" data-home-schedule-static="concert">${upcoming}</div>
     <details class="home-ticket-fallback" id="homeTicketFallback"><summary>예매 오픈 예정도 보기</summary><div class="home-ticket-grid">${tickets}</div></details>
+    <button type="button" class="home-schedule-collapse-bottom" id="homeScheduleCollapseBottom" hidden>목록 접기 <span aria-hidden="true">↑</span></button>
+    </details>
   </section>`;
 }
 

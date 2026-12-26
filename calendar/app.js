@@ -23,6 +23,9 @@ const artistSearch = document.querySelector("#artistSearch");
 const artistSearchResults = document.querySelector("#artistSearchResults");
 const artistSearchReset = document.querySelector("#artistSearchReset");
 const homeSchedule = document.querySelector("#homeSchedule");
+const homeScheduleDisclosure = document.querySelector("#homeScheduleDisclosure");
+const homeScheduleCount = document.querySelector("#homeScheduleCount");
+const homeScheduleCollapseBottom = document.querySelector("#homeScheduleCollapseBottom");
 const homeScheduleList = document.querySelector("#homeScheduleList");
 const homeScheduleStatus = document.querySelector("#homeScheduleStatus");
 const homeTicketFallback = document.querySelector("#homeTicketFallback");
@@ -255,7 +258,9 @@ function renderHomeSchedule() {
   if (!homeSchedule || !homeScheduleList) return;
   const query = normalizeSearchText(artistSearch?.value || "");
   const current = seoulDateParts();
-  const publicSchedules = schedules.filter(schedule => homeScheduleIsPublic(schedule) && homeMatchesSearch(schedule, query));
+  const allPublicSchedules = schedules.filter(homeScheduleIsPublic);
+  if (homeScheduleCount) homeScheduleCount.textContent = `${allPublicSchedules.filter(schedule => !hasStarted(schedule)).length}회차`;
+  const publicSchedules = allPublicSchedules.filter(schedule => homeMatchesSearch(schedule, query));
   document.querySelectorAll("[data-home-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.homeView === homeScheduleView)));
   if (homeTicketFallback) homeTicketFallback.hidden = true;
   if (homeScheduleView === "ticket") {
@@ -293,6 +298,7 @@ function saveHomeScheduleState() {
   const state = {
     query: artistSearch?.value || "",
     view: homeScheduleView,
+    expanded: homeScheduleDisclosure?.open === true,
     scrollY: window.scrollY,
     month: `${viewDate.getFullYear()}-${String(viewDate.getMonth() + 1).padStart(2, "0")}`,
     selectedId,
@@ -310,6 +316,10 @@ function restoreHomeScheduleState() {
   try {
     const state = history.state?.homeSchedule || JSON.parse(sessionStorage.getItem(homeScheduleStateKey) || "{}");
     restoredHomeScheduleState = state;
+    const isReturn = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+    if (isReturn && homeScheduleDisclosure && typeof history.state?.homeSchedule?.expanded === "boolean") {
+      homeScheduleDisclosure.open = history.state.homeSchedule.expanded;
+    }
     if (typeof state.query === "string") artistSearch.value = state.query;
     if (state.view === "ticket" || state.view === "concert") homeScheduleView = state.view;
     if (/^\d{4}-(0[1-9]|1[0-2])$/.test(state.month || "")) {
@@ -1442,7 +1452,21 @@ document.querySelectorAll("[data-home-view]").forEach(button => button.addEventL
   renderHomeSchedule();
   saveHomeScheduleState();
 }));
+function openHomeScheduleFromHash() {
+  if (location.hash === "#homeSchedule" && homeScheduleDisclosure) homeScheduleDisclosure.open = true;
+}
+openHomeScheduleFromHash();
+window.addEventListener("hashchange", openHomeScheduleFromHash);
+if (homeScheduleCollapseBottom && homeScheduleDisclosure) {
+  homeScheduleCollapseBottom.hidden = false;
+  homeScheduleCollapseBottom.addEventListener("click", () => {
+    homeScheduleDisclosure.open = false;
+    homeScheduleDisclosure.querySelector("summary")?.focus({preventScroll:true});
+    homeSchedule?.scrollIntoView({block:"start"});
+  });
+}
 document.querySelectorAll("[data-home-view-link]").forEach(link => link.addEventListener("click", event => {
+  if (homeScheduleDisclosure) homeScheduleDisclosure.open = true;
   homeScheduleView = link.dataset.homeViewLink === "ticket" ? "ticket" : "concert";
   renderHomeSchedule();
   saveHomeScheduleState();
@@ -1481,7 +1505,13 @@ artistSearchResults.addEventListener("click", event => {
     renderArtistSearch();
     renderHomeSchedule();
     saveHomeScheduleState();
-    if (event.target.closest("[data-show-all-schedules]")) homeSchedule?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (event.target.closest("[data-show-all-schedules]")) {
+      if (homeScheduleDisclosure) homeScheduleDisclosure.open = true;
+      homeScheduleView = "concert";
+      renderHomeSchedule();
+      saveHomeScheduleState();
+      homeSchedule?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     else artistSearch.focus();
     return;
   }

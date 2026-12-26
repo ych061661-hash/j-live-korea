@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="./assets/brand/j-live-app-logo.png">
   <link rel="apple-touch-icon" href="./assets/brand/j-live-app-logo.png">
-  <link rel="stylesheet" href="./styles.css?v=20261226p1">
+  <link rel="stylesheet" href="./styles.css?v=20261226collapse1">
   <script src="./visitor-utils.js?v=20261226p1"></script>
   <script src="./site-config.js?v=20260808ea"></script>
   <script src="./site.js?v=20260925noavatarfallback1" defer></script>
@@ -167,8 +167,9 @@
 
     <!-- SEO_UPCOMING_START -->
     <section class="home-schedule" id="homeSchedule" aria-labelledby="homeScheduleTitle">
-    <div class="home-schedule-heading"><div><span class="section-kicker">ALL UPCOMING SHOWS</span><h2 id="homeScheduleTitle">전체 예정 공연</h2></div><a href="#calendar">달력에서 날짜 찾기 <span aria-hidden="true">↓</span></a></div>
-    <div class="home-schedule-switch" role="group" aria-label="목록 기준 선택"><button type="button" data-home-view="concert" aria-pressed="true">다가오는 공연</button><button type="button" data-home-view="ticket" aria-pressed="false">예매 오픈 예정</button></div>
+    <details class="home-schedule-disclosure" id="homeScheduleDisclosure">
+    <summary class="home-schedule-heading"><h2 id="homeScheduleTitle"><span class="section-kicker">ALL UPCOMING SHOWS</span><span>전체 예정 공연 <small id="homeScheduleCount">31회차</small></span></h2><span class="home-schedule-toggle"><span class="home-schedule-expand">펼치기 <span aria-hidden="true">↓</span></span><span class="home-schedule-collapse">접기 <span aria-hidden="true">↑</span></span></span></summary>
+    <div class="home-schedule-toolbar"><div class="home-schedule-switch" role="group" aria-label="목록 기준 선택"><button type="button" data-home-view="concert" aria-pressed="true">다가오는 공연</button><button type="button" data-home-view="ticket" aria-pressed="false">예매 오픈 예정</button></div><a href="#calendar">달력에서 날짜 찾기 <span aria-hidden="true">↑</span></a></div>
     <p class="sr-only" id="homeScheduleStatus" aria-live="polite"></p>
     <div class="home-schedule-list" id="homeScheduleList" data-home-schedule-static="concert"><section class="home-schedule-month"><h3>2026년 12월</h3><div class="home-schedule-grid"><article class="home-schedule-card" data-home-event-id="kazumi-tateishi-trio-2026-12-26">
     <div><span class="section-kicker">JAZZ / GHIBLI</span><h3><a href="./events/kazumi-tateishi-trio-2026-12-26">카즈미 타테이시 트리오 (Kazumi Tateishi Trio)</a></h3></div>
@@ -395,6 +396,8 @@
     <div class="home-schedule-links"><a href="./events/asian-kung-fu-generation-2027-05-22">공연 상세 보기 <span aria-hidden="true">→</span></a><a href="https://ticket.melon.com/performance/index.htm?prodId=214339" target="_blank" rel="noopener noreferrer">공식 예매처 <span aria-hidden="true">↗</span></a></div>
   </article></div></section></div>
     <details class="home-ticket-fallback" id="homeTicketFallback"><summary>예매 오픈 예정도 보기</summary><div class="home-ticket-grid"><p class="home-schedule-empty">현재 발표된 예매 오픈 일정이 없습니다. 예매일이 발표 대기인 공연은 공연 목록에서 확인할 수 있습니다.</p></div></details>
+    <button type="button" class="home-schedule-collapse-bottom" id="homeScheduleCollapseBottom" hidden>목록 접기 <span aria-hidden="true">↑</span></button>
+    </details>
   </section>
     <!-- SEO_UPCOMING_END -->
 
@@ -520,6 +523,6 @@
   <script src="./search-utils.js?v=20260825conversion1" defer></script>
   <script src="./upcoming-spotlight.js?v=20261204" defer></script>
   <script src="./event-data.js?v=20261226p1" defer></script>
-  <script src="./app.js?v=20261226p1" defer></script>
+  <script src="./app.js?v=20261226collapse1" defer></script>
 </body>
 </html>
