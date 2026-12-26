@@ -2168,3 +2168,9 @@ footer { padding:22px 0 34px; color:#686970; font-size:11px; text-align:center; 
   .detail-panel .verification-status { flex:none; }
   .detail-panel .source-link,.detail-panel .song { font-size:12px; min-height:44px; align-items:center; }
 }
+
+/* The home redesign removed the parent padding; do not extend the saved-show
+   carousel past the viewport. Keep horizontal scrolling inside its container. */
+@media (max-width:820px) {
+  .home-page .my-show-events { margin-right:0; padding-right:0; min-width:0; max-width:100%; }
+}

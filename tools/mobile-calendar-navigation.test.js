@@ -38,3 +38,7 @@ test("static upcoming month navigation has exact unique destinations and preserv
   assert.match(html,/href="\.\/events\/minami-2027-03-28"/);
   assert.match(html,/href="\.\/events\/kenshi-yonezu-2027-01-14"/);
 });
+
+test("keeps the saved-show carousel within the mobile home viewport", () => {
+  assert.match(fs.readFileSync(path.join(root, "calendar/styles.css"), "utf8"), /\.home-page \.my-show-events \{ margin-right:0; padding-right:0; min-width:0; max-width:100%; \}/);
+});

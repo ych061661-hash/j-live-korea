@@ -19,11 +19,11 @@ test("keeps attendance and spending behind an explicit accessible disclosure", (
   assert.match(styles, /\.attendance-ledger-disclosure > summary:focus-visible/);
   assert.match(page, /<section class="my-shows" id="myShows" aria-labelledby="myShowsTitle" hidden>/);
   assert.match(page, /id="attendanceBoard" aria-labelledby="attendanceTitle" hidden/);
-  assert.match(serviceWorker, /j-live-pwa-v120-20261226-collapse/);
+  assert.match(serviceWorker, /j-live-pwa-v121-20261226-mobile/);
   assert.doesNotMatch(serviceWorker, /original-calendar-frame/);
   assert.match(serviceWorker, /styles\.css\?v=20261226p1/);
   assert.match(serviceWorker, /event-data\.js\?v=20261226p1/);
-  assert.match(serviceWorker, /app\.js\?v=20261226collapse1/);
+  assert.match(serviceWorker, /app\.js\?v=20261226mobile2/);
   assert.match(serviceWorker, /event\.js\?v=20261226p1meta1/);
 });
 
@@ -45,5 +45,5 @@ test("keeps the complete upcoming list inside a default-closed native disclosure
   assert.match(app, /\[data-home-view-link\][\s\S]*?homeScheduleDisclosure.open = true/);
   assert.match(app, /homeScheduleCollapseBottom.addEventListener\("click"[\s\S]*?homeScheduleDisclosure.open = false/);
   assert.match(styles, /\.home-schedule-disclosure > summary:focus-visible/);
-  assert.match(serviceWorker, /styles\.css\?v=20261226collapse1/);
+  assert.match(serviceWorker, /styles\.css\?v=20261226mobile2/);
 });
